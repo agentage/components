@@ -2,6 +2,8 @@
 
 Single source of truth for Agentage Components (OKLCH tokens + React components), repo `agentage/components`, package `@agentage/components`. The old repo `agentage/design-system` and the package `@agentage/design-system` stay frozen at 0.20.2 for old production apps. Standalone repo since 2026-07; was previously duplicated as a `packages/design-system` copy inside both `agentage/web` and `agentage/landing`, which silently diverged on the same version. Consumers migrate to the published npm package.
 
+All UI of agentage next (extensions, app hosts, the shell, prototypes) is built from this package; the catalog is https://components.next.agentage.io (built from master, so it can be ahead of npm). A consumer that finds a missing or wrong component fixes it here with a PR, not with a local copy; this file holds the scale, the props limit and the names they follow.
+
 ## Layout
 
 - `src/components` - React components. The public surface is `src/components/index.ts` (one block per docs category), re-exported by `src/index.ts`; parts files (`x.parts.tsx`, `x.variants.ts`, internal components such as `DataTable`, `EntityCard`, `ContentBlock`) are not in the barrel and get no subpath. Interactive ones carry `'use client'` as line 1.
@@ -51,6 +53,7 @@ Single source of truth for Agentage Components (OKLCH tokens + React components)
 - Tests: vitest + jsdom + Testing Library (`vitest.setup.ts`); add a test file when fixing/adding interactive behavior.
 - Never edit on master - feature branch + PR.
 - Keep component files small; export a new public component from `src/components/index.ts` in its category block.
+- Scale: UI text is `text-ui` (`--text-ui`, 13 px); an `md` control is 28 px high (`h-7`, see `button.variants.ts`); fields 30 px, rows 36 px, cards 12/14 px (README "Moving from"). A prototype or an HTML draft uses the same tokens and scale.
 - Props: at most 10 own props per component (aim for 6 to 8). One convention: `value`/`defaultValue`/`onValueChange`, `open`/`defaultOpen`/`onOpenChange`, `checked`/`onCheckedChange`, `tone` for colour meaning, `size` only `sm` | `md`, no `density`, no aliases, no `@deprecated` (the package is new; remove instead). Optional content goes in `children` or at most three named slots.
 - Docs categories: Foundations, Forms, Navigation, Lists and data, Display, Overlays, Feedback, Chat, Patterns (+ the temporary Review). A new category also goes in `CATEGORIES` in `e2e/showcase.spec.ts`, or the axe sweep skips it.
 - Runtime highlighting and markdown: `highlight.js` (core + 14 languages) is imported only by `src/lib/highlight-code.ts`, `react-markdown` and `remark-gfm` only by `src/components/markdown.tsx`, so an app that does not render code or markdown does not bundle them. Moved page routes go to `dev/lib/redirects.ts`.
