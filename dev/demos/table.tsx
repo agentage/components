@@ -116,3 +116,25 @@ export const Composition = () => (
     </Table>
   </Block>
 );
+
+export const Variants = () => (
+  <Block caption="resizable adds a drag handle to each head cell with a columnKey. Drag it, or focus it and use Left and Right (Shift for bigger steps); double-click or Enter resets. storageKey keeps widths in localStorage.">
+    <Table resizable storageKey="docs-table-demo" className="table-fixed">
+      <TableHeader>
+        <TableRow>
+          <TableHead columnKey="name" defaultWidth={200} minWidth={96}>
+            Name
+          </TableHead>
+          <TableHead columnKey="owner" defaultWidth={160}>
+            Owner
+          </TableHead>
+          <TableHead columnKey="state" defaultWidth={120}>
+            State
+          </TableHead>
+          <TableHead className="text-right">Size</TableHead>
+        </TableRow>
+      </TableHeader>
+      <Rows />
+    </Table>
+  </Block>
+);
