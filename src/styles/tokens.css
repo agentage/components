@@ -379,6 +379,22 @@ html[data-theme='light'] {
   transition-duration: var(--duration-normal);
 }
 
+/* Derived once on the root so `on-accent` can read it (a property cannot read itself). */
+:root {
+  --color-destructive-on-accent: color-mix(
+    in oklab,
+    var(--color-destructive) 70%,
+    var(--color-foreground)
+  );
+}
+
+/* Text on an accent surface (hover, selected, open): lifts muted and destructive text to AA.
+ * Use it with the state variant: `hover:bg-accent hover:on-accent`. */
+@utility on-accent {
+  --color-muted-foreground: color-mix(in oklab, var(--color-foreground) 72%, var(--color-accent));
+  --color-destructive: var(--color-destructive-on-accent);
+}
+
 /* Same ring on a visual box whose focusable element is the `group` parent. */
 @utility group-focus-ring {
   :where(.group):focus-visible & {

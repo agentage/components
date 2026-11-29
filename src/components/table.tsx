@@ -10,8 +10,8 @@ const TABLE_CELL_BASE = 'h-9 px-3 py-0 align-middle [&:has([role=checkbox])]:pr-
 
 const TABLE_ROW_BASE = cn(
   'border-b border-border transition-colors duration-fast hover:bg-accent data-[state=selected]:bg-accent',
-  'hover:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]',
-  'data-[state=selected]:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]'
+  'hover:on-accent',
+  'data-[state=selected]:on-accent'
 );
 
 export type TableProps = React.HTMLAttributes<HTMLTableElement>;

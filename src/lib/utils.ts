@@ -7,15 +7,13 @@ const twMerge = extendTailwindMerge({ extend: { theme: { text: ['3xs', '2xs', 'u
 export const cn = (...inputs: ClassValue[]): string => twMerge(clsx(inputs));
 
 /**
- * Raises muted text on an accent surface (selected row, open trigger) to a readable mix of the
- * foreground, so secondary text keeps AA contrast in both themes.
+ * The `on-accent` class (src/styles/tokens.css): muted and destructive text on an accent surface
+ * keeps AA contrast in both themes.
  */
-export const MUTED_ON_ACCENT =
-  '[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]';
+export const MUTED_ON_ACCENT = 'on-accent';
 
 /** `MUTED_ON_ACCENT` for surfaces that turn accent on hover. */
-export const MUTED_ON_HOVER =
-  'hover:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]';
+export const MUTED_ON_HOVER = 'hover:on-accent';
 
 /** Default number format: a fixed locale, so the server and the browser render the same text. */
 export const formatNumber = (n: number): string => n.toLocaleString('en-US');

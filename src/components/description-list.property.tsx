@@ -31,7 +31,7 @@ export const propertyValueClass = cn(
   '-mx-1.5 inline-flex h-6 min-w-0 max-w-[calc(100%+12px)] items-center gap-1.5 rounded-md px-1.5 text-left text-ui text-foreground transition-colors',
   'hover:bg-accent aria-expanded:bg-accent focus-ring',
   'disabled:pointer-events-none [&_svg]:shrink-0',
-  'aria-expanded:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]'
+  'hover:on-accent aria-expanded:on-accent'
 );
 
 export interface PropertyValueProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

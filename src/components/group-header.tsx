@@ -24,7 +24,7 @@ const toggleVariants = cva('flex h-full min-w-0 flex-1 items-center gap-2 text-l
     interactive: {
       true: [
         'cursor-pointer transition-colors duration-fast hover:bg-accent focus-ring',
-        'hover:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]',
+        'hover:on-accent',
       ],
       false: '',
     },

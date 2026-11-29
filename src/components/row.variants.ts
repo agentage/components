@@ -16,10 +16,7 @@ export const rowVariants = cva(
         stacked: 'h-[54px] flex-col items-stretch justify-center gap-0.5 px-2.5',
       },
       interactive: {
-        true: [
-          'cursor-pointer hover:bg-accent',
-          'hover:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]',
-        ],
+        true: ['cursor-pointer hover:bg-accent', 'hover:on-accent'],
         false: '',
       },
       selected: {

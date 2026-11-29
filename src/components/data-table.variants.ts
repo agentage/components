@@ -59,16 +59,12 @@ export const dataTableCellInnerVariants = cva('', {
 });
 
 // Selected and current rows sit on the accent surface; their muted text is raised for contrast.
-const SELECTED_MUTED =
-  'data-[state=selected]:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]';
+const SELECTED_MUTED = 'data-[state=selected]:on-accent';
 
 export const dataTableRowVariants = cva(SELECTED_MUTED, {
   variants: {
     dense: {
-      true: [
-        'hover:bg-accent',
-        'hover:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]',
-      ],
+      true: ['hover:bg-accent', 'hover:on-accent'],
       false: '',
     },
     interactive: { true: 'relative', false: '' },

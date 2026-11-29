@@ -98,6 +98,17 @@ export const ThemingPage = () => (
       </Alert>
     </section>
 
+    <section className="space-y-3" data-section="Text on accent">
+      <h2 className="border-b border-border pb-2 text-lg font-semibold text-foreground">
+        Text on an accent surface
+      </h2>
+      <p className="text-sm text-muted-foreground">
+        Muted and destructive text fall under 4.5:1 on <InlineCode>bg-accent</InlineCode>. On your
+        own hover, selected or open surface, add one class beside the background:{' '}
+        <InlineCode>hover:bg-accent hover:on-accent</InlineCode>.
+      </p>
+    </section>
+
     <section className="space-y-4" data-section="Semantic Colors">
       <h2 className="border-b border-border pb-2 text-lg font-semibold text-foreground">
         Semantic colours

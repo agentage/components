@@ -145,7 +145,7 @@ export const CheckItem = React.forwardRef<HTMLLIElement, CheckItemProps>(
             className={cn(
               ROW,
               'transition-colors duration-fast hover:bg-accent focus-ring',
-              'hover:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]'
+              'hover:on-accent'
             )}
             aria-expanded={open}
             aria-controls={id}
