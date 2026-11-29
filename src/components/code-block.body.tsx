@@ -43,7 +43,8 @@ export const CodeBody = ({
     [code, lang]
   );
   if (lang === 'diff') return <DiffBody code={code} wrap={wrap} />;
-  if (html === null) return <code className={cn(bodyClass(wrap), 'px-3 text-foreground')}>{code}</code>;
+  if (html === null)
+    return <code className={cn(bodyClass(wrap), 'px-3 text-foreground')}>{code}</code>;
   return (
     <code
       className={cn(bodyClass(wrap), 'hljs px-3')}
