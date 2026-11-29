@@ -15,7 +15,7 @@ export const menuItemVariants = cva(
     'focus-ring focus:bg-accent focus:text-accent-foreground',
     // Meta text (counts, dates, keys) stays AA on the accent of a hovered or focused item.
     MUTED_ON_HOVER,
-    'focus:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]',
+    'focus:on-accent',
   ],
   {
     variants: {

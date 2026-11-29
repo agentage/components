@@ -18,7 +18,7 @@ export interface AccordionTriggerProps extends React.ButtonHTMLAttributes<HTMLBu
 const BASE = [
   'flex w-full items-center gap-2 rounded-md text-ui text-foreground cursor-pointer text-left',
   'transition-colors duration-fast hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50',
-  'hover:[--color-muted-foreground:color-mix(in_oklab,var(--color-foreground)_72%,var(--color-accent))]',
+  'hover:on-accent',
   'focus-ring',
 ];
 const LOOK = {

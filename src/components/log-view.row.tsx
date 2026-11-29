@@ -45,12 +45,6 @@ export interface LogRowProps {
   onHeight: (id: string, height: number) => void;
 }
 
-// Error text keeps AA contrast on the accent of a hovered or active line.
-const ERROR_ON_ACCENT =
-  '[--color-destructive:color-mix(in_oklab,var(--color-destructive)_70%,var(--color-foreground))]';
-const ERROR_ON_HOVER =
-  'hover:[--color-destructive:color-mix(in_oklab,var(--color-destructive)_70%,var(--color-foreground))]';
-
 /** One mono log line: level glyph, time, source, text and a copy button; open, its fields below. */
 export const LogRow = React.memo(
   ({ id, line, index, style, top, height, wrap, showTime, showSource, ...p }: LogRowProps) => {
@@ -73,12 +67,10 @@ export const LogRow = React.memo(
           className={cn(
             'relative flex cursor-pointer items-start gap-2 px-2 font-mono text-xs leading-6 hover:bg-accent',
             MUTED_ON_HOVER,
-            ERROR_ON_HOVER,
             wrap && '[content-visibility:auto] [contain-intrinsic-size:auto_24px]',
             p.active && [
               'bg-accent',
               MUTED_ON_ACCENT,
-              ERROR_ON_ACCENT,
               'before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary',
             ]
           )}

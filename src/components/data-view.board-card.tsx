@@ -41,11 +41,11 @@ export const BoardCard = <T,>({ row, columns, onOpen, menu, menuLabel }: BoardCa
   const title = titleCol ? titleOf(titleCol, row) : null;
   return (
     <div
-      // Muted text is under 4.5:1 on the hover background, so hover lifts it to the accent foreground.
+      // The hover background is accent: on-accent keeps muted text AA.
       className={cn(
         'group/card relative flex min-w-0 flex-col gap-1.5 rounded-lg border border-border bg-card px-3 py-2.5 text-ui text-foreground',
         onOpen &&
-          'cursor-pointer transition-colors duration-fast hover:bg-accent hover:[--color-muted-foreground:var(--color-accent-foreground)] has-[[data-card-activator]:focus-visible]:outline-2 has-[[data-card-activator]:focus-visible]:-outline-offset-2 has-[[data-card-activator]:focus-visible]:outline-ring'
+          'cursor-pointer transition-colors duration-fast hover:bg-accent hover:on-accent has-[[data-card-activator]:focus-visible]:outline-2 has-[[data-card-activator]:focus-visible]:-outline-offset-2 has-[[data-card-activator]:focus-visible]:outline-ring'
       )}
       data-slot="board-card-body"
     >
