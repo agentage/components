@@ -1,6 +1,6 @@
 'use client';
 
-import * as React from 'react';
+import type * as React from 'react';
 import type { SortableValue } from '../lib/table-sort';
 import { cn } from '../lib/utils';
 import { type DataTableDensity, type DataTableGroupSlice, isDense } from './data-table.group';

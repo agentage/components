@@ -1,6 +1,6 @@
 'use client';
 
-import * as React from 'react';
+import type * as React from 'react';
 import { cn } from '../lib/utils';
 import { Disclosure } from './disclosure';
 import { DefaultRowBody, listRowSize, StackedRowBody, type ListItem } from './entity-list.parts';

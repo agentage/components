@@ -1,6 +1,6 @@
 'use client';
 
-import * as React from 'react';
+import type * as React from 'react';
 import type { Components, ExtraProps } from 'react-markdown';
 import { cn } from '../lib/utils';
 import { CodeBlock, InlineCode } from './code-block';
