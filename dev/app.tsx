@@ -63,8 +63,8 @@ const Shell = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-6">
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <Link
               to="/"
               aria-label="Agentage home"
@@ -72,7 +72,7 @@ const Shell = () => {
             >
               <BrandedLogo />
             </Link>
-            <nav className="flex items-center gap-1">
+            <nav className="flex flex-wrap items-center gap-1">
               {TOP_NAV.map((item) => (
                 <Link
                   key={item.to}
@@ -88,7 +88,7 @@ const Shell = () => {
               ))}
             </nav>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <div className="hidden items-center gap-1 rounded-md border border-border bg-sidebar py-1 pl-3 pr-1 xl:flex">
               <code className="whitespace-nowrap font-mono text-xs text-muted-foreground">
                 {INSTALL_CMD}
@@ -129,7 +129,7 @@ const Shell = () => {
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-7xl gap-8 px-6">
+      <div className="mx-auto flex max-w-7xl gap-8 px-4 sm:px-6">
         <DocsNav />
         <main className="min-w-0 flex-1 py-8">
           <Routed />

@@ -35,6 +35,8 @@ const LONG = Array.from(
   (_, i) => `${String(i + 1).padStart(2, '0')}  step ${String(i + 1)} finished`
 ).join('\n');
 
+const LONG_COMMAND = `npx @agentage/cli@latest extension create my-extension pages app api --no-install --description "A long command that would scroll sideways without wrap" --registry https://registry.npmjs.org/`;
+
 export const Example = () => (
   <Block caption="A block with the language label and a copy button. A known language is highlighted at runtime.">
     <CodeBlock language="typescript" code={TS} />
@@ -76,6 +78,9 @@ export const Variants = () => (
 
 export const States = () => (
   <div className="space-y-5">
+    <Block caption="Wrap breaks long lines inside the block; the copy button still copies the original text.">
+      <CodeBlock wrap language="bash" code={LONG_COMMAND} />
+    </Block>
     <Block caption="Long lines scroll inside the block, and the block stops at 320 px with an inner scroll.">
       <CodeBlock language="text" code={`${LONG}\n${'a long line that keeps going '.repeat(8)}`} />
     </Block>
