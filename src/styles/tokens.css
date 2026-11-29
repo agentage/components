@@ -389,10 +389,17 @@ html[data-theme='light'] {
 }
 
 /* Text on an accent surface (hover, selected, open): lifts muted and destructive text to AA.
- * Use it with the state variant: `hover:bg-accent hover:on-accent`. */
+ * Use it with the state variant: `hover:bg-accent hover:on-accent`. Contrast on the accent, dark / light:
+ * muted 7.2:1 / 8.2:1 (the plain token is 3.6:1 in dark), destructive 5.8:1 / 8.2:1 (plain 3.75:1 in
+ * dark). The destructive mix is computed at the root; where that variable is missing the fallback
+ * mixes the solid red instead (5.2:1 / 6.6:1), since a property cannot read itself. It resets nothing
+ * below it: do not put a card or popover surface inside an on-accent element. */
 @utility on-accent {
   --color-muted-foreground: color-mix(in oklab, var(--color-foreground) 72%, var(--color-accent));
-  --color-destructive: var(--color-destructive-on-accent);
+  --color-destructive: var(
+    --color-destructive-on-accent,
+    color-mix(in oklab, var(--color-destructive-solid) 70%, var(--color-foreground))
+  );
 }
 
 /* Same ring on a visual box whose focusable element is the `group` parent. */

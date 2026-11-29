@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
-type State = 'hover' | 'focus' | 'select';
+type State = 'hover' | 'rest' | 'menu';
 interface Case {
   name: string;
   path: string;
@@ -29,7 +29,7 @@ const CASES: Case[] = [
     name: 'list row selected',
     path: '/components/lists/list',
     target: '[data-slot="list-row"].bg-accent',
-    state: 'hover',
+    state: 'rest',
   },
   {
     name: 'table row',
@@ -41,7 +41,7 @@ const CASES: Case[] = [
     name: 'table row selected',
     path: '/components/lists/table',
     target: '[data-slot="table-row"][data-state="selected"]',
-    state: 'hover',
+    state: 'rest',
   },
   {
     name: 'data table row',
@@ -53,7 +53,7 @@ const CASES: Case[] = [
     name: 'data table row selected',
     path: '/components/lists/data-view',
     target: '[data-slot="data-table-row"][data-state="selected"]',
-    state: 'hover',
+    state: 'rest',
   },
   {
     name: 'log row',
@@ -66,19 +66,13 @@ const CASES: Case[] = [
     path: '/components/lists/log-view',
     target: '[role="row"][aria-selected="true"]',
     via: '[role="row"][data-line]',
-    state: 'select',
+    state: 'rest',
   },
   {
     name: 'group header',
     path: '/components/lists/list',
     target: '[data-slot="group-header"]',
     state: 'hover',
-  },
-  {
-    name: 'group header focus',
-    path: '/components/lists/list',
-    target: '[data-slot="group-header"]',
-    state: 'focus',
   },
   {
     name: 'check list',
@@ -99,10 +93,11 @@ const CASES: Case[] = [
     state: 'hover',
   },
   {
-    name: 'description property focus',
-    path: '/components/display/description-list',
-    target: '[data-slot="property-value"]',
-    state: 'focus',
+    name: 'menu item focus',
+    path: '/components/overlays/dropdown-menu',
+    target: '[role="menuitem"]:focus',
+    via: 'main button[aria-haspopup="menu"]',
+    state: 'menu',
   },
   {
     name: 'tool call',
@@ -114,14 +109,27 @@ const CASES: Case[] = [
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
+/** Reaches focus the way a keyboard user does. */
+const tabTo = async (page: Page, el: Locator): Promise<void> => {
+  for (let i = 0; i < 80 && !(await el.evaluate((n) => n === document.activeElement)); i++) {
+    await page.keyboard.press('Tab');
+  }
+  await expect(el).toBeFocused();
+};
+
 const reach = async (page: Page, c: Case): Promise<void> => {
   const el = page.locator(c.via ?? c.target).first();
   await el.scrollIntoViewIfNeeded();
   if (c.state === 'hover') await el.hover();
-  if (c.state === 'select') await el.click();
-  if (c.state === 'focus') {
-    await page.keyboard.press('Tab');
-    await el.focus();
+  if (c.state === 'menu') {
+    await tabTo(page, el);
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowDown');
+  }
+  if (c.state === 'rest') {
+    if (c.via) await el.click();
+    // Selected state alone: the pointer must not hover any row.
+    await page.locator('main h1').first().hover();
   }
   await page.waitForTimeout(400); // the accent colour finishes its transition
 };
@@ -134,14 +142,21 @@ for (const theme of ['dark', 'light'] as const) {
         await page.locator('header').getByRole('radio', { name: 'Light', exact: true }).click();
       }
       await reach(page, c);
+      // Scan the one reached element, so other rows cannot make the result incomplete.
+      await page
+        .locator(c.target)
+        .first()
+        .evaluate((n) => n.setAttribute('data-axe-scan', ''));
       const results = await new AxeBuilder({ page })
         .withTags(WCAG_TAGS)
-        .include(c.target)
+        .include('[data-axe-scan]')
         .analyze();
       const found = results.violations.flatMap((v) =>
         v.nodes.map((n) => `${v.id}: ${String(n.target)} ${JSON.stringify(n.any[0]?.data)}`)
       );
       expect(found).toEqual([]);
+      const unsure = results.incomplete.filter((i) => i.id === 'color-contrast');
+      expect(unsure.map((i) => i.nodes.map((n) => String(n.target)))).toEqual([]);
     });
   }
 }

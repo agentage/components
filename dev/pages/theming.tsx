@@ -105,7 +105,8 @@ export const ThemingPage = () => (
       <p className="text-sm text-muted-foreground">
         Muted and destructive text fall under 4.5:1 on <InlineCode>bg-accent</InlineCode>. On your
         own hover, selected or open surface, add one class beside the background:{' '}
-        <InlineCode>hover:bg-accent hover:on-accent</InlineCode>.
+        <InlineCode>hover:bg-accent hover:on-accent</InlineCode>. It lifts every descendant, so keep
+        a card or popover surface out of that element.
       </p>
     </section>
 
