@@ -49,7 +49,7 @@ export const SUGGEST_ADD: Suggestion[] = [
 export const SUGGEST_UPDATE: Suggestion[] = [
   {
     item: 'Light theme review',
-    rec: 'Page-by-page pass in light and App theme; the dark theme got the most review.',
+    rec: 'Page-by-page pass in the light theme; the dark theme got the most review.',
     effort: 'medium',
   },
   {

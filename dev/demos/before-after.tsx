@@ -107,8 +107,8 @@ export const Example = () => {
         <p className="text-ui text-muted-foreground">
           {count('changed')} components changed, {count('needs-a')} need a file builder A owns,{' '}
           {count('unchanged')} unchanged. Before is a screenshot of the previous release in the dark
-          theme with the App theme off; After is the live demo at its real size, so compare in the
-          same theme. Overlays are open in Before; open them in After with their trigger.
+          theme; After is the live demo at its real size, so compare in the same theme. Overlays are
+          open in Before; open them in After with their trigger.
         </p>
         <table className="w-full text-ui">
           <tbody>
