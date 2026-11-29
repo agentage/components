@@ -4,8 +4,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: friday
+      interval: daily
       time: '16:07'
       timezone: 'Etc/UTC'
     assignees:
@@ -26,8 +25,7 @@ updates:
     commit-message:
       prefix: 'chore(extension)'
     schedule:
-      interval: weekly
-      day: friday
+      interval: daily
       time: '16:07'
       timezone: 'Etc/UTC'
     assignees:
@@ -44,8 +42,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: friday
+      interval: daily
       time: '16:07'
       timezone: 'Etc/UTC'
     assignees:
@@ -59,8 +56,7 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule:
-      interval: weekly
-      day: friday
+      interval: daily
       time: '16:07'
       timezone: 'Etc/UTC'
     assignees:
