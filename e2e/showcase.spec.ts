@@ -68,6 +68,9 @@ test.describe('docs a11y', () => {
         for (const route of routes) {
           await page.locator(`main a[href="${route}"]`).first().click();
           await page.waitForURL(route);
+          // A card under the pointer fades in its hover colour: park the pointer and let it settle.
+          await page.mouse.move(0, 0);
+          await page.waitForTimeout(250);
           violations.push(...(await scan(page)).map((v) => `${route}: ${v}`));
           await page.goBack();
           await page.waitForURL(`/components/${category}`);
