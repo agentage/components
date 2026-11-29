@@ -595,6 +595,13 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       defaultValue: 'true',
       description: '',
     },
+    {
+      name: 'wrap',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: 'false',
+      description: 'Wrap long lines inside the box instead of scrolling sideways.',
+    },
   ],
   Collapsible: [
     {

@@ -35,6 +35,8 @@ export interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
    */
   language?: string;
   showCopy?: boolean;
+  /** Wrap long lines inside the box instead of scrolling sideways. */
+  wrap?: boolean;
   /** Pre-tokenized markup rendered instead of the raw `code` text; skips runtime highlighting. */
   children?: React.ReactNode;
 }
@@ -71,7 +73,7 @@ const CheckIcon = (): React.JSX.Element => (
 );
 
 export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
-  ({ code, language, showCopy = true, className, children, ...props }, ref) => {
+  ({ code, language, showCopy = true, wrap = false, className, children, ...props }, ref) => {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async (): Promise<void> => {
@@ -111,10 +113,11 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
           tabIndex={0}
           className={cn(
             'm-0 max-h-80 overflow-auto rounded-b-lg py-2.5 text-xs leading-relaxed focus-ring',
+            wrap && 'min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]',
             children !== undefined && 'px-3'
           )}
         >
-          {children ?? <CodeBody code={code} language={language} />}
+          {children ?? <CodeBody code={code} language={language} wrap={wrap} />}
         </pre>
       </div>
     );

@@ -25,6 +25,34 @@ describe('CodeBlock', () => {
     expect(writeText).toHaveBeenCalledWith('npm i');
   });
 
+  it.each([
+    ['bash', 'npm run build --silent'],
+    ['diff', '+added line\n-removed line'],
+    [undefined, 'plain text'],
+  ])('scrolls by default and wraps with wrap (%s)', (language, code) => {
+    const { container, rerender } = render(<CodeBlock language={language} code={code} />);
+    const body = (): HTMLElement => container.querySelector('pre > code') as HTMLElement;
+    expect(body().className).toContain('w-max');
+    expect(body().className).not.toContain('whitespace-pre-wrap');
+    expect(container.querySelector('pre')?.className).not.toContain('min-w-0');
+
+    rerender(<CodeBlock wrap language={language} code={code} />);
+    expect(body().className).not.toContain('w-max');
+    expect(body().className).toContain('whitespace-pre-wrap');
+    expect(body().className).toContain('[overflow-wrap:anywhere]');
+    expect(body().className).toContain('min-w-0');
+    expect(container.querySelector('pre')?.className).toContain('min-w-0');
+    expect(container.querySelector('pre')?.className).toContain('whitespace-pre-wrap');
+    expect(container.firstElementChild?.className).toContain('min-w-0');
+  });
+
+  it('copies the exact original text when wrap is on', async () => {
+    const code = 'npx tool --flag "a b"\n  --second   value';
+    render(<CodeBlock wrap code={code} language="bash" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Copy code' }));
+    expect(writeText).toHaveBeenCalledWith(code);
+  });
+
   it('forwards refs from the block and from inline code', () => {
     const block = createRef<HTMLDivElement>();
     const inline = createRef<HTMLElement>();
