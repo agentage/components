@@ -34,12 +34,14 @@ describe('CodeBlock', () => {
     const body = (): HTMLElement => container.querySelector('pre > code') as HTMLElement;
     expect(body().className).toContain('w-max');
     expect(body().className).not.toContain('whitespace-pre-wrap');
+    expect(container.querySelector('pre')?.className).not.toContain('min-w-0');
 
     rerender(<CodeBlock wrap language={language} code={code} />);
     expect(body().className).not.toContain('w-max');
     expect(body().className).toContain('whitespace-pre-wrap');
     expect(body().className).toContain('[overflow-wrap:anywhere]');
     expect(body().className).toContain('min-w-0');
+    expect(container.querySelector('pre')?.className).toContain('min-w-0');
     expect(container.querySelector('pre')?.className).toContain('whitespace-pre-wrap');
     expect(container.firstElementChild?.className).toContain('min-w-0');
   });

@@ -112,8 +112,8 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
           className={cn(
-            'm-0 max-h-80 min-w-0 overflow-auto rounded-b-lg py-2.5 text-xs leading-relaxed focus-ring',
-            wrap && 'whitespace-pre-wrap [overflow-wrap:anywhere]',
+            'm-0 max-h-80 overflow-auto rounded-b-lg py-2.5 text-xs leading-relaxed focus-ring',
+            wrap && 'min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]',
             children !== undefined && 'px-3'
           )}
         >
