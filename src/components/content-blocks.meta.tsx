@@ -1,6 +1,6 @@
 'use client';
 
-import * as React from 'react';
+import type * as React from 'react';
 import { checkSummary } from './check-list';
 import { DiffStat, diffStats, diffText } from './content-block.diff';
 import { toLogLine } from './log-view.model';

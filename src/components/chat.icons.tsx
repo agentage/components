@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 
 const Icon = ({ children, ...props }: React.SVGAttributes<SVGSVGElement>) => (
   <svg
