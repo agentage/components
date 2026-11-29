@@ -3161,7 +3161,52 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: '`md` 30x18 (default), `sm` 24x14 for dense rows and cards.',
     },
   ],
+  Table: [
+    {
+      name: 'onColumnResize',
+      type: '((columnKey: string, width: number | null) => void) | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'Called with the new width in px, or `null` after a reset.',
+    },
+    {
+      name: 'resizable',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: 'false',
+      description: 'Show a drag handle on each head cell that has a `columnKey`.',
+    },
+    {
+      name: 'storageKey',
+      type: 'string | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'Keep resized widths in localStorage under this name.',
+    },
+  ],
   TableHead: [
+    {
+      name: 'columnKey',
+      type: 'string | undefined',
+      required: false,
+      defaultValue: null,
+      description:
+        'Stable id of the column; a resizable table needs it (a text child is the fallback).',
+    },
+    {
+      name: 'defaultWidth',
+      type: 'number | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'Starting width in px of a resizable column.',
+    },
+    {
+      name: 'minWidth',
+      type: 'number | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'Smallest width in px a resizable column can take (default 48).',
+    },
     {
       name: 'sticky',
       type: 'boolean | undefined',

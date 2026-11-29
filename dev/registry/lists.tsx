@@ -29,7 +29,7 @@ export const LISTS: CategoryEntry = {
       name: 'Table',
       core: true,
       description:
-        'Table parts with the dense look: 32 px header, 36 px rows, and Pagination for page buttons.',
+        'Table parts with the dense look: 32 px header, 36 px rows, opt-in resizable columns, and Pagination for page buttons.',
       exports: [
         'Table',
         'TableHeader',

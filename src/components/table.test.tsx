@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table';
 
 const setup = (props: { sticky?: boolean } = {}) =>
@@ -78,5 +78,89 @@ describe('tableHeadVariants', () => {
     const cls = screen.getByRole('columnheader').className;
     expect(cls).toContain('sticky');
     expect(cls.endsWith('w-10')).toBe(true);
+  });
+});
+
+describe('Table resizable', () => {
+  const grid = (props: React.ComponentProps<typeof Table> = {}) =>
+    render(
+      <Table resizable {...props}>
+        <TableHeader>
+          <TableRow>
+            <TableHead columnKey="name" defaultWidth={120} minWidth={60}>
+              Name
+            </TableHead>
+            <TableHead>Owner</TableHead>
+          </TableRow>
+        </TableHeader>
+      </Table>
+    );
+  const handle = (n: string) => screen.getByRole('separator', { name: `Resize ${n} column` });
+
+  beforeEach(() => window.localStorage.clear());
+
+  it('renders no handle unless resizable', () => {
+    setup();
+    expect(screen.queryByRole('separator')).toBeNull();
+  });
+
+  it('exposes an accessible vertical separator per column', () => {
+    grid();
+    const h = handle('Name');
+    expect(h.getAttribute('aria-orientation')).toBe('vertical');
+    expect(h.getAttribute('aria-valuenow')).toBe('120');
+    expect(h.getAttribute('tabindex')).toBe('0');
+    expect(handle('Owner')).toBeTruthy();
+  });
+
+  it('resizes with arrows, clamps to the min width and resets with Enter', () => {
+    const onColumnResize = vi.fn();
+    grid({ onColumnResize });
+    const h = handle('Name');
+    fireEvent.keyDown(h, { key: 'ArrowRight' });
+    expect(h.getAttribute('aria-valuenow')).toBe('130');
+    expect(screen.getByRole('columnheader', { name: /Name/ }).style.width).toBe('130px');
+    fireEvent.keyDown(h, { key: 'ArrowLeft', shiftKey: true });
+    fireEvent.keyDown(h, { key: 'ArrowLeft', shiftKey: true });
+    fireEvent.keyDown(h, { key: 'ArrowLeft', shiftKey: true });
+    expect(h.getAttribute('aria-valuenow')).toBe('60');
+    fireEvent.keyDown(h, { key: 'Enter' });
+    expect(h.getAttribute('aria-valuenow')).toBe('120');
+    expect(onColumnResize).toHaveBeenLastCalledWith('name', null);
+  });
+
+  it('resets on double click', () => {
+    grid();
+    const h = handle('Name');
+    fireEvent.keyDown(h, { key: 'ArrowRight' });
+    fireEvent.doubleClick(h);
+    expect(h.getAttribute('aria-valuenow')).toBe('120');
+  });
+
+  it('drags with the pointer', () => {
+    grid();
+    const h = handle('Name');
+    Object.assign(h, { setPointerCapture: () => undefined });
+    const th = screen.getByRole('columnheader', { name: /Name/ });
+    th.getBoundingClientRect = () => ({ width: 100 }) as DOMRect;
+    fireEvent.pointerDown(h, { button: 0, clientX: 100, pointerId: 1 });
+    fireEvent.pointerMove(h, { clientX: 150, pointerId: 1 });
+    expect(th.style.width).toBe('150px');
+    fireEvent.pointerUp(h, { pointerId: 1 });
+  });
+
+  it('keeps widths in localStorage under the storage key', () => {
+    const { unmount } = grid({ storageKey: 't1' });
+    fireEvent.keyDown(handle('Name'), { key: 'ArrowRight' });
+    expect(window.localStorage.getItem('agentage:table-widths:t1')).toBe('{"name":130}');
+    unmount();
+    grid({ storageKey: 't1' });
+    expect(handle('Name').getAttribute('aria-valuenow')).toBe('130');
+  });
+
+  it('survives broken storage', () => {
+    window.localStorage.setItem('agentage:table-widths:bad', '{nope');
+    grid({ storageKey: 'bad' });
+    expect(handle('Name').getAttribute('aria-valuenow')).toBe('120');
   });
 });
