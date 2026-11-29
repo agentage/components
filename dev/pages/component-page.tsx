@@ -2,7 +2,6 @@ import { InlineCode } from '../../src';
 import { Heading } from '../components/heading';
 import { Code } from '../components/code';
 import { PatternSources } from '../components/pattern-sources';
-import { AppThemeSwitch } from '../components/app-theme-switch';
 import { PropsTable } from '../components/props-table';
 import { EXPORT_SUBPATH } from '../generated/props';
 import { builtFrom } from '../lib/built-from';
@@ -46,7 +45,6 @@ export const ComponentPage = ({ category, component }: ResolvedComponent) => (
       <Heading as="h1" description={component.description}>
         {component.name}
       </Heading>
-      <AppThemeSwitch />
     </div>
 
     {component.exports.length > 0 && (

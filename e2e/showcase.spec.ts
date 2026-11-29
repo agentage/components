@@ -68,6 +68,9 @@ test.describe('docs a11y', () => {
         for (const route of routes) {
           await page.locator(`main a[href="${route}"]`).first().click();
           await page.waitForURL(route);
+          // A card under the pointer fades in its hover colour: park the pointer on the heading and let it settle.
+          await page.locator('main h1').first().hover();
+          await page.waitForTimeout(250);
           violations.push(...(await scan(page)).map((v) => `${route}: ${v}`));
           await page.goBack();
           await page.waitForURL(`/components/${category}`);
@@ -417,4 +420,23 @@ test.describe('showcase visuals', () => {
     await open(page, '/components/navigation/tabs');
     await expect(section(page, 'Example')).toHaveScreenshot('tabs-underline.png');
   });
+});
+
+test.describe('hovered board card contrast', () => {
+  for (const theme of THEMES) {
+    test(`${theme} / a hovered board card passes WCAG AA`, async ({ page }) => {
+      await open(page, '/components/patterns/board', theme);
+      const card = page.locator('[data-slot="board-card-body"]').first();
+      await card.hover();
+      await page.waitForTimeout(400); // the hover colour finishes its transition
+      const results = await new AxeBuilder({ page })
+        .withTags(WCAG_TAGS)
+        .include('[data-slot="board-card-body"]')
+        .analyze();
+      const found = results.violations.flatMap((v) =>
+        v.nodes.map((n) => `${v.id}: ${String(n.target)} ${JSON.stringify(n.any[0]?.data)}`)
+      );
+      expect(found).toEqual([]);
+    });
+  }
 });
