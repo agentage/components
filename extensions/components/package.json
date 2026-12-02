@@ -44,7 +44,7 @@
     "verify": "npm run type-check && npm run site:hash:check && npm run build && npm run test:coverage"
   },
   "dependencies": {
-    "@agentage/extension": "^0.25.0"
+    "@agentage/extension": "^0.25.3"
   },
   "devDependencies": {
     "@agentage/cli": "^0.76.0",
