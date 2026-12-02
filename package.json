@@ -435,7 +435,8 @@
     "type-check:e2e": "tsc --noEmit -p tsconfig.e2e.json",
     "props:generate": "node scripts/generate-props.mjs && prettier --write dev/generated/props.ts",
     "type-check:dev": "tsc --noEmit -p tsconfig.dev.json",
-    "pack:smoke": "node scripts/pack-smoke.mjs"
+    "pack:smoke": "node scripts/pack-smoke.mjs",
+    "prepublishOnly": "npm run verify"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",
