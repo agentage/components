@@ -44,10 +44,10 @@
     "verify": "npm run type-check && npm run site:hash:check && npm run build && npm run test:coverage"
   },
   "dependencies": {
-    "@agentage/extension": "^0.25.3"
+    "@agentage/extension": "^0.25.6"
   },
   "devDependencies": {
-    "@agentage/cli": "^0.76.0",
+    "@agentage/cli": "^0.78.2",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "typescript": "6.0.3",
