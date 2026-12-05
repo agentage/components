@@ -2,7 +2,7 @@
 
 The docs site of `@agentage/components` (`dev/` at the repo root) as the agentage extension
 `components`: one `pages` part, public, no api, no store, no secret. It runs on the staging
-estate at `https://components.next.agentage.io`. The package is private (`@agentage/extension-components`):
+estate at `https://components.agentage.io`. The package is private (`@agentage/extension-components`):
 its release puts nothing on npm and does not touch the library release.
 
 ## How it is built

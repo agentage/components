@@ -8,7 +8,7 @@ dialogs and command palettes.
 
 Browse every component live at **[ds.agentage.io](https://ds.agentage.io)**.
 The catalog of agentage next, built from master, is
-**[components.next.agentage.io](https://components.next.agentage.io)**. All UI of agentage next is
+**[components.agentage.io](https://components.agentage.io)**. All UI of agentage next is
 built from this package: look in the catalog first, compose from its components and patterns, and
 fix a missing or wrong component here with a pull request, not with a local copy.
 

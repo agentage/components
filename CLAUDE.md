@@ -1,8 +1,8 @@
 # CLAUDE.md - @agentage/components
 
-Single source of truth for Agentage Components (OKLCH tokens + React components), repo `agentage/components`, package `@agentage/components`. The old repo `agentage/design-system` and the package `@agentage/design-system` stay frozen at 0.20.2 for old production apps. Standalone repo since 2026-07; was previously duplicated as a `packages/design-system` copy inside both `agentage/web` and `agentage/landing`, which silently diverged on the same version. Consumers migrate to the published npm package.
+Single source of truth for Agentage Components (OKLCH tokens + React components), repo `agentage/components`, package `@agentage/components`. The old repo `agentage/design-system` and the package `@agentage/design-system` stay frozen at 0.20.2 for old production apps. Standalone repo since 2026-07. Consumers migrate to the published npm package.
 
-All UI of agentage next (extensions, app hosts, the shell, prototypes) is built from this package; the catalog is https://components.next.agentage.io (built from master, so it can be ahead of npm). A consumer that finds a missing or wrong component fixes it here with a PR, not with a local copy; this file holds the scale, the props limit and the names they follow.
+All UI of agentage next (extensions, app hosts, the shell, prototypes) is built from this package; the catalog is https://components.agentage.io (built from master, so it can be ahead of npm). A consumer that finds a missing or wrong component fixes it here with a PR, not with a local copy; this file holds the scale, the props limit and the names they follow.
 
 ## Layout
 
@@ -41,7 +41,7 @@ All UI of agentage next (extensions, app hosts, the shell, prototypes) is built 
 - Container healthcheck must probe `127.0.0.1`, not `localhost` - nginx binds IPv4 only; busybox wget picks `::1`.
 - Post-deploy verification lives in `scripts/verify-deploy.sh` (estate standard, same shape as auth/dashboard): it asserts `https://${SITE_FQDN}/health` reports **this** commit before checking that the page renders. A content grep alone is fail-open - on a failed rollout Swarm keeps the old task serving and the grep still matches.
 
-## Extension (docs site → components.next.agentage.io)
+## Extension (docs site → components.agentage.io)
 
 - `extensions/components/` is the agentage extension `components` (private package, one `pages` part); its README has the build, the SPA routes and the release. Its own `package.json` and lock; the root `verify`, exports map and library release do not read it.
 - `.github/workflows/extension-ci.yml` and `extension-release.yml` (a merge releases `components@YYYY.MDD.N` and `ghcr.io/agentage/components-pages`; `release.yml` stays the npm publish).
