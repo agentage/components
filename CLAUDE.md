@@ -1,6 +1,6 @@
 # CLAUDE.md - @agentage/components
 
-Single source of truth for Agentage Components (OKLCH tokens + React components), repo `agentage/components`, package `@agentage/components`. The old repo `agentage/design-system` and the package `@agentage/design-system` stay frozen at 0.20.2 for old production apps. Standalone repo since 2026-07. Consumers migrate to the published npm package.
+Single source of truth for Agentage Components (OKLCH tokens + React components), repo `agentage/components`, package `@agentage/components`. The old repo `agentage/design-system` and the package `@agentage/design-system` stay frozen at 0.20.2 (the agentage.io `site/` still uses it). Standalone repo since 2026-07. Consumers migrate to the published npm package.
 
 All UI of agentage next (extensions, app hosts, the shell, prototypes) is built from this package; the catalog is https://components.agentage.io (built from master, so it can be ahead of npm). A consumer that finds a missing or wrong component fixes it here with a PR, not with a local copy; this file holds the scale, the props limit and the names they follow.
 
