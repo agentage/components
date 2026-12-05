@@ -119,20 +119,6 @@ export const ServerIcon = () => (
     <line x1="6" y1="18" x2="6.01" y2="18" />
   </svg>
 );
-export const PlayIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <polygon points="6 3 20 12 6 21 6 3" />
-  </svg>
-);
 export const MailIcon = () => (
   <svg
     width="16"

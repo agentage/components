@@ -64,21 +64,6 @@ export const LastCell = ({ service: s }: Props) => {
   );
 };
 
-const OUTCOME_TEXT = { report: 'Report', file: 'File export' } as const;
-
-export const OutcomeCell = ({ service: s }: Props) => (
-  <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground [&_svg]:size-3.5">
-    {s.outcome ? (
-      <>
-        <KindIcon name={s.outcome === 'file' ? 'file' : 'send'} />
-        <span className="truncate">{OUTCOME_TEXT[s.outcome]}</span>
-      </>
-    ) : (
-      '-'
-    )}
-  </span>
-);
-
 export const serviceMenu = (a: DemoService) => (
   <>
     <DropdownMenuItem>Start now</DropdownMenuItem>
