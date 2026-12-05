@@ -6,9 +6,8 @@ OKLCH design tokens and about 60 accessible React 19 components in one package. 
 the theme, and you have a coherent dark/light UI kit - buttons through data views, stat cards,
 dialogs and command palettes.
 
-Browse every component live at **[ds.agentage.io](https://ds.agentage.io)**.
-The catalog of agentage next, built from master, is
-**[components.agentage.io](https://components.agentage.io)**. All UI of agentage next is
+Browse every component live in the catalog, built from master:
+**[components.agentage.io](https://components.agentage.io)**. All UI of agentage is
 built from this package: look in the catalog first, compose from its components and patterns, and
 fix a missing or wrong component here with a pull request, not with a local copy.
 
