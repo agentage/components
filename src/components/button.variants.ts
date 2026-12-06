@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg text-xs font-medium transition-colors duration-fast disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*="size-"])]:size-4 shrink-0 [&_svg]:shrink-0 focus-ring',
+  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg text-xs font-medium transition-colors duration-fast disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*=size-])]:size-4 shrink-0 [&_svg]:shrink-0 focus-ring',
   {
     variants: {
       variant: {
@@ -17,7 +17,7 @@ export const buttonVariants = cva(
       },
       // One control metric: md 28 px, px 10, gap 6, 13 px; sm 24 px, px 8, gap 4, 12 px.
       size: {
-        sm: 'h-6 gap-1 px-2 text-xs [&_svg:not([class*="size-"])]:size-3.5',
+        sm: 'h-6 gap-1 px-2 text-xs [&_svg:not([class*=size-])]:size-3.5',
         md: 'h-7 px-2.5 text-ui',
         icon: 'size-7',
         'icon-sm': 'size-6',

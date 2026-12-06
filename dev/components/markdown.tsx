@@ -2,7 +2,6 @@
 
 import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
 import { Prose, type ProseProps } from '../../src';
 
 export type MarkdownComponents = ReactMarkdownOptions['components'];
@@ -12,7 +11,6 @@ export interface MarkdownRendererProps extends Omit<
   'children'
 > {
   children: string;
-  allowHtml?: boolean;
   /** Per-node renderers forwarded to react-markdown. */
   components?: MarkdownComponents;
   /** Prose size: md (default) or sm, 13 px for panes and cards. */
@@ -22,16 +20,11 @@ export interface MarkdownRendererProps extends Omit<
 export const MarkdownRenderer = ({
   children,
   className,
-  allowHtml = false,
   components,
   ...props
 }: MarkdownRendererProps): React.JSX.Element => (
   <Prose className={className} data-slot="markdown-renderer" {...props}>
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      rehypePlugins={allowHtml ? [rehypeRaw] : undefined}
-      components={components}
-    >
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
       {children}
     </ReactMarkdown>
   </Prose>

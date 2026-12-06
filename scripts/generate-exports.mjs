@@ -9,6 +9,7 @@ const pkgPath = resolve(root, 'package.json');
 
 const STATIC_EXPORTS = {
   '.': { types: './dist/index.d.ts', import: './dist/index.js' },
+  './catalog': { types: './dist/catalog/catalog.d.ts', import: './dist/catalog/catalog.js' },
   './theme.css': './src/styles/theme.css',
   './primitives.css': './src/styles/primitives.css',
   './styles/*.css': './src/styles/*.css',
