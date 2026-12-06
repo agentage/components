@@ -56,19 +56,4 @@ export const groupRows = <T>(
   return orderGroups([...map.values()], order);
 };
 
-const attr = (value: string): string => value.replace(/["\\]/g, '\\$&');
-
-/** One container query per `hideBelow` width: the column hides when the table is narrower. */
-export const hideBelowCss = (
-  scope: string,
-  columns: { key: string; hideBelow?: number }[]
-): string =>
-  columns
-    .filter((c) => c.hideBelow !== undefined)
-    .map(
-      (c) =>
-        `@container (max-width: ${String((c.hideBelow ?? 0) - 0.02)}px){[data-dt="${scope}"] [data-col="${attr(c.key)}"]{display:none}}`
-    )
-    .join('');
-
 export const isDense = (density: DataTableDensity): boolean => density === 'dense';

@@ -1,5 +1,6 @@
 'use client';
 
+import { hideBelowClass } from './data-table.hide';
 import type * as React from 'react';
 import type { SortableValue } from '../lib/table-sort';
 import { cn } from '../lib/utils';
@@ -77,6 +78,7 @@ const BodyRow = <T,>({ row, rowId, shut, ...o }: RowProps<T>): React.JSX.Element
       shut &&
         'h-0 py-0 group-data-[look=comfortable]/table:h-0 group-data-[look=comfortable]/table:py-0',
       column?.grow && 'w-full max-w-0',
+      hideBelowClass(column?.hideBelow),
       column?.className
     );
   const inner = (align?: 'left' | 'center' | 'right') =>

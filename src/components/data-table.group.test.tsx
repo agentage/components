@@ -2,7 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { DataTable, type DataTableColumn } from './data-table';
 import { DropdownMenuItem } from './dropdown-menu';
-import { groupRows, hideBelowCss } from './data-table.group';
+import { groupRows } from './data-table.group';
+import { hideBelowClass } from './data-table.hide';
 
 interface Report {
   id: string;
@@ -46,14 +47,24 @@ describe('DataTable dense default', () => {
     );
   });
 
-  it('writes one container query per hideBelow column', () => {
-    expect(hideBelowCss('x', COLUMNS)).toBe(
-      '@container (max-width: 599.98px){[data-dt="x"] [data-col="service"]{display:none}}'
-    );
+  it('hides a hideBelow column with a static class and no style element', () => {
     render(<DataTable columns={COLUMNS} rows={REPORTS} />);
-    expect(
-      document.querySelector('[data-slot="data-table-container"] style')?.textContent
-    ).toContain('[data-col="service"]');
+    expect(document.querySelector('style')).toBeNull();
+    expect(document.querySelector('[style*="container"]')).toBeNull();
+    const head = screen.getByRole('columnheader', { name: 'Service' });
+    expect(head.className).toContain('@max-[600px]:hidden');
+    expect(document.querySelector('td[data-col="service"]')?.className).toContain(
+      '@max-[600px]:hidden'
+    );
+    expect(screen.getByRole('columnheader', { name: 'Report' }).className).not.toContain('@max-');
+  });
+
+  it('rounds hideBelow up to a 20 px step and clamps to 320 to 1280', () => {
+    expect(hideBelowClass(undefined)).toBeUndefined();
+    expect(hideBelowClass(560)).toBe('@max-[560px]:hidden');
+    expect(hideBelowClass(561)).toBe('@max-[580px]:hidden');
+    expect(hideBelowClass(100)).toBe('@max-[320px]:hidden');
+    expect(hideBelowClass(5000)).toBe('@max-[1280px]:hidden');
   });
 
   it('renders a 24 px row menu with an accessible name', () => {

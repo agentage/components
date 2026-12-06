@@ -15,7 +15,7 @@ export interface DataTableColumn<T> {
   sortValue?: (row: T) => SortableValue;
   /** Full comparator; wins over `sortValue`. */
   compare?: (a: T, b: T) => number;
-  /** Hide the column when the table is narrower than this many px (container query). */
+  /** Hide the column when the table is narrower than this many px (container query, rounded up to 20 px, 320 to 1280). */
   hideBelow?: number;
   /** Extra classes on the header and body cells. */
   className?: string;
