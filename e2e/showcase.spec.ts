@@ -217,6 +217,14 @@ test.describe('routing', () => {
     }
   });
 
+  test('home lists the component categories without Patterns and links to it', async ({ page }) => {
+    await open(page, '/');
+    await expect(page.locator('main a[href="/components/patterns"]')).toHaveCount(1);
+    await expect(page.getByRole('link', { name: 'Patterns' }).first()).toBeVisible();
+    await page.getByRole('main').getByRole('link', { name: 'Patterns' }).click();
+    await expect(page).toHaveURL(/\/components\/patterns$/);
+  });
+
   test('folded pages redirect to their section on the host page', async ({ page }) => {
     const moved: [string, string, string][] = [
       ['/components/navigation/pagination', '/components/lists/table', 'pagination-example'],

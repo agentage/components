@@ -3,10 +3,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { CatalogTable, linkClass } from '../components/catalog-table';
 import { Heading } from '../components/heading';
 import { Link } from '../lib/router';
-import { CATEGORIES, CORE_COMPONENTS, type CategoryEntry } from '../registry';
+import { COMPONENT_CATEGORIES, CORE_COMPONENTS, type CategoryEntry } from '../registry';
 
 const SEPARATE = ['review'];
-const MAIN = CATEGORIES.filter((c) => !SEPARATE.includes(c.slug));
+const MAIN = COMPONENT_CATEGORIES.filter((c) => !SEPARATE.includes(c.slug));
 const pages = (n: number): string => `${String(n)} page${n === 1 ? '' : 's'}`;
 
 const SectionHead = ({ category }: { category: CategoryEntry }) => (
@@ -42,6 +42,13 @@ export const CatalogIndex = () => {
       >
         Components
       </Heading>
+      <p className="text-sm text-muted-foreground">
+        Composed screens live in{' '}
+        <Link to="/components/patterns" className={linkClass}>
+          Patterns
+        </Link>
+        .
+      </p>
       <div className="overflow-hidden rounded-lg border border-border">
         <Table aria-label="Pages per category">
           <TableHeader>
@@ -56,7 +63,7 @@ export const CatalogIndex = () => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {CATEGORIES.map((category) => (
+            {COMPONENT_CATEGORIES.map((category) => (
               <TableRow key={category.slug}>
                 <TableCell className="font-medium">
                   <Link to={`/components/${category.slug}`} className={linkClass}>
@@ -79,7 +86,7 @@ export const CatalogIndex = () => {
         </div>
         <CatalogTable label="Core components" rows={CORE_COMPONENTS} withCategory />
       </section>
-      {CATEGORIES.map((category) => (
+      {COMPONENT_CATEGORIES.map((category) => (
         <CategorySection key={category.slug} category={category} />
       ))}
     </div>
