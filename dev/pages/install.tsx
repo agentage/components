@@ -1,3 +1,4 @@
+import { DS_VERSION } from '../lib/version';
 import { Alert, Badge, InlineCode, Prose } from '../../src';
 import { Code } from '../components/code';
 import { Heading } from '../components/heading';
@@ -33,7 +34,7 @@ export const InstallPage = () => (
         Getting started
       </Heading>
       <Badge variant="secondary" className="mt-1 shrink-0 font-mono">
-        v{__DS_VERSION__}
+        v{DS_VERSION}
       </Badge>
     </div>
 

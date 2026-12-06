@@ -1,55 +1,18 @@
 'use client';
 import { useState } from 'react';
-import { CopyButton, EmptyState, ToastProvider, ToggleGroup } from '../src';
+import { ToastProvider, ToggleGroup } from '../src';
 import { DocsNav } from './components/docs-nav';
+import { HeaderLinks } from './components/header-links';
 import { Search } from './components/search';
-import { BrandedLogo, GitHubIcon, NpmIcon } from './lib/icons';
+import { BrandedLogo } from './lib/icons';
 import { Link, RouterProvider, useRoute } from './lib/router';
-import { CatalogIndex } from './pages/catalog-index';
-import { CategoryPage } from './pages/category-page';
-import { ComponentPage } from './pages/component-page';
-import { HomePage } from './pages/home';
-import { InstallPage } from './pages/install';
-import { ThemingPage } from './pages/theming';
-import { CATEGORIES, findComponent } from './registry';
+import { Routed } from './routed';
 
 const TOP_NAV = [
   { to: '/components', label: 'Components' },
   { to: '/install', label: 'Getting started' },
   { to: '/theming', label: 'Theming' },
 ];
-
-const INSTALL_CMD = 'npm i @agentage/components';
-
-const EXTERNAL_LINKS = [
-  { href: 'https://www.npmjs.com/package/@agentage/components', label: 'npm', Icon: NpmIcon },
-  { href: 'https://github.com/agentage/components', label: 'GitHub', Icon: GitHubIcon },
-];
-
-const NotFound = ({ path }: { path: string }) => (
-  <EmptyState
-    title="No such page"
-    description={`Nothing is routed at ${path}. Press ⌘K to search, or start from the components index.`}
-  />
-);
-
-const Routed = () => {
-  const { path } = useRoute();
-  const [, root, categorySlug, componentSlug] = path.split('/');
-
-  if (path === '/') return <HomePage />;
-  if (root === 'install') return <InstallPage />;
-  if (root === 'theming') return <ThemingPage />;
-  if (root === 'components') {
-    if (!categorySlug) return <CatalogIndex />;
-    const category = CATEGORIES.find((c) => c.slug === categorySlug);
-    if (!category) return <NotFound path={path} />;
-    if (!componentSlug) return <CategoryPage category={category} />;
-    const resolved = findComponent(categorySlug, componentSlug);
-    return resolved ? <ComponentPage {...resolved} /> : <NotFound path={path} />;
-  }
-  return <NotFound path={path} />;
-};
 
 const Shell = () => {
   const { path } = useRoute();
@@ -89,31 +52,7 @@ const Shell = () => {
             </nav>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <div className="hidden items-center gap-1 rounded-md border border-border bg-sidebar py-1 pl-3 pr-1 xl:flex">
-              <code className="whitespace-nowrap font-mono text-xs text-muted-foreground">
-                {INSTALL_CMD}
-              </code>
-              <CopyButton
-                text={INSTALL_CMD}
-                iconOnly
-                size="icon-sm"
-                variant="ghost"
-                label="Copy install command"
-              />
-            </div>
-            {EXTERNAL_LINKS.map(({ href, label, Icon }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                title={label}
-                className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              >
-                <Icon />
-              </a>
-            ))}
+            <HeaderLinks install />
             <Search />
             <ToggleGroup
               value={theme}

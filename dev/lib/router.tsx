@@ -6,9 +6,21 @@ import { redirectedPath } from './redirects';
  * ~40-line History-API router. nginx and `vite preview` both fall back to
  * index.html, so clean paths deep-link and reload without a dependency.
  */
-const RouteContext = createContext<{ path: string; navigate: (to: string) => void }>({
+export interface RouteValue {
+  path: string;
+  navigate: (to: string) => void;
+  /** The href a catalog path has in the host page; the shell mounts the catalog under a prefix. */
+  hrefOf: (to: string) => string;
+  /** True under the docs shell, which owns the search field. */
+  inShell?: boolean;
+}
+
+const sameHref = (to: string): string => to;
+
+export const RouteContext = createContext<RouteValue>({
   path: '/',
   navigate: () => undefined,
+  hrefOf: sameHref,
 });
 
 /** The address-bar path; an old route is replaced in place by the page that holds it now. */
@@ -68,7 +80,11 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
     };
   }, [navigate]);
 
-  return <RouteContext.Provider value={{ path, navigate }}>{children}</RouteContext.Provider>;
+  return (
+    <RouteContext.Provider value={{ path, navigate, hrefOf: sameHref }}>
+      {children}
+    </RouteContext.Provider>
+  );
 };
 
 export const useRoute = () => useContext(RouteContext);
@@ -80,10 +96,10 @@ export const Link = ({
   className,
   ...props
 }: { to: string; children: ReactNode } & React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
-  const { navigate } = useRoute();
+  const { navigate, hrefOf } = useRoute();
   return (
     <a
-      href={to}
+      href={hrefOf(to)}
       className={className}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
