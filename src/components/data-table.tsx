@@ -5,7 +5,8 @@ import { nextSortState } from '../lib/table-sort';
 import { useRovingFocus } from '../lib/use-roving-focus';
 import { cn } from '../lib/utils';
 import { DataTableRows } from './data-table.body';
-import { groupRows, hideBelowCss } from './data-table.group';
+import { groupRows } from './data-table.group';
+import { hideBelowClass } from './data-table.hide';
 import { DataTableHeadCell } from './data-table.parts';
 import { SELECT_COLUMN_WIDTH, SelectBox, useSelection } from './data-table.selection';
 import { sortRows, tableRows, useControlled } from './data-table.state';
@@ -62,7 +63,6 @@ export const DataTable = <T,>(props: DataTableProps<T>): React.JSX.Element => {
   }, [keyless]);
   const containerRef = React.useRef<HTMLDivElement>(null);
   const headRef = React.useRef<HTMLTableSectionElement>(null);
-  const scope = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   useRovingFocus(containerRef, { selector: ROVING, loop: false });
   useHeadOffset(containerRef, headRef);
 
@@ -90,7 +90,6 @@ export const DataTable = <T,>(props: DataTableProps<T>): React.JSX.Element => {
   const multi = selection === 'multi';
   const hasActions = Boolean(props.rowActions || props.rowMenu);
   const columnCount = columns.length + (hasActions ? 1 : 0) + (multi ? 1 : 0);
-  const css = hideBelowCss(scope, columns);
   const overflowX = props.overflowX ?? (groupBy ? 'visible' : 'auto');
   const toggleGroup = (key: string): void =>
     setCollapsed((list) => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]));
@@ -99,10 +98,8 @@ export const DataTable = <T,>(props: DataTableProps<T>): React.JSX.Element => {
     <div
       ref={containerRef}
       className={cn('@container relative w-full', overflowX === 'auto' && 'overflow-auto')}
-      data-dt={scope}
       data-slot="data-table-container"
     >
-      {css && <style>{css}</style>}
       <table
         ref={ref}
         className={cn('group/table w-full text-ui', className)}
@@ -133,7 +130,11 @@ export const DataTable = <T,>(props: DataTableProps<T>): React.JSX.Element => {
                   direction={active?.key === column.key ? active.direction : null}
                   onSort={() => setSort(nextSortState(active, column.key))}
                   width={column.width}
-                  className={cn(column.grow && 'w-full max-w-0', column.className)}
+                  className={cn(
+                    column.grow && 'w-full max-w-0',
+                    hideBelowClass(column.hideBelow),
+                    column.className
+                  )}
                 >
                   {column.header}
                 </DataTableHeadCell>
