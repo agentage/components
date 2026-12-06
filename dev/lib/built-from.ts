@@ -1,15 +1,10 @@
+import { PATTERN_SOURCES } from '../generated/pattern-sources';
 import { ALL_COMPONENTS, type ComponentEntry, type ResolvedComponent } from '../registry';
-
-const RAW = import.meta.glob('../demos/patterns/*.tsx', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>;
 
 const LIBRARY_IMPORT = /import\s*\{([^}]*)\}\s*from\s*'(?:\.\.\/)+src(?:\/index)?';/g;
 
 /** Source text of one pattern demo file, by its basename without extension. */
-export const patternSource = (file: string): string => RAW[`../demos/patterns/${file}.tsx`] ?? '';
+export const patternSource = (file: string): string => PATTERN_SOURCES[file] ?? '';
 
 /** Value names a demo file imports from the library, in import order. */
 const importedNames = (source: string): string[] =>

@@ -433,7 +433,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "type-check:e2e": "tsc --noEmit -p tsconfig.e2e.json",
-    "props:generate": "node scripts/generate-props.mjs && prettier --write dev/generated/props.ts",
+    "props:generate": "node scripts/generate-props.mjs && node scripts/generate-pattern-sources.mjs && prettier --write dev/generated/props.ts dev/generated/pattern-sources.ts",
     "type-check:dev": "tsc --noEmit -p tsconfig.dev.json",
     "pack:smoke": "node scripts/pack-smoke.mjs",
     "prepublishOnly": "npm run verify"
