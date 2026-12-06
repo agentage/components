@@ -10,9 +10,15 @@ import { Routed } from './routed';
 
 const TOP_NAV = [
   { to: '/components', label: 'Components' },
+  { to: '/components/patterns', label: 'Patterns' },
   { to: '/install', label: 'Getting started' },
   { to: '/theming', label: 'Theming' },
 ];
+
+const isActive = (path: string, to: string): boolean =>
+  to === '/components'
+    ? path.startsWith(to) && !path.startsWith('/components/patterns')
+    : path.startsWith(to);
 
 const Shell = () => {
   const { path } = useRoute();
@@ -41,7 +47,7 @@ const Shell = () => {
                   key={item.to}
                   to={item.to}
                   className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                    path.startsWith(item.to)
+                    isActive(path, item.to)
                       ? 'bg-primary text-primary-foreground'
                       : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                   }`}

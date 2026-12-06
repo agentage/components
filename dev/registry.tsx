@@ -57,6 +57,17 @@ export const CATEGORIES: CategoryEntry[] = [
   REVIEW,
 ];
 
+/** The slug of the Patterns category, a section of its own beside Components. */
+export const PATTERNS_SLUG = 'patterns';
+
+export const isPatternCategory = (category: { slug: string }): boolean =>
+  category.slug === PATTERNS_SLUG;
+
+/** The categories of the Components section; Patterns has its own section. */
+export const COMPONENT_CATEGORIES: CategoryEntry[] = CATEGORIES.filter(
+  (c) => !isPatternCategory(c)
+);
+
 export interface ResolvedComponent {
   category: CategoryEntry;
   component: ComponentEntry;

@@ -56,6 +56,7 @@ export default defineConfig({
         'dev/routed.tsx',
         'dev/registry.tsx',
         'dev/lib/router.tsx',
+        'dev/lib/redirects.ts',
         'dev/components/header-links.tsx',
       ],
       tsconfigPath: 'tsconfig.dev.json',

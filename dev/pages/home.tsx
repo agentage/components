@@ -3,7 +3,7 @@ import { Badge, Button, Kbd, StatCard } from '../../src';
 import { Heading } from '../components/heading';
 import { Code } from '../components/code';
 import { Link, useRoute } from '../lib/router';
-import { ALL_COMPONENTS, CATEGORIES } from '../registry';
+import { ALL_COMPONENTS, COMPONENT_CATEGORIES } from '../registry';
 import { COMPONENT_PROPS } from '../generated/props';
 
 const documented = new Set(
@@ -30,7 +30,7 @@ export const HomePage = () => {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard title="Components" value={ALL_COMPONENTS.length} hint="Documented pages" />
-        <StatCard title="Categories" value={CATEGORIES.length} hint="Browse by area" />
+        <StatCard title="Categories" value={COMPONENT_CATEGORIES.length} hint="Browse by area" />
         <StatCard
           title="Prop tables"
           value={documented}
@@ -41,6 +41,9 @@ export const HomePage = () => {
       <div className="flex flex-wrap items-center gap-3">
         <Link to="/install">
           <Button>Get started</Button>
+        </Link>
+        <Link to="/components/patterns">
+          <Button variant="outline">Patterns</Button>
         </Link>
         <Link to="/theming">
           <Button variant="outline">Theming</Button>
@@ -65,7 +68,7 @@ export const HomePage = () => {
           Categories
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          {CATEGORIES.map((category) => (
+          {COMPONENT_CATEGORIES.map((category) => (
             <Link
               key={category.slug}
               to={`/components/${category.slug}`}

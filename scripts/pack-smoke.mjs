@@ -176,6 +176,13 @@ report(
     catalog.CATEGORIES.every((c) => c.components.length > 0),
   'catalog shares ToastProvider with the main entry and exposes Routed and CATEGORIES'
 );
+report(
+  catalog.PATTERNS_SLUG === 'patterns' &&
+    catalog.CATEGORIES.some(catalog.isPatternCategory) &&
+    !catalog.COMPONENT_CATEGORIES.some(catalog.isPatternCategory) &&
+    catalog.redirectedPath('/components/overlays/modal') === '/components/overlays/dialog',
+  'catalog splits Patterns from the component categories and resolves old paths'
+);
 const ownContexts = files.filter(
   (f) =>
     f.startsWith('dist/catalog/') &&
@@ -194,7 +201,16 @@ const ident = (spec) => spec.replace(/[^A-Za-z0-9]/g, '_');
 const consumerSource = `${jsSubpaths
   .map((s) => `import * as ${ident(s.spec)} from '${s.spec}';`)
   .join('\n')}
-import { CATEGORIES, RouteContext, Routed, type RouteValue } from '${NAME}/catalog';
+import {
+  CATEGORIES,
+  COMPONENT_CATEGORIES,
+  PATTERNS_SLUG,
+  RouteContext,
+  Routed,
+  isPatternCategory,
+  redirectedPath,
+  type RouteValue,
+} from '${NAME}/catalog';
 import type { CardRootProps } from '${NAME}/card';
 import type { DropdownMenuItemProps } from '${NAME}/dropdown-menu';
 import type { ResizableSplitProps } from '${NAME}/resizable-split';
@@ -202,7 +218,14 @@ import type { ResizableSplitProps } from '${NAME}/resizable-split';
 export const all = [${jsSubpaths.map((s) => ident(s.spec)).join(', ')}];
 
 export const route: RouteValue = { path: '/', navigate() {}, hrefOf: (to) => to };
-export const catalogParts = [CATEGORIES.map((c) => c.components[0]?.slug), RouteContext, Routed];
+export const catalogParts = [
+  CATEGORIES.map((c) => c.components[0]?.slug),
+  COMPONENT_CATEGORIES.some(isPatternCategory),
+  PATTERNS_SLUG,
+  redirectedPath('/components/overlays/modal'),
+  RouteContext,
+  Routed,
+];
 // @ts-expect-error the route value needs a path
 export const routeBad: RouteValue = { navigate() {}, hrefOf: (to: string) => to };
 
