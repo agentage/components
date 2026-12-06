@@ -6,8 +6,8 @@ export const controlVariants = cva(
   {
     variants: {
       size: {
-        md: 'h-7 gap-1.5 px-2.5 text-ui [&_svg:not([class*="size-"])]:size-4',
-        sm: 'h-6 gap-1 px-2 text-xs [&_svg:not([class*="size-"])]:size-3.5',
+        md: 'h-7 gap-1.5 px-2.5 text-ui [&_svg:not([class*=size-])]:size-4',
+        sm: 'h-6 gap-1 px-2 text-xs [&_svg:not([class*=size-])]:size-3.5',
       },
     },
     defaultVariants: { size: 'md' },

@@ -122,6 +122,12 @@ Beside the pages, composable parts (`CardHeader`, `TableRow`, `CommandItem` and 
 exported too. Only the modules the barrel re-exports have a subpath in the
 [exports map](./package.json); parts files and helpers stay internal.
 
+## Catalog export
+
+`@agentage/components/catalog` ships the docs pages (the catalog at components.agentage.io) for an app that hosts them. It exports `Routed` (the page of the current route), `RouteContext` with its `RouteValue` (`path`, `navigate`, `hrefOf`, optional `inShell`), `CATEGORIES` (categories with `label`, `slug` and `components[] {name, slug}`), `HeaderLinks` (npm and GitHub links; `install` adds the command box), `ToastProvider` and the types `CategoryEntry` and `ComponentEntry`.
+
+Wrap `Routed` in a `RouteContext.Provider` and a `ToastProvider`. The pages reuse the library's own modules, so one theme and one set of contexts serve both. No extra CSS: the pages use Tailwind classes and the tokens of `theme.css`, so scan `dist/**/*.js` as in step 3 (the catalog sits in `dist/catalog`). Expect about 190 KB more in the tarball, mostly the generated prop tables and pattern sources.
+
 ## Server components
 
 Every interactive component ships `'use client'` as line 1 of its emitted module, and the build

@@ -36,6 +36,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./catalog": {
+      "types": "./dist/catalog/catalog.d.ts",
+      "import": "./dist/catalog/catalog.js"
+    },
     "./theme.css": "./src/styles/theme.css",
     "./primitives.css": "./src/styles/primitives.css",
     "./styles/*.css": "./src/styles/*.css",
@@ -418,7 +422,7 @@
   "scripts": {
     "dev": "vite --config dev/vite.config.ts",
     "dev:build": "vite build --watch",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --config vite.catalog.config.ts",
     "build:showcase": "npm run props:generate && vite build --config dev/vite.config.ts",
     "type-check": "tsc --noEmit",
     "lint": "eslint src",

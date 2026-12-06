@@ -166,16 +166,45 @@ report(
   missingAtRuntime.join('\n       ')
 );
 
+// The catalog must reuse the library's modules, never carry its own copy of a component or context.
+const catalog = await import(pathToFileURL(join(installed, 'dist/catalog/catalog.js')).href);
+const main = await import(pathToFileURL(join(installed, 'dist/index.js')).href);
+report(
+  catalog.ToastProvider === main.ToastProvider &&
+    typeof catalog.Routed === 'function' &&
+    catalog.CATEGORIES.length > 0 &&
+    catalog.CATEGORIES.every((c) => c.components.length > 0),
+  'catalog shares ToastProvider with the main entry and exposes Routed and CATEGORIES'
+);
+const ownContexts = files.filter(
+  (f) =>
+    f.startsWith('dist/catalog/') &&
+    f !== 'dist/catalog/lib/router.js' &&
+    f.endsWith('.js') &&
+    /createContext\(/.test(readFileSync(join(installed, f), 'utf8'))
+);
+report(
+  ownContexts.length === 0,
+  'catalog holds no React context of its own besides the route context',
+  ownContexts.join(', ')
+);
+
 // --- 3. consumer type-check (NodeNext and bundler) ------------------------------------------
 const ident = (spec) => spec.replace(/[^A-Za-z0-9]/g, '_');
 const consumerSource = `${jsSubpaths
   .map((s) => `import * as ${ident(s.spec)} from '${s.spec}';`)
   .join('\n')}
+import { CATEGORIES, RouteContext, Routed, type RouteValue } from '${NAME}/catalog';
 import type { CardRootProps } from '${NAME}/card';
 import type { DropdownMenuItemProps } from '${NAME}/dropdown-menu';
 import type { ResizableSplitProps } from '${NAME}/resizable-split';
 
 export const all = [${jsSubpaths.map((s) => ident(s.spec)).join(', ')}];
+
+export const route: RouteValue = { path: '/', navigate() {}, hrefOf: (to) => to };
+export const catalogParts = [CATEGORIES.map((c) => c.components[0]?.slug), RouteContext, Routed];
+// @ts-expect-error the route value needs a path
+export const routeBad: RouteValue = { navigate() {}, hrefOf: (to: string) => to };
 
 export const card: CardRootProps = { className: 'x', children: null, onClick() {} };
 // @ts-expect-error unknown props must be rejected, not swallowed by an any
