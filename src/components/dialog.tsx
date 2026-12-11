@@ -11,8 +11,15 @@ import {
   useDialogShell,
 } from './dialog-shell';
 import { ConfirmDialog } from './dialog.confirm';
+import { DialogHandles } from './dialog.handles';
+import { useDialogRect } from './dialog.rect';
 
-export interface DialogProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+const SIZE = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-2xl' } as const;
+
+export interface DialogProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'title' | 'draggable'
+> {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title?: ReactNode;
@@ -30,15 +37,30 @@ export interface DialogProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   confirmText?: string;
   /** Confirm in flight from the caller's own state. */
   pending?: boolean;
+  /** Width: sm 384 px, md 448 px (default), lg 672 px. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Move it by the title bar; Alt+arrows move it from the keyboard. Plain dialogs only. */
+  draggable?: boolean;
+  /** Resize it by the edges and corners; Alt+Shift+arrows from the keyboard. Plain dialogs only. */
+  resizable?: boolean;
   children?: ReactNode;
 }
 
 /** A centred modal dialog; with `onConfirm` it is a confirm dialog with a safe default. */
-export const Dialog = (props: DialogProps): React.JSX.Element | null =>
+export const Dialog = ({
+  size = 'md',
+  draggable: _d,
+  resizable: _r,
+  ...props
+}: DialogProps): React.JSX.Element | null =>
   props.onConfirm ? (
-    <ConfirmDialog {...props} onConfirm={props.onConfirm} />
+    <ConfirmDialog
+      {...props}
+      className={cn(SIZE[size], props.className)}
+      onConfirm={props.onConfirm}
+    />
   ) : (
-    <PlainDialog {...props} />
+    <PlainDialog size={size} draggable={_d} resizable={_r} {...props} />
   );
 
 const PlainDialog = ({
@@ -51,8 +73,12 @@ const PlainDialog = ({
   tone: _tone,
   confirmText: _confirmText,
   pending: _pending,
+  size = 'md',
+  draggable,
+  resizable,
   children,
   className,
+  style,
   ...props
 }: DialogProps): React.JSX.Element | null => {
   const onClose = useCallback((): void => onOpenChange(false), [onOpenChange]);
@@ -61,6 +87,15 @@ const PlainDialog = ({
   const titleId = `${instanceId}-title`;
   const descId = `${instanceId}-desc`;
   const { mounted, layer } = useDialogShell(panelRef, open, onClose);
+  const { rect, begin } = useDialogRect(panelRef, open && mounted, { draggable, resizable });
+  const free = rect && {
+    position: 'fixed' as const,
+    left: rect.x,
+    top: rect.y,
+    width: rect.w,
+    height: rect.h,
+    maxWidth: 'none',
+  };
 
   if (!open || !mounted) return null;
 
@@ -80,20 +115,31 @@ const PlainDialog = ({
             aria-describedby={description != null ? descId : undefined}
             tabIndex={-1}
             className={cn(
-              'relative z-10 w-full rounded-lg border border-border bg-background shadow-[var(--shadow-popover)] outline-none max-w-md',
+              'relative z-10 flex max-h-full w-full flex-col rounded-lg border border-border bg-background shadow-[var(--shadow-popover)] outline-none',
+              SIZE[size],
               className
             )}
+            style={{ ...style, ...free }}
             data-slot="dialog-content"
             {...props}
           >
-            <DialogTitleBar
-              titleId={titleId}
-              title={title}
-              descriptionId={descId}
-              description={description}
-              close={<DialogClose label="Close dialog" onClick={onClose} />}
-            />
-            <div className="p-4">{children}</div>
+            <div
+              className={draggable ? 'cursor-move touch-none select-none' : undefined}
+              onPointerDown={draggable ? begin('move') : undefined}
+              data-slot={draggable ? 'dialog-drag' : undefined}
+            >
+              <DialogTitleBar
+                titleId={titleId}
+                title={title}
+                descriptionId={descId}
+                description={description}
+                close={
+                  <DialogClose label="Close dialog" className="cursor-pointer" onClick={onClose} />
+                }
+              />
+            </div>
+            <div className="min-h-0 flex-1 overflow-auto p-4">{children}</div>
+            {resizable && <DialogHandles begin={begin} />}
           </div>
         </div>
       </OverlayLayerProvider>

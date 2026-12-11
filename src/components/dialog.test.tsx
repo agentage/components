@@ -65,7 +65,7 @@ describe('Dialog', () => {
 
 // Frozen panel classes; the look must not drift.
 const PANEL_BASE =
-  'relative z-10 w-full rounded-lg border border-border bg-background shadow-[var(--shadow-popover)] outline-none';
+  'relative z-10 flex max-h-full w-full flex-col rounded-lg border border-border bg-background shadow-[var(--shadow-popover)] outline-none';
 
 const panelClass = (): string | undefined =>
   document.body.querySelector('[data-slot="dialog-content"]')?.className;

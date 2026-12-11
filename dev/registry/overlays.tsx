@@ -17,7 +17,8 @@ export const OVERLAYS: CategoryEntry = {
       slug: 'dialog',
       name: 'Dialog',
       core: true,
-      description: 'A centred modal dialog; with onConfirm, a confirm dialog with a safe default.',
+      description:
+        'A centred modal dialog in three sizes, optionally draggable and resizable; with onConfirm, a confirm dialog with a safe default.',
       exports: ['Dialog', 'DialogFooter'],
       parts: ['Button', 'Input', 'Label'],
       demos: sections(Dialog),

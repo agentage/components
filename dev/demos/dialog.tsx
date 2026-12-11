@@ -72,6 +72,55 @@ export const Variants = () => {
   );
 };
 
+export const Sizes = () => {
+  const [size, setSize] = useState<'sm' | 'md' | 'lg' | null>(null);
+  const [win, setWin] = useState(false);
+  return (
+    <div className="space-y-5">
+      <Block caption="size sm 384 px, md 448 px (default), lg 672 px.">
+        <Row>
+          {(['sm', 'md', 'lg'] as const).map((s) => (
+            <Button key={s} variant="outline" onClick={() => setSize(s)}>
+              Open {s}
+            </Button>
+          ))}
+        </Row>
+        <Dialog
+          open={size !== null}
+          onOpenChange={() => setSize(null)}
+          size={size ?? 'md'}
+          title={`A ${size ?? 'md'} dialog`}
+        >
+          The body takes the width of the size.
+        </Dialog>
+      </Block>
+      <Block caption="draggable and resizable: move it by the title bar, resize it by any edge or corner (min 320 x 180, kept inside the window). Alt+arrows move it, Alt+Shift+arrows resize it.">
+        <Button variant="outline" onClick={() => setWin(true)}>
+          Open settings window
+        </Button>
+        <Dialog
+          open={win}
+          onOpenChange={setWin}
+          size="lg"
+          draggable
+          resizable
+          title="Settings"
+          description="Drag the title bar, or an edge or corner."
+        >
+          <div className="space-y-3">
+            <FormField label="Display name">
+              <Input placeholder="Demo User" />
+            </FormField>
+            <FormField label="About">
+              <Textarea rows={4} placeholder="A few words" />
+            </FormField>
+          </div>
+        </Dialog>
+      </Block>
+    </div>
+  );
+};
+
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 export const States = () => {
