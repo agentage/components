@@ -35,10 +35,11 @@ NavList.displayName = 'NavList';
 
 export type NavSeparatorProps = React.LiHTMLAttributes<HTMLLIElement>;
 
-/** A 1 px rule between groups of rows, inset like the row text. */
+/** A 1 px rule between groups of rows, inset like the row text; decorative. */
 export const NavSeparator = ({ className, ...props }: NavSeparatorProps) => (
+  // Hidden, not role=separator: a list may hold list items only.
   <li
-    role="separator"
+    aria-hidden="true"
     className={cn('mx-2.5 my-1.5 h-px shrink-0 bg-border', className)}
     data-slot="nav-separator"
     {...props}

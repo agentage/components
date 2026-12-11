@@ -33,8 +33,10 @@ describe('NavList keys', () => {
     expect(document.activeElement?.textContent).toBe('Tokens');
   });
 
-  it('renders the separator as a separator role', () => {
-    setup();
-    expect(screen.getByRole('separator').getAttribute('data-slot')).toBe('nav-separator');
+  it('renders the separator as a hidden list item, so the list stays valid', () => {
+    const { container } = setup();
+    const sep = container.querySelector('[data-slot="nav-separator"]') as HTMLElement;
+    expect(sep.tagName).toBe('LI');
+    expect(sep.getAttribute('aria-hidden')).toBe('true');
   });
 });
