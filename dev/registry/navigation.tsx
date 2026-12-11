@@ -6,6 +6,7 @@ import * as NavRow from '../demos/nav-row';
 import * as PageHeader from '../demos/page-header';
 import * as SectionIndex from '../demos/section-index';
 import * as Sidebar from '../demos/sidebar';
+import * as TabStrip from '../demos/tab-strip';
 import * as Tabs from '../demos/tabs';
 import * as TreeView from '../demos/tree-view';
 
@@ -66,6 +67,16 @@ export const NAVIGATION: CategoryEntry = {
       exports: ['Tabs', 'TabsList', 'TabsTrigger', 'TabsContent'],
       parts: ['Count'],
       demos: sections(Tabs),
+    },
+    {
+      slug: 'tab-strip',
+      name: 'TabStrip',
+      core: true,
+      description:
+        'Closable 28 px tabs with icons: arrows and Delete, sideways scroll that keeps the active tab in view, start and end slots.',
+      exports: ['TabStrip'],
+      parts: ['IconButton'],
+      demos: sections(TabStrip),
     },
     {
       slug: 'breadcrumb',

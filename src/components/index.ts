@@ -101,6 +101,8 @@ export {
   SidebarHeader,
 } from './sidebar';
 export type { SidebarContentProps, SidebarProps } from './sidebar';
+export { TabStrip } from './tab-strip';
+export type { TabStripProps, TabStripTab } from './tab-strip';
 export { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs';
 export type {
   TabsContentProps,
