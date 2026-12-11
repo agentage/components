@@ -97,6 +97,14 @@ export const useDialogRect = (
       move ? fitRect({ ...r, x: r.x + dx, y: r.y + dy }, scale) : resizeRect(r, 'se', dx, dy, scale)
     );
   };
+  React.useEffect(() => {
+    if (!open) return;
+    // A smaller window pulls the free box back inside it.
+    const refit = (): void =>
+      setRect((r) => (r && panel.current ? fitRect(r, scaleOf(panel.current)) : r));
+    window.addEventListener('resize', refit);
+    return () => window.removeEventListener('resize', refit);
+  }, [panel, open]);
   const nudgeRef = React.useRef(nudge);
   React.useLayoutEffect(() => {
     nudgeRef.current = nudge;

@@ -123,3 +123,23 @@ describe('dialog rect math', () => {
     expect(r).toEqual({ x: 150, y: 100, w: 350, h: 300 });
   });
 });
+
+describe('Dialog window resize', () => {
+  it('pulls a moved dialog back inside a smaller window', () => {
+    render(
+      <Dialog open onOpenChange={vi.fn()} title="Settings" draggable>
+        body
+      </Dialog>
+    );
+    box(100, 100, 400, 300);
+    const bar = document.querySelector('[data-slot="dialog-drag"]') as HTMLElement;
+    pointer('pointerdown', bar, 150, 110);
+    pointer('pointermove', window, 650, 410);
+    pointer('pointerup', window, 650, 410);
+    const before = window.innerWidth;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 700 });
+    fireEvent(window, new Event('resize'));
+    expect(panel().style.left).toBe('300px');
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: before });
+  });
+});
