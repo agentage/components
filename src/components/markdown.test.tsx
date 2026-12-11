@@ -74,3 +74,13 @@ describe('Markdown', () => {
     }
   });
 });
+
+describe('Markdown size', () => {
+  it('md is the note page look: 13.5 px text and larger headings', () => {
+    const { container } = render(<Markdown size="md">{'# Title\n\n## Part\n\ntext'}</Markdown>);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.className).toContain('text-row');
+    expect(root.className).toContain('[&_h2]:text-lg');
+    expect(root.className).not.toContain('text-ui');
+  });
+});

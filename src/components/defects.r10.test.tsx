@@ -44,12 +44,12 @@ describe('LogView lines', () => {
 });
 
 describe('Markdown task list', () => {
-  it('wraps each task box in a 24 px label target', () => {
-    const { container } = render(<Markdown>{'- [x] done\n- [ ] todo'}</Markdown>);
-    const boxes = container.querySelectorAll('input[type="checkbox"]');
-    expect(boxes).toHaveLength(2);
-    expect(boxes[0].parentElement?.tagName).toBe('LABEL');
-    expect(boxes[0].parentElement?.className).toContain('size-6');
-    expect(boxes[0].className).not.toContain('size-');
+  it('names each task box by its text inside a label with a 24 px target', () => {
+    render(<Markdown>{'- [x] done\n- [ ] todo'}</Markdown>);
+    const box = screen.getByRole('checkbox', { name: 'done' });
+    const label = box.parentElement as HTMLElement;
+    expect(label.tagName).toBe('LABEL');
+    expect(label.className).toContain('py-0.5');
+    expect(screen.getByRole('checkbox', { name: 'todo' })).not.toBeNull();
   });
 });
