@@ -3,6 +3,7 @@ import { sections } from './sections';
 import * as Breadcrumb from '../demos/breadcrumb';
 import * as NavList from '../demos/nav-list';
 import * as NavRow from '../demos/nav-row';
+import * as Outline from '../demos/outline';
 import * as Page from '../demos/page';
 import * as PageHeader from '../demos/page-header';
 import * as SectionIndex from '../demos/section-index';
@@ -104,6 +105,15 @@ export const NAVIGATION: CategoryEntry = {
       exports: ['SectionIndex', 'useScrollSpy'],
       parts: [],
       demos: sections(SectionIndex),
+    },
+    {
+      slug: 'outline',
+      name: 'Outline',
+      description:
+        'The contents of a note: heading rows by level, the heading in view marked, roving focus.',
+      exports: ['Outline'],
+      parts: [],
+      demos: sections(Outline),
     },
     {
       slug: 'page',

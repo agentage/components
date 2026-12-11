@@ -93,6 +93,8 @@ export type {
   SettingsRowProps,
   SettingsSectionProps,
 } from './settings-layout';
+export { Outline } from './outline';
+export type { OutlineItem, OutlineProps } from './outline';
 export { Page } from './page';
 export type { PageProps } from './page';
 export { MetaItem, PageHeader } from './page-header';
