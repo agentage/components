@@ -6,7 +6,7 @@ import { ChatIcon } from './patterns/chat.parts';
 import { PROMPT } from '../lib/chat-data';
 
 const Attach = () => (
-  <IconButton icon={<ChatIcon name="clip" />} aria-label="Add context" onClick={() => undefined} />
+  <IconButton icon={<ChatIcon name="clip" />} label="Add context" onClick={() => undefined} />
 );
 
 export const Example = () => {

@@ -55,7 +55,7 @@ const dot = (tone: Tone) => <StatusGlyph shape="dot" tone={tone} label={tone} />
 
 const Actions = () => (
   <DropdownMenu
-    trigger={<IconButton icon={<EditIcon />} onClick={() => {}} title="Actions" size="sm" />}
+    trigger={<IconButton icon={<EditIcon />} onClick={() => {}} label="Actions" size="sm" />}
   >
     <DropdownMenuLabel>Deployment</DropdownMenuLabel>
     <DropdownMenuItem>View logs</DropdownMenuItem>

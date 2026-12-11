@@ -131,7 +131,7 @@ export const SecretInput = React.forwardRef<HTMLInputElement, SecretInputProps>(
           <IconButton
             size="sm"
             icon={<Eye off={shown} />}
-            aria-label={shown ? 'Hide value' : 'Show value'}
+            label={shown ? 'Hide value' : 'Show value'}
             pressed={shown}
             disabled={disabled || draft === ''}
             onClick={() => setShown((s) => !s)}

@@ -1,6 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { withDescribedBy } from '../lib/aria';
 import { useOverlayLayer } from '../lib/overlay-layer';
@@ -13,6 +22,8 @@ export interface TooltipProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   children: React.ReactElement;
   side?: AnchorSide;
   delayMs?: number;
+  /** The content repeats the trigger's accessible name, so it is not linked as a description. */
+  names?: boolean;
 }
 
 export const Tooltip = ({
@@ -20,6 +31,7 @@ export const Tooltip = ({
   children,
   side = 'top',
   delayMs = 300,
+  names = false,
   className,
   ...props
 }: TooltipProps): React.JSX.Element => {
@@ -30,8 +42,18 @@ export const Tooltip = ({
   const mounted = useMounted();
   const tooltipId = `${useId()}-tooltip`;
   const showing = open && mounted;
+  // The wrapper has no box (display: contents), so the surface anchors on the trigger itself.
+  const triggerRef = useMemo(
+    () =>
+      ({
+        get current() {
+          return (anchorRef.current?.firstElementChild ?? anchorRef.current) as HTMLElement | null;
+        },
+      }) as RefObject<HTMLElement | null>,
+    []
+  );
 
-  const { top, left } = useAnchorPosition(anchorRef, surfaceRef, showing, {
+  const { top, left } = useAnchorPosition(triggerRef, surfaceRef, showing, {
     side,
     align: 'center',
   });
@@ -53,7 +75,7 @@ export const Tooltip = ({
   return (
     <span
       ref={anchorRef}
-      className="relative inline-flex"
+      className="contents"
       // Touch never opens a tooltip: the tap already activates the trigger underneath.
       onPointerEnter={(event) => {
         if (event.pointerType !== 'touch') show(delayMs);
@@ -63,7 +85,7 @@ export const Tooltip = ({
       onBlur={hide}
       data-slot="tooltip"
     >
-      {withDescribedBy(children, showing ? tooltipId : undefined)}
+      {names ? children : withDescribedBy(children, showing ? tooltipId : undefined)}
       {showing &&
         createPortal(
           <div

@@ -100,9 +100,7 @@ export const Composition = () => {
         <Row className="h-12 justify-end rounded-lg border border-border px-3">
           <DropdownMenu
             aria-label="More"
-            trigger={
-              <IconButton icon={<MoreIcon />} aria-label="More actions" onClick={() => {}} />
-            }
+            trigger={<IconButton icon={<MoreIcon />} label="More actions" onClick={() => {}} />}
           >
             <DropdownMenuItem icon={<UiIcon name="globe" />}>Copy link</DropdownMenuItem>
             <DropdownMenuItem icon={<UiIcon name="help" />}>Keyboard shortcuts</DropdownMenuItem>

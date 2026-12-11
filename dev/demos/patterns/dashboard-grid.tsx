@@ -66,7 +66,7 @@ export const Example = () => {
           <DatePicker mode="range" value={range} onValueChange={setRange} />
           <IconButton
             icon={<UiIcon name="refresh" />}
-            title="Refresh all cards"
+            label="Refresh all cards"
             disabled={refreshing}
             onClick={refresh}
           />

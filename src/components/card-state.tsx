@@ -169,7 +169,7 @@ export const CardMeta = ({ source, updatedAt, stale, onRefresh, refreshing }: Ca
       <IconButton
         size="sm"
         icon={<RefreshIcon />}
-        aria-label="Refresh"
+        label="Refresh"
         // aria-disabled, not disabled: a disabled button drops keyboard focus to the page.
         aria-disabled={refreshing || undefined}
         aria-busy={refreshing || undefined}

@@ -78,7 +78,7 @@ export const BoardColumnHead = ({
           <IconButton
             size="sm"
             icon={<Plus />}
-            aria-label={`Add to ${label}`}
+            label={`Add to ${label}`}
             onClick={() => onAdd(column.key)}
           />
         )

@@ -146,7 +146,7 @@ export const Example = () => {
               </div>
               <div className="pt-[22px]">
                 <IconButton
-                  aria-label={`Delete ${r.name || 'new variable'}`}
+                  label={`Delete ${r.name || 'new variable'}`}
                   icon={<TrashIcon />}
                   onClick={() => (r.secret && r.isSet ? setDeleting(r) : remove(r))}
                 />

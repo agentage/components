@@ -21,13 +21,13 @@ export const Variants = () => (
             <IconButton
               size="sm"
               icon={<ChatIcon name="copy" />}
-              aria-label="Copy answer"
+              label="Copy answer"
               onClick={() => undefined}
             />
             <IconButton
               size="sm"
               icon={<ChatIcon name="retry" />}
-              aria-label="Retry"
+              label="Retry"
               onClick={() => undefined}
             />
           </>

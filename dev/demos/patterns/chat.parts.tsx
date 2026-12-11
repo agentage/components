@@ -117,11 +117,7 @@ export const Composer = ({
     <Strip percent={percent} clock={clock} meter={meter} />
     <PromptInput
       attach={
-        <IconButton
-          icon={<ChatIcon name="clip" />}
-          aria-label="Add context"
-          onClick={() => undefined}
-        />
+        <IconButton icon={<ChatIcon name="clip" />} label="Add context" onClick={() => undefined} />
       }
       {...props}
     />
@@ -145,10 +141,10 @@ export const ChatPanel = ({ children, className }: { children: ReactNode; classN
       </span>
       <IconButton
         icon={<ChatIcon name="expand" />}
-        aria-label="Expand with details"
+        label="Expand with details"
         onClick={() => undefined}
       />
-      <IconButton icon={<ChatIcon name="plus" />} aria-label="New chat" onClick={() => undefined} />
+      <IconButton icon={<ChatIcon name="plus" />} label="New chat" onClick={() => undefined} />
     </div>
     {children}
   </section>
@@ -160,13 +156,13 @@ export const AnswerActions = () => (
     <IconButton
       size="sm"
       icon={<ChatIcon name="copy" />}
-      aria-label="Copy answer"
+      label="Copy answer"
       onClick={() => undefined}
     />
     <IconButton
       size="sm"
       icon={<ChatIcon name="retry" />}
-      aria-label="Retry"
+      label="Retry"
       onClick={() => undefined}
     />
   </>
