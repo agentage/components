@@ -1,6 +1,7 @@
 import type { CategoryEntry } from '../registry';
 import { sections } from './sections';
 import * as Breadcrumb from '../demos/breadcrumb';
+import * as NavList from '../demos/nav-list';
 import * as NavRow from '../demos/nav-row';
 import * as PageHeader from '../demos/page-header';
 import * as SectionIndex from '../demos/section-index';
@@ -12,6 +13,16 @@ export const NAVIGATION: CategoryEntry = {
   label: 'Navigation',
   description: 'Trees, tabs, paths and page headers.',
   components: [
+    {
+      slug: 'nav-list',
+      name: 'NavList and NavItem',
+      core: true,
+      description:
+        'The 30 px app shell nav row as a link or button: current, trailing meta, hover action, expand chevron, section heading.',
+      exports: ['NavList', 'NavItem', 'NavHeading'],
+      parts: ['IconButton', 'DisclosureChevron'],
+      demos: sections(NavList),
+    },
     {
       slug: 'nav-row',
       name: 'NavRow and NavTree',

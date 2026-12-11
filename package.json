@@ -220,6 +220,10 @@
       "types": "./dist/components/message.d.ts",
       "import": "./dist/components/message.js"
     },
+    "./nav-list": {
+      "types": "./dist/components/nav-list.d.ts",
+      "import": "./dist/components/nav-list.js"
+    },
     "./nav-tree": {
       "types": "./dist/components/nav-tree.d.ts",
       "import": "./dist/components/nav-tree.js"
