@@ -77,7 +77,7 @@ export const Sizes = () => {
   const [win, setWin] = useState(false);
   return (
     <div className="space-y-5">
-      <Block caption="size sm 384 px, md 448 px (default), lg 672 px.">
+      <Block caption="size sm 440 px, md 560 px (default), lg 800 px, xl the 1020 x 800 px settings box.">
         <Row>
           {(['sm', 'md', 'lg'] as const).map((s) => (
             <Button key={s} variant="outline" onClick={() => setSize(s)}>
