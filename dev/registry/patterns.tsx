@@ -21,6 +21,7 @@ import * as MonitorDetail from '../demos/patterns/monitor-detail';
 import * as PageHeaderProgress from '../demos/patterns/page-header-progress';
 import * as Secrets from '../demos/patterns/secrets';
 import * as SettingsForm from '../demos/patterns/settings-form';
+import * as SettingsPage from '../demos/patterns/settings-page';
 import * as StatusPage from '../demos/patterns/status-page';
 
 /** One page section per demo module, in the order given; the first is the Example. */
@@ -130,10 +131,14 @@ export const PATTERNS: CategoryEntry = {
       slug: 'settings-form',
       name: 'Settings form',
       description:
-        'Sections of fields beside an index with a dirty bar, plus secret variables with a show-once token and delete by typing.',
+        'The app shell settings dialog: searchable section list, account, usage, appearance with interface zoom, notifications, extensions and hosts. Plus a long settings page with a dirty bar and secret variables.',
       exports: [],
-      sources: ['settings-form', 'secrets'],
-      demos: parts(['Example', SettingsForm], ['Secrets and variables', Secrets]),
+      sources: ['settings-form', 'settings-sections', 'settings-page', 'secrets'],
+      demos: parts(
+        ['Example', SettingsForm],
+        ['Settings page with a dirty bar', SettingsPage],
+        ['Secrets and variables', Secrets]
+      ),
     },
     {
       slug: 'logs-explorer',
