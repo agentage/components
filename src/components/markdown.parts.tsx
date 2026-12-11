@@ -65,12 +65,9 @@ export const MARKDOWN_COMPONENTS: Components = {
   li: ({ node: _n, ...p }) => <li className="my-0.5" {...p} />,
   input: ({ node: _n, className, ...p }) =>
     p.type === 'checkbox' ? (
-      // A 24 px target around the 14 px task box; the label passes a press on to it.
-      <label className="-my-1.5 mr-0.5 -ml-[5px] inline-flex size-6 items-center justify-center align-middle">
-        <input
-          className={cn('m-0 size-3.5 accent-primary disabled:cursor-default', className)}
-          {...p}
-        />
+      // A 24 px target around the native task box; the label passes a press on to it.
+      <label className="-mx-[5.5px] -my-[5.5px] inline-flex size-6 items-center justify-center">
+        <input className={cn('m-0 disabled:cursor-default', className)} {...p} />
       </label>
     ) : (
       <input className={className} {...p} />

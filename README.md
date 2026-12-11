@@ -103,15 +103,15 @@ Full walkthrough: [ds.agentage.io/install](https://ds.agentage.io/install).
 
 ## What's in it
 
-56 documented component pages in seven categories plus 11 patterns, each with props generated from
+61 documented component pages in seven categories plus 11 patterns, each with props generated from
 the source. The **Core** set (Button, Card, Input, Select, List, DataView, Dialog, Toast and more)
 sits at the top of the docs sidebar.
 
 | Category                                                          | What's there                                                                                                                                                           |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Foundations](https://ds.agentage.io/components/foundations) (10) | Button, IconButton, Badge, Chip, Avatar, Kbd, Skeleton and Spinner, StatusGlyph and PriorityGlyph, Prose, CopyButton                                                   |
-| [Forms](https://ds.agentage.io/components/forms) (11)             | Input and Textarea, SecretInput, Select, TreeSelect, DatePicker, Checkbox and Switch, RadioGroup, ToggleGroup, FormField and Label, Section, InlineEdit                |
-| [Navigation](https://ds.agentage.io/components/navigation) (6)    | NavRow and NavTree, Sidebar, Tabs, Breadcrumb, SectionIndex, PageHeader                                                                                                |
+| [Forms](https://ds.agentage.io/components/forms) (12)             | Input and Textarea, SearchField, SecretInput, Select, TreeSelect, DatePicker, Checkbox and Switch, RadioGroup, ToggleGroup, FormField and Label, Section, InlineEdit   |
+| [Navigation](https://ds.agentage.io/components/navigation) (10)   | NavList and NavItem, TreeView, NavRow and NavTree, Sidebar, Tabs, TabStrip, Breadcrumb, SectionIndex, Page, PageHeader                                                 |
 | [Lists and data](https://ds.agentage.io/components/lists) (6)     | List (with GroupHeader), Table and Pagination, DataView, ListToolbar, LogView, DataTree                                                                                |
 | [Display](https://ds.agentage.io/components/display) (12)         | Card, StatCard, Sparkline, DescriptionList, Progress, StatusBar, RelativeTime, CodeBlock, ContentBlocks, EmptyState, Accordion and Collapsible, StepList and CheckList |
 | [Overlays](https://ds.agentage.io/components/overlays) (7)        | Dialog, Sheet, Popover, Tooltip, DropdownMenu, Command palette, Resizable panels                                                                                       |

@@ -50,5 +50,6 @@ describe('Markdown task list', () => {
     expect(boxes).toHaveLength(2);
     expect(boxes[0].parentElement?.tagName).toBe('LABEL');
     expect(boxes[0].parentElement?.className).toContain('size-6');
+    expect(boxes[0].className).not.toContain('size-');
   });
 });
