@@ -13,8 +13,9 @@ export const switchVariants = cva(
   {
     variants: {
       size: {
-        md: 'h-4.5 w-7.5 border p-0.5',
-        sm: 'h-3.5 w-6 border p-px',
+        // The ::after box widens the target to 24 px high without changing the look.
+        md: "h-4.5 w-7.5 border p-0.5 after:absolute after:inset-x-0 after:-inset-y-[4px] after:content-['']",
+        sm: "h-3.5 w-6 border p-px after:absolute after:inset-x-0 after:-inset-y-[6px] after:content-['']",
       },
       checked: {
         true: 'border-primary bg-primary',

@@ -63,6 +63,18 @@ export const MARKDOWN_COMPONENTS: Components = {
   ul: ({ node: _n, ...p }) => <ul className="m-0 list-disc pl-[18px]" {...p} />,
   ol: ({ node: _n, ...p }) => <ol className="m-0 list-decimal pl-[18px]" {...p} />,
   li: ({ node: _n, ...p }) => <li className="my-0.5" {...p} />,
+  input: ({ node: _n, className, ...p }) =>
+    p.type === 'checkbox' ? (
+      // A 24 px target around the 14 px task box; the label passes a press on to it.
+      <label className="-my-1.5 mr-0.5 -ml-[5px] inline-flex size-6 items-center justify-center align-middle">
+        <input
+          className={cn('m-0 size-3.5 accent-primary disabled:cursor-default', className)}
+          {...p}
+        />
+      </label>
+    ) : (
+      <input className={className} {...p} />
+    ),
   a: ({ node: _n, children, ...p }) => (
     <a
       className="rounded-sm text-primary-emphasis underline underline-offset-4 hover:text-foreground focus-ring"

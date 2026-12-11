@@ -141,7 +141,7 @@ describe('RadioGroup class strings', () => {
   it('keeps the disabled item label class string byte-identical', () => {
     tree();
     expect((screen.getAllByRole('radio')[1].parentElement as HTMLElement).className).toBe(
-      'flex items-center gap-2 text-ui opacity-50 cursor-not-allowed pl-2'
+      'flex items-center gap-2 text-ui opacity-50 cursor-default pl-2'
     );
   });
 
@@ -167,5 +167,22 @@ describe('RadioGroup class strings', () => {
     );
     expect(screen.getByTestId('group')).toBe(screen.getByRole('radiogroup'));
     expect(screen.getByTestId('item')).toBe(screen.getByRole('radio'));
+  });
+});
+
+describe('RadioGroup targets', () => {
+  it('gives the 16 px circle a 24 px target and a native disabled state', () => {
+    render(
+      <RadioGroup value="a" aria-label="Plan">
+        <RadioGroupItem value="a">A</RadioGroupItem>
+        <RadioGroupItem value="b" disabled>
+          B
+        </RadioGroupItem>
+      </RadioGroup>
+    );
+    const [a, b] = screen.getAllByRole('radio') as HTMLButtonElement[];
+    expect(a.className).toContain('after:-inset-[5px]');
+    expect(b.disabled).toBe(true);
+    expect(b.className).toContain('disabled:cursor-default');
   });
 });

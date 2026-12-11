@@ -38,7 +38,7 @@ afterEach(() => window.getSelection()?.removeAllRanges());
 describe('LogView behaviour', () => {
   it('renders and copies a line with a time that is not a date', () => {
     render(<LogView lines={[{ id: 'x', time: 'garbage', level: 'info', message: 'boom' }]} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Copy line' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Copy line 1' }));
     expect(writeText).toHaveBeenCalledWith('garbage INFO boom');
     fireEvent.keyDown(grid(), { key: 'ArrowDown' });
     fireEvent.keyDown(grid(), { key: 'c', code: 'KeyC', ctrlKey: true });

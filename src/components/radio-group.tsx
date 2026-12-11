@@ -10,14 +10,16 @@ const ITEM_SELECTOR = '[data-slot="radio-group-item"]';
 
 export const radioGroupItemVariants = cva('flex items-center gap-2 text-ui', {
   variants: {
-    disabled: { true: 'opacity-50 cursor-not-allowed', false: 'cursor-pointer' },
+    disabled: { true: 'opacity-50 cursor-default', false: 'cursor-pointer' },
   },
   defaultVariants: { disabled: false },
 });
 
 export const radioGroupIndicatorVariants = cva(
   [
-    'flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors',
+    'relative flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors disabled:cursor-default',
+    // A 24 px target around the 16 px circle.
+    "after:absolute after:-inset-[5px] after:rounded-full after:content-['']",
     'focus-ring',
   ],
   {
