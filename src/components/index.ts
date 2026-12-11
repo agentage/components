@@ -106,6 +106,8 @@ export type {
   TabsTriggerProps,
   TabsVariant,
 } from './tabs';
+export { TreeView } from './tree-view';
+export type { TreeItemState, TreeViewItem, TreeViewProps } from './tree-view';
 
 // Lists and data: rows, tables, the DataView, its toolbar, logs and data trees.
 

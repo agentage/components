@@ -384,6 +384,10 @@
       "types": "./dist/components/tree-select.d.ts",
       "import": "./dist/components/tree-select.js"
     },
+    "./tree-view": {
+      "types": "./dist/components/tree-view.d.ts",
+      "import": "./dist/components/tree-view.js"
+    },
     "./truncate": {
       "types": "./dist/components/truncate.d.ts",
       "import": "./dist/components/truncate.js"

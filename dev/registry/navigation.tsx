@@ -7,6 +7,7 @@ import * as PageHeader from '../demos/page-header';
 import * as SectionIndex from '../demos/section-index';
 import * as Sidebar from '../demos/sidebar';
 import * as Tabs from '../demos/tabs';
+import * as TreeView from '../demos/tree-view';
 
 export const NAVIGATION: CategoryEntry = {
   slug: 'navigation',
@@ -22,6 +23,16 @@ export const NAVIGATION: CategoryEntry = {
       exports: ['NavList', 'NavItem', 'NavHeading'],
       parts: ['IconButton', 'DisclosureChevron'],
       demos: sections(NavList),
+    },
+    {
+      slug: 'tree-view',
+      name: 'TreeView',
+      core: true,
+      description:
+        'A data-driven file tree (WAI-ARIA tree view): 30 or 26 px rows, 14 px a level, counts, selected and current.',
+      exports: ['TreeView'],
+      parts: ['DisclosureChevron'],
+      demos: sections(TreeView),
     },
     {
       slug: 'nav-row',
