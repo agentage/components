@@ -4,8 +4,8 @@ import * as React from 'react';
 import { cn } from '../lib/utils';
 import { DisclosureChevron } from './disclosure';
 import { IconButton } from './icon-button';
+import { navListKeyDown } from './nav-list.keys';
 import {
-  navHeadingVariants,
   navItemActionVariants,
   navItemLinkVariants,
   navItemTrailingVariants,
@@ -15,13 +15,35 @@ import {
 
 export type NavListProps = React.HTMLAttributes<HTMLUListElement>;
 
-/** A list of app shell nav rows (links or buttons); put it in a `nav` landmark. */
+/** A list of app shell nav rows (links or buttons); put it in a `nav` landmark. Up and Down move the focus. */
 export const NavList = React.forwardRef<HTMLUListElement, NavListProps>(
-  ({ className, ...props }, ref) => (
-    <ul ref={ref} className={cn(navListVariants(), className)} data-slot="nav-list" {...props} />
+  ({ className, onKeyDown, ...props }, ref) => (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- arrow keys between the row links inside
+    <ul
+      ref={ref}
+      className={cn(navListVariants(), className)}
+      data-slot="nav-list"
+      onKeyDown={(e) => {
+        onKeyDown?.(e);
+        if (!e.defaultPrevented) navListKeyDown(e);
+      }}
+      {...props}
+    />
   )
 );
 NavList.displayName = 'NavList';
+
+export type NavSeparatorProps = React.LiHTMLAttributes<HTMLLIElement>;
+
+/** A 1 px rule between groups of rows, inset like the row text. */
+export const NavSeparator = ({ className, ...props }: NavSeparatorProps) => (
+  <li
+    role="separator"
+    className={cn('mx-2.5 my-1.5 h-px shrink-0 bg-border', className)}
+    data-slot="nav-separator"
+    {...props}
+  />
+);
 
 export interface NavItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   /** A link when set, otherwise a button. */
@@ -153,45 +175,5 @@ export const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(
 );
 NavItem.displayName = 'NavItem';
 
-export interface NavHeadingProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** A control shown on hover or focus at the right, for example an add button. */
-  action?: React.ReactNode;
-  /** Set it to make the title a collapse button (the chevron shows on hover). */
-  expanded?: boolean;
-  onExpandedChange?: (expanded: boolean) => void;
-}
-
-/** A 26 px section heading over a `NavList`; give the list `aria-labelledby` its id. */
-export const NavHeading = React.forwardRef<HTMLDivElement, NavHeadingProps>(
-  ({ action, expanded, onExpandedChange, className, children, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(navHeadingVariants(), className)}
-      data-slot="nav-heading"
-      {...props}
-    >
-      {expanded === undefined ? (
-        <span className="min-w-0 truncate">{children}</span>
-      ) : (
-        <button
-          type="button"
-          aria-expanded={expanded}
-          onClick={() => onExpandedChange?.(!expanded)}
-          className="flex min-h-6 cursor-pointer items-center gap-1 rounded-row focus-ring"
-        >
-          {children}
-          <DisclosureChevron
-            open={expanded}
-            className="size-3.5 text-current opacity-0 group-hover/head:opacity-100 group-focus-within/head:opacity-100"
-          />
-        </button>
-      )}
-      {action != null && (
-        <span className="invisible ml-auto flex group-hover/head:visible group-focus-within/head:visible has-[[aria-expanded=true]]:visible">
-          {action}
-        </span>
-      )}
-    </div>
-  )
-);
-NavHeading.displayName = 'NavHeading';
+export { NavHeading } from './nav-heading';
+export type { NavHeadingProps } from './nav-heading';

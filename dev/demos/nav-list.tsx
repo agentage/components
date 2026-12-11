@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { IconButton, NavHeading, NavItem, NavList } from '../../src';
+import { IconButton, NavHeading, NavItem, NavList, NavSeparator } from '../../src';
 import { Block } from '../components/demo';
 import { ShellIcon } from '../lib/shell-icons';
 
@@ -46,7 +46,7 @@ export const Example = () => {
   };
   const row = (id: string) => ({ href: `#${id}`, current: current === id, onClick: go(id) });
   return (
-    <Block caption="30 px rows: links or buttons, aria-current, trailing meta, a hover-only action and an expand chevron. Hover a row to see its action.">
+    <Block caption="30 px rows: links or buttons, aria-current, trailing meta, a hover-only action and an expand chevron; Up and Down move between rows, NavSeparator splits groups. Hover a row to see its action.">
       <Frame>
         <nav aria-label="Main">
           <NavList>
@@ -55,6 +55,10 @@ export const Example = () => {
             </NavItem>
             <NavItem icon={<ShellIcon name="zap" />} {...row('automations')}>
               Automations
+            </NavItem>
+            <NavSeparator />
+            <NavItem icon={<ShellIcon name="history" />} {...row('history')}>
+              History
             </NavItem>
           </NavList>
           <NavHeading

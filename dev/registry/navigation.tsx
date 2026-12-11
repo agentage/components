@@ -22,7 +22,7 @@ export const NAVIGATION: CategoryEntry = {
       core: true,
       description:
         'The 30 px app shell nav row as a link or button: current, trailing meta, hover action, expand chevron, section heading.',
-      exports: ['NavList', 'NavItem', 'NavHeading'],
+      exports: ['NavList', 'NavItem', 'NavHeading', 'NavSeparator'],
       parts: ['IconButton', 'DisclosureChevron'],
       demos: sections(NavList),
     },

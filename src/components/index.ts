@@ -82,8 +82,8 @@ export {
   BreadcrumbSeparator,
 } from './breadcrumb';
 export type { BreadcrumbEllipsisProps, BreadcrumbProps } from './breadcrumb';
-export { NavHeading, NavItem, NavList } from './nav-list';
-export type { NavHeadingProps, NavItemProps, NavListProps } from './nav-list';
+export { NavHeading, NavItem, NavList, NavSeparator } from './nav-list';
+export type { NavHeadingProps, NavItemProps, NavListProps, NavSeparatorProps } from './nav-list';
 export { NavRow, NavTree } from './nav-tree';
 export type { NavRowProps, NavTreeProps } from './nav-tree';
 export { Page } from './page';
