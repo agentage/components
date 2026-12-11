@@ -1,73 +1,52 @@
 'use client';
 import { useState } from 'react';
-import { IconButton, Tooltip } from '../../src';
+import { IconButton } from '../../src';
 import { Block, Row } from '../components/demo';
-import { BotIcon, EditIcon, InfoIcon, ServerIcon } from '../lib/icons';
+import { ShellIcon } from '../lib/shell-icons';
 
 export const Example = () => (
-  <Block caption="An icon-only control needs a title or aria-label; the title also shows as the native tooltip.">
+  <Block caption="An icon-only control: `label` is required, names the button and shows as its tooltip.">
     <Row>
-      <IconButton icon={<EditIcon />} title="Edit" onClick={() => {}} />
+      <IconButton icon={<ShellIcon name="pencil" />} label="Edit" onClick={() => {}} />
+      <IconButton icon={<ShellIcon name="share" />} label="Share" onClick={() => {}} />
+      <IconButton icon={<ShellIcon name="info" />} label="Help" onClick={() => {}} />
     </Row>
   </Block>
 );
 
 export const Sizes = () => (
-  <Block caption="Size sm is 24 px with a 14 px icon; md is 28 px with a 16 px icon.">
+  <Block caption="md is 28 px with a 16 px icon (headers); sm is 24 px with a 14 px icon (inside rows and fields).">
     <Row className="gap-3">
-      <IconButton size="sm" icon={<EditIcon />} title="Edit small" onClick={() => {}} />
-      <IconButton size="md" icon={<EditIcon />} title="Edit medium" onClick={() => {}} />
+      <IconButton size="md" icon={<ShellIcon name="plus" />} label="New tab" onClick={() => {}} />
+      <IconButton size="sm" icon={<ShellIcon name="close" />} label="Close" onClick={() => {}} />
     </Row>
   </Block>
 );
 
 export const States = () => {
-  const [view, setView] = useState<'list' | 'grid'>('list');
+  const [panel, setPanel] = useState(true);
   return (
     <div className="space-y-5">
-      <Block caption="Pressed keeps the accent surface on, for toggles such as a view switch.">
+      <Block caption="Pressed keeps the accent surface on and turns the icon primary, for toggles.">
         <Row className="gap-1">
           <IconButton
-            icon={<ServerIcon />}
-            title="List view"
-            pressed={view === 'list'}
-            onClick={() => {
-              setView('list');
-            }}
-          />
-          <IconButton
-            icon={<BotIcon />}
-            title="Card view"
-            pressed={view === 'grid'}
-            onClick={() => {
-              setView('grid');
-            }}
+            icon={<ShellIcon name="panel" />}
+            label="Show right panel"
+            pressed={panel}
+            onClick={() => setPanel((p) => !p)}
           />
         </Row>
       </Block>
-      <Block caption="Disabled drops to half opacity and shows the not-allowed cursor.">
+      <Block caption="Disabled uses the native attribute: half opacity, no hover fill, default cursor.">
         <Row className="gap-1">
-          <IconButton icon={<EditIcon />} title="Edit" disabled onClick={() => {}} />
-          <IconButton icon={<InfoIcon />} title="Info" disabled onClick={() => {}} />
+          <IconButton
+            icon={<ShellIcon name="trash" />}
+            label="Delete"
+            disabled
+            onClick={() => {}}
+          />
         </Row>
       </Block>
     </div>
   );
 };
-
-export const Composition = () => (
-  <Block caption="Wrap an icon button in a Tooltip when the action needs a visible name on hover.">
-    <Row className="gap-1">
-      <Tooltip content="Edit">
-        <span className="cursor-default">
-          <IconButton icon={<EditIcon />} title="Edit" size="sm" onClick={() => {}} />
-        </span>
-      </Tooltip>
-      <Tooltip content="Info">
-        <span className="cursor-default">
-          <IconButton icon={<InfoIcon />} title="Info" size="sm" onClick={() => {}} />
-        </span>
-      </Tooltip>
-    </Row>
-  </Block>
-);

@@ -28,7 +28,7 @@ export interface SelectProps extends React.HTMLAttributes<HTMLDivElement> {
   searchable?: boolean;
   disabled?: boolean;
   error?: boolean;
-  /** Trigger height: `md` 30 px (default), `sm` 26 px. */
+  /** Trigger height: `md` 30 px (default), `sm` 28 px. */
   size?: 'sm' | 'md';
   /** Texts for the search box placeholder and the empty message. */
   labels?: { search?: string; empty?: string };

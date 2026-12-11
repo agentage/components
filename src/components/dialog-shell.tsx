@@ -44,7 +44,7 @@ export const DialogBackdrop = ({
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 bg-overlay backdrop-blur-sm"
+      className="fixed inset-0 bg-overlay"
       onMouseDown={() => {
         armed.current = !layer || isTopLayer(layer);
       }}
@@ -60,7 +60,7 @@ export const DialogBackdrop = ({
 const XIcon = () => (
   <svg
     viewBox="0 0 24 24"
-    className="size-4 fill-none stroke-current stroke-2"
+    className="size-4 fill-none stroke-current stroke-[1.75]"
     strokeLinecap="round"
     aria-hidden="true"
   >
@@ -78,7 +78,7 @@ export const DialogClose = ({ label = 'Close', className, ...props }: DialogClos
     type="button"
     aria-label={label}
     className={cn(
-      'grid size-7 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-ring',
+      'grid size-7 shrink-0 place-items-center rounded-row text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-ring',
       className
     )}
     data-slot="dialog-close"
@@ -107,7 +107,7 @@ export const DialogTitleBar = ({
   extra,
   close,
 }: DialogTitleBarProps) => (
-  <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
+  <div className="flex min-h-11 items-center justify-between gap-3 border-b border-border py-1.5 pr-2 pl-[18px]">
     <div className="min-w-0 flex-1">
       {title != null && (
         <h2 id={titleId} className="m-0 text-sm font-semibold text-foreground">

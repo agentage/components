@@ -8,7 +8,7 @@ import { CodeBody } from './code-block.body';
 
 export const codeBlockCopyVariants = cva(
   [
-    'absolute right-2 top-2 grid size-6 place-items-center rounded-lg transition-colors duration-fast [&_svg]:size-3.5',
+    'absolute right-2 top-2 grid size-6 cursor-pointer place-items-center rounded-row transition-colors duration-fast [&_svg]:size-3.5 [&_svg]:stroke-[1.75]',
     'text-muted-foreground hover:bg-accent hover:text-foreground',
     'opacity-0 group-hover:opacity-100 focus:opacity-100',
     'focus-ring',
@@ -48,7 +48,7 @@ const CopyIcon = (): React.JSX.Element => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
   >
@@ -64,7 +64,7 @@ const CheckIcon = (): React.JSX.Element => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
   >

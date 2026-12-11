@@ -11,6 +11,7 @@ import { menuItemVariants, menuLabelVariants } from './menu.variants';
 export const MenuCloseContext = React.createContext<{
   close: () => void;
   closeOnSelect?: boolean;
+  size?: 'sm' | 'md';
 }>({ close: () => {} });
 
 export const MENU_ITEM_SELECTOR = ['menuitem', 'menuitemcheckbox', 'menuitemradio']
@@ -55,11 +56,15 @@ export const handleMenuKeyDown = (
 };
 
 export interface MenuItemProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof menuItemVariants> {
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    Omit<VariantProps<typeof menuItemVariants>, 'size'> {
   /** Overrides the menu-level `closeOnSelect`. */
   closeOnClick?: boolean;
   /** Leading 16 px icon; items without one stay aligned with those that have one. */
   icon?: React.ReactNode;
+  /** Right-aligned quiet text, for example a shortcut. */
+  hint?: React.ReactNode;
 }
 
 export const MenuItem = ({
@@ -68,10 +73,11 @@ export const MenuItem = ({
   closeOnClick,
   onClick,
   icon,
+  hint,
   children,
   ...props
 }: MenuItemProps): React.JSX.Element => {
-  const { close, closeOnSelect = true } = React.useContext(MenuCloseContext);
+  const { close, closeOnSelect = true, size } = React.useContext(MenuCloseContext);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>): void => {
     onClick?.(e);
@@ -84,7 +90,7 @@ export const MenuItem = ({
       role="menuitem"
       tabIndex={-1}
       onClick={handleClick}
-      className={cn(menuItemVariants({ variant }), className)}
+      className={cn(menuItemVariants({ variant, size }), className)}
       data-slot="menu-item"
       {...props}
     >
@@ -98,6 +104,11 @@ export const MenuItem = ({
         </span>
       )}
       {children}
+      {hint != null && (
+        <span className="ml-auto shrink-0 pl-4 text-xs text-muted-foreground" data-slot="menu-hint">
+          {hint}
+        </span>
+      )}
     </button>
   );
 };

@@ -62,7 +62,20 @@ export const MARKDOWN_COMPONENTS: Components = {
   p: ({ node: _n, ...p }) => <p className="m-0" {...p} />,
   ul: ({ node: _n, ...p }) => <ul className="m-0 list-disc pl-[18px]" {...p} />,
   ol: ({ node: _n, ...p }) => <ol className="m-0 list-decimal pl-[18px]" {...p} />,
-  li: ({ node: _n, ...p }) => <li className="my-0.5" {...p} />,
+  li: ({ node: _n, className, children, ...p }) =>
+    className?.includes('task-list-item') ? (
+      // The item text names its box; 2 px above and below make the target 24 px high.
+      <li className={cn('my-0.5', className)} {...p}>
+        <label className="-my-0.5 inline-block py-0.5">{children}</label>
+      </li>
+    ) : (
+      <li className={cn('my-0.5', className)} {...p}>
+        {children}
+      </li>
+    ),
+  input: ({ node: _n, className, ...p }) => (
+    <input className={cn('m-0 disabled:cursor-default', className)} {...p} />
+  ),
   a: ({ node: _n, children, ...p }) => (
     <a
       className="rounded-sm text-primary-emphasis underline underline-offset-4 hover:text-foreground focus-ring"

@@ -76,3 +76,13 @@ describe('Switch sizes and states', () => {
     expect(screen.getByRole('switch').id).toBe('notify');
   });
 });
+
+describe('Switch target', () => {
+  it.each([
+    ['md', 'after:-inset-y-[4px]'],
+    ['sm', 'after:-inset-y-[6px]'],
+  ] as const)('widens the %s target to 24 px with %s', (size, cls) => {
+    render(<Switch aria-label="On" size={size} />);
+    expect(screen.getByRole('switch').className).toContain(cls);
+  });
+});

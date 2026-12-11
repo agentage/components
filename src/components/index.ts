@@ -48,6 +48,8 @@ export { Label } from './label';
 export type { LabelProps } from './label';
 export { RadioGroup, RadioGroupItem } from './radio-group';
 export type { RadioGroupItemProps, RadioGroupProps } from './radio-group';
+export { SearchField } from './search-field';
+export type { SearchFieldProps } from './search-field';
 export { SecretInput } from './secret-input';
 export type { SecretInputProps } from './secret-input';
 export { Section, SectionLabel } from './section';
@@ -72,15 +74,29 @@ export type { CronDescription } from '../lib/cron';
 
 export {
   Breadcrumb,
+  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from './breadcrumb';
-export type { BreadcrumbProps } from './breadcrumb';
+export type { BreadcrumbEllipsisProps, BreadcrumbProps } from './breadcrumb';
+export { NavHeading, NavItem, NavList, NavSeparator } from './nav-list';
+export type { NavHeadingProps, NavItemProps, NavListProps, NavSeparatorProps } from './nav-list';
 export { NavRow, NavTree } from './nav-tree';
 export type { NavRowProps, NavTreeProps } from './nav-tree';
+export { SettingsHeading, SettingsLayout, SettingsRow, SettingsSection } from './settings-layout';
+export type {
+  SettingsHeadingProps,
+  SettingsLayoutProps,
+  SettingsRowProps,
+  SettingsSectionProps,
+} from './settings-layout';
+export { Outline } from './outline';
+export type { OutlineItem, OutlineProps } from './outline';
+export { Page } from './page';
+export type { PageProps } from './page';
 export { MetaItem, PageHeader } from './page-header';
 export type { MetaItemProps, PageHeaderAction, PageHeaderProps } from './page-header';
 export { Pagination } from './pagination';
@@ -96,6 +112,8 @@ export {
   SidebarHeader,
 } from './sidebar';
 export type { SidebarContentProps, SidebarProps } from './sidebar';
+export { TabStrip } from './tab-strip';
+export type { TabStripProps, TabStripTab } from './tab-strip';
 export { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs';
 export type {
   TabsContentProps,
@@ -104,6 +122,8 @@ export type {
   TabsTriggerProps,
   TabsVariant,
 } from './tabs';
+export { TreeView } from './tree-view';
+export type { TreeItemState, TreeViewItem, TreeViewProps } from './tree-view';
 
 // Lists and data: rows, tables, the DataView, its toolbar, logs and data trees.
 
@@ -270,8 +290,8 @@ export type { StepListProps, StepProps, StepStatus } from './step-list';
 
 export { Command, CommandEmpty, CommandGroup, CommandItem, CommandSeparator } from './command';
 export type { CommandGroupProps, CommandItemProps, CommandProps } from './command';
-export { Dialog, DialogFooter } from './dialog';
-export type { DialogFooterProps, DialogProps } from './dialog';
+export { Dialog, DialogFooter, DialogWindow } from './dialog';
+export type { DialogFooterProps, DialogProps, DialogWindowProps } from './dialog';
 export {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -280,6 +300,7 @@ export {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
 } from './dropdown-menu';
 export type {
   DropdownMenuCheckboxItemProps,
@@ -289,6 +310,7 @@ export type {
   DropdownMenuRadioGroupProps,
   DropdownMenuRadioItemProps,
   DropdownMenuSeparatorProps,
+  DropdownMenuSubProps,
 } from './dropdown-menu';
 export { Popover } from './popover';
 export type { PopoverProps } from './popover';

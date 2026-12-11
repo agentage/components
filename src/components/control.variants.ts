@@ -14,14 +14,14 @@ export const controlVariants = cva(
   }
 );
 
-/** Form fields (Input, Select, DatePicker triggers): md 30 px, sm 26 px at 12 px. */
+/** Form fields (Input, Select, DatePicker triggers, SearchField): md 30 px, sm 28 px at 12 px. */
 export const fieldVariants = cva(
-  'w-full rounded-md border border-border bg-muted/30 transition-colors duration-fast focus-ring placeholder:text-muted-foreground/60 disabled:cursor-not-allowed disabled:opacity-50',
+  'w-full rounded-row border border-border bg-muted/30 transition-colors duration-fast focus-ring placeholder:text-muted-foreground/60 disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
       size: {
         md: 'h-[30px] px-2.5 text-ui',
-        sm: 'h-[26px] px-2 text-xs',
+        sm: 'h-7 px-2 text-xs',
       },
       error: { true: 'border-destructive', false: '' },
     },

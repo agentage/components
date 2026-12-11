@@ -220,9 +220,21 @@
       "types": "./dist/components/message.d.ts",
       "import": "./dist/components/message.js"
     },
+    "./nav-list": {
+      "types": "./dist/components/nav-list.d.ts",
+      "import": "./dist/components/nav-list.js"
+    },
     "./nav-tree": {
       "types": "./dist/components/nav-tree.d.ts",
       "import": "./dist/components/nav-tree.js"
+    },
+    "./outline": {
+      "types": "./dist/components/outline.d.ts",
+      "import": "./dist/components/outline.js"
+    },
+    "./page": {
+      "types": "./dist/components/page.d.ts",
+      "import": "./dist/components/page.js"
     },
     "./page-header": {
       "types": "./dist/components/page-header.d.ts",
@@ -292,6 +304,10 @@
       "types": "./dist/components/resizable-split-prepaint.d.ts",
       "import": "./dist/components/resizable-split-prepaint.js"
     },
+    "./search-field": {
+      "types": "./dist/components/search-field.d.ts",
+      "import": "./dist/components/search-field.js"
+    },
     "./secret-input": {
       "types": "./dist/components/secret-input.d.ts",
       "import": "./dist/components/secret-input.js"
@@ -307,6 +323,10 @@
     "./select": {
       "types": "./dist/components/select.d.ts",
       "import": "./dist/components/select.js"
+    },
+    "./settings-layout": {
+      "types": "./dist/components/settings-layout.d.ts",
+      "import": "./dist/components/settings-layout.js"
     },
     "./sheet": {
       "types": "./dist/components/sheet.d.ts",
@@ -348,6 +368,10 @@
       "types": "./dist/components/switch.d.ts",
       "import": "./dist/components/switch.js"
     },
+    "./tab-strip": {
+      "types": "./dist/components/tab-strip.d.ts",
+      "import": "./dist/components/tab-strip.js"
+    },
     "./table": {
       "types": "./dist/components/table.d.ts",
       "import": "./dist/components/table.js"
@@ -379,6 +403,10 @@
     "./tree-select": {
       "types": "./dist/components/tree-select.d.ts",
       "import": "./dist/components/tree-select.js"
+    },
+    "./tree-view": {
+      "types": "./dist/components/tree-view.d.ts",
+      "import": "./dist/components/tree-view.js"
     },
     "./truncate": {
       "types": "./dist/components/truncate.d.ts",

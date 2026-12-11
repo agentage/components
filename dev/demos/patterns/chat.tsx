@@ -70,7 +70,7 @@ export const Example = () => {
           actions={
             <IconButton
               icon={<ChatIcon name="plus" />}
-              aria-label="New chat"
+              label="New chat"
               onClick={() => setPrompt('')}
             />
           }

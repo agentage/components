@@ -23,12 +23,12 @@ describe('fieldVariants', () => {
     expect(cls).toContain('h-[30px]');
     expect(cls).toContain('text-ui');
     expect(cls).toContain('focus-ring');
-    expect(cls).toContain('rounded-md');
+    expect(cls).toContain('rounded-row');
   });
 
-  it('is 26 px at 12 px text at size sm', () => {
+  it('is 28 px at 12 px text at size sm', () => {
     const cls = fieldVariants({ size: 'sm' });
-    expect(cls).toContain('h-[26px]');
+    expect(cls).toContain('h-7');
     expect(cls).toContain('text-xs');
   });
 

@@ -114,3 +114,17 @@ describe('DescriptionList inline', () => {
     expect(screen.getByText('96 ms').tagName).toBe('DD');
   });
 });
+
+describe('DescriptionList size', () => {
+  it('md sets 12 px terms beside 13.5 px values', () => {
+    render(
+      <DescriptionList size="md">
+        <DescriptionTerm>Size</DescriptionTerm>
+        <DescriptionDetail>3.3 KB</DescriptionDetail>
+      </DescriptionList>
+    );
+    const cls = screen.getByText('Size').parentElement?.className ?? '';
+    expect(cls).toContain('[&_dt]:text-xs');
+    expect(cls).toContain('text-row');
+  });
+});

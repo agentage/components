@@ -17,8 +17,9 @@ export const OVERLAYS: CategoryEntry = {
       slug: 'dialog',
       name: 'Dialog',
       core: true,
-      description: 'A centred modal dialog; with onConfirm, a confirm dialog with a safe default.',
-      exports: ['Dialog', 'DialogFooter'],
+      description:
+        'A centred modal: 44 px title bar with an 18 px inset, 14 px title and a 28 px close button, an 18 px body at 14 px, a footer bar; four sizes; DialogWindow adds drag, resize and a flush body. With onConfirm, a confirm dialog with Cancel focused.',
+      exports: ['Dialog', 'DialogWindow', 'DialogFooter'],
       parts: ['Button', 'Input', 'Label'],
       demos: sections(Dialog),
     },
@@ -52,9 +53,11 @@ export const OVERLAYS: CategoryEntry = {
       slug: 'dropdown-menu',
       name: 'DropdownMenu',
       core: true,
-      description: 'The menu: 28 px items, 13 px text, checkbox and radio items.',
+      description:
+        'The menu: sm 28 px items at 13 px (default), md 30 px at 13.5 px; hints, checkbox and radio items, submenus.',
       exports: [
         'DropdownMenu',
+        'DropdownMenuSub',
         'DropdownMenuItem',
         'DropdownMenuLabel',
         'DropdownMenuSeparator',

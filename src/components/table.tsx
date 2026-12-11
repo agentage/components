@@ -29,7 +29,11 @@ export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
   storageKey?: string;
   /** Called with the new width in px, or `null` after a reset. */
   onColumnResize?: (columnKey: string, width: number | null) => void;
+  /** md (default): 32 px head, 36 px rows at 13 px; sm: dense 26 px rows at 12 px, 10 px cell inset. */
+  size?: 'sm' | 'md';
 }
+
+const DENSE = '[&_:is(td,th)]:h-[26px] [&_:is(td,th)]:px-2.5 [&_:is(td,th)]:text-xs';
 
 // Empty cva base keeps the pin classes ahead of TABLE_HEAD_BASE, so the merged string is unchanged.
 export const tableHeadVariants = cva('', {
@@ -45,14 +49,14 @@ export const tableHeadVariants = cva('', {
 });
 
 export const Table = React.forwardRef<HTMLTableElement, TableProps>(
-  ({ className, resizable = false, storageKey, onColumnResize, ...props }, ref) => {
+  ({ className, resizable = false, storageKey, onColumnResize, size = 'md', ...props }, ref) => {
     const resize = useTableResize(resizable, storageKey, onColumnResize);
     return (
       <TableResizeContext.Provider value={resize}>
         <div className="relative w-full overflow-auto" data-slot="table-container">
           <table
             ref={ref}
-            className={cn('w-full caption-bottom text-ui', className)}
+            className={cn('w-full caption-bottom text-ui', size === 'sm' && DENSE, className)}
             data-slot="table"
             {...props}
           />

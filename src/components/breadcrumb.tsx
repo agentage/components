@@ -8,7 +8,7 @@ const ChevronIcon = (): React.JSX.Element => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
   >
@@ -43,7 +43,8 @@ export const BreadcrumbList = React.forwardRef<
   <ol
     ref={ref}
     className={cn(
-      'flex items-center gap-1.5 text-ui text-muted-foreground',
+      // The list clips; each link keeps its hover fill inside its own padding, so none is cut.
+      'flex h-7 min-w-0 items-center gap-0.5 overflow-hidden text-row whitespace-nowrap text-muted-foreground',
       'group-data-[variant=path]/crumb:gap-0.5 group-data-[variant=path]/crumb:overflow-x-auto group-data-[variant=path]/crumb:whitespace-nowrap group-data-[variant=path]/crumb:font-mono group-data-[variant=path]/crumb:[scrollbar-width:none] group-data-[variant=path]/crumb:[&::-webkit-scrollbar]:hidden',
       className
     )}
@@ -57,7 +58,10 @@ export const BreadcrumbItem = React.forwardRef<HTMLLIElement, React.HTMLAttribut
   ({ className, ...props }, ref) => (
     <li
       ref={ref}
-      className={cn('inline-flex shrink-0 items-center gap-1.5', className)}
+      className={cn(
+        'inline-flex min-w-0 items-center last:shrink-[0.2] group-data-[variant=path]/crumb:shrink-0',
+        className
+      )}
       data-slot="breadcrumb-item"
       {...props}
     />
@@ -72,9 +76,9 @@ export const BreadcrumbLink = React.forwardRef<
   <a
     ref={ref}
     className={cn(
-      'rounded-md transition-colors hover:text-foreground',
-      'focus-ring',
-      'group-data-[variant=path]/crumb:inline-flex group-data-[variant=path]/crumb:h-7 group-data-[variant=path]/crumb:items-center group-data-[variant=path]/crumb:px-1.5 group-data-[variant=path]/crumb:hover:bg-accent',
+      'block h-7 min-w-0 truncate rounded-row px-1 leading-7 text-current no-underline transition-colors duration-fast',
+      'cursor-pointer hover:bg-accent hover:text-foreground focus-ring',
+      'group-data-[variant=path]/crumb:px-1.5',
       className
     )}
     data-slot="breadcrumb-link"
@@ -93,8 +97,8 @@ export const BreadcrumbPage = React.forwardRef<
     ref={ref}
     aria-current="page"
     className={cn(
-      'font-medium text-foreground',
-      'group-data-[variant=path]/crumb:px-1.5 group-data-[variant=path]/crumb:font-normal',
+      'block min-w-0 truncate px-1 text-foreground',
+      'group-data-[variant=path]/crumb:px-1.5',
       className
     )}
     data-slot="breadcrumb-page"
@@ -112,7 +116,7 @@ export const BreadcrumbSeparator = React.forwardRef<
     role="presentation"
     aria-hidden="true"
     className={cn(
-      'shrink-0 text-muted-foreground group-data-[variant=path]/crumb:opacity-60',
+      'mx-px inline-flex shrink-0 text-muted-foreground group-data-[variant=path]/crumb:opacity-60',
       className
     )}
     data-slot="breadcrumb-separator"
@@ -129,3 +133,25 @@ export const BreadcrumbSeparator = React.forwardRef<
   </li>
 ));
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator';
+
+export type BreadcrumbEllipsisProps = React.HTMLAttributes<HTMLLIElement>;
+
+/** Stands for the collapsed middle crumbs; wrap a menu around it to list them. */
+export const BreadcrumbEllipsis = React.forwardRef<HTMLLIElement, BreadcrumbEllipsisProps>(
+  ({ className, children, ...props }, ref) => (
+    <li
+      ref={ref}
+      className={cn('inline-flex shrink-0 items-center px-1', className)}
+      data-slot="breadcrumb-ellipsis"
+      {...props}
+    >
+      {children ?? (
+        <>
+          <span aria-hidden="true">…</span>
+          <span className="sr-only">More pages</span>
+        </>
+      )}
+    </li>
+  )
+);
+BreadcrumbEllipsis.displayName = 'BreadcrumbEllipsis';

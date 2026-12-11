@@ -133,7 +133,7 @@ export const Example = () => {
             trigger={
               <IconButton
                 icon={<UiIcon name="details" />}
-                title="More actions"
+                label="More actions"
                 onClick={() => {}}
               />
             }

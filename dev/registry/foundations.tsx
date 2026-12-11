@@ -31,7 +31,8 @@ export const FOUNDATIONS: CategoryEntry = {
       slug: 'icon-button',
       name: 'IconButton',
       core: true,
-      description: 'A square icon-only button with a required accessible name and a tooltip title.',
+      description:
+        'A square icon-only button, 28 or 24 px: a required label names it and shows as its tooltip.',
       exports: ['IconButton'],
       parts: [],
       demos: sections(IconButton),

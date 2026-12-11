@@ -49,7 +49,7 @@ describe('Dialog confirm', () => {
 
     confirm.focus();
     fireEvent.keyDown(document, { key: 'Tab' });
-    expect(document.activeElement).toBe(cancel);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Close dialog' }));
   });
 
   it('closes on Escape and restores focus to the opener', () => {
@@ -66,7 +66,7 @@ describe('Dialog confirm', () => {
 });
 
 const confirmClass = (): string | undefined =>
-  document.body.querySelectorAll('[role="alertdialog"] button')[1]?.className;
+  document.body.querySelector('[role="alertdialog"] [data-slot="dialog-confirm"]')?.className;
 
 describe('Dialog confirm buttons', () => {
   it('renders the confirm as a default Button', () => {

@@ -5,6 +5,7 @@ import { type VariantProps } from 'class-variance-authority';
 import { copyText } from '../lib/copy-text';
 import { cn } from '../lib/utils';
 import { buttonVariants } from './button.variants';
+import { iconButtonVariants } from './icon-button';
 
 const CopyIcon = ({ className }: { className?: string }): React.JSX.Element => (
   <svg
@@ -14,7 +15,7 @@ const CopyIcon = ({ className }: { className?: string }): React.JSX.Element => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
   >
@@ -31,7 +32,7 @@ const CheckIcon = ({ className }: { className?: string }): React.JSX.Element => 
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
   >
@@ -47,7 +48,7 @@ const ErrorIcon = ({ className }: { className?: string }): React.JSX.Element => 
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
   >
@@ -66,7 +67,7 @@ export interface CopyButtonProps
   /** Shown briefly when both the async and legacy copy paths fail. */
   errorLabel?: string;
   duration?: number;
-  /** The 24 px square small control with a 14 px glyph, for rows too; `size` is ignored. */
+  /** The 24 px IconButton look (muted, hover fill) with a 14 px glyph; `size` and `variant` are ignored. */
   iconOnly?: boolean;
 }
 
@@ -107,7 +108,9 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
         ref={ref}
         type="button"
         className={cn(
-          buttonVariants({ variant, size: iconOnly ? 'icon-sm' : (size ?? 'sm') }),
+          iconOnly
+            ? iconButtonVariants({ size: 'sm' })
+            : buttonVariants({ variant, size: size ?? 'sm' }),
           className
         )}
         onClick={handle}

@@ -13,6 +13,17 @@ export const Example = () => (
   </Block>
 );
 
+export const Variants = () => (
+  <Block
+    caption="A task list: each box sits in a 24 px target, so a near miss still counts."
+    className="max-w-[460px]"
+  >
+    <Markdown>
+      {'- [x] Ship the tree view\n- [x] Port the tab strip\n- [ ] Replace the shell copies'}
+    </Markdown>
+  </Block>
+);
+
 const useStream = (text: string) => {
   const [n, setN] = useState(text.length);
   const timer = useRef<number | undefined>(undefined);

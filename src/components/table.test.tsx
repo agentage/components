@@ -164,3 +164,20 @@ describe('Table resizable', () => {
     expect(handle('Name').getAttribute('aria-valuenow')).toBe('120');
   });
 });
+
+describe('Table size', () => {
+  it('sm makes the rows dense: 26 px at 12 px', () => {
+    render(
+      <Table size="sm">
+        <TableBody>
+          <TableRow>
+            <TableCell>memory</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    );
+    const cls = screen.getByRole('table').className;
+    expect(cls).toContain('[&_:is(td,th)]:h-[26px]');
+    expect(cls).toContain('[&_:is(td,th)]:text-xs');
+  });
+});

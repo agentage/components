@@ -50,7 +50,7 @@ export const Sizes = () => (
     <Block caption="Size md is 30 px tall and the default.">
       <Input size="md" aria-label="Medium input" placeholder="Medium" />
     </Block>
-    <Block caption="Size sm is 26 px tall at 12 px, for dense toolbars and rows.">
+    <Block caption="Size sm is 28 px tall at 12 px, for dense toolbars and rows.">
       <Input size="sm" aria-label="Small input" placeholder="Small" />
     </Block>
     <Block caption="Textareas follow the same two sizes.">

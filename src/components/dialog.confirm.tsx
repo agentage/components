@@ -4,7 +4,14 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { cn } from '../lib/utils';
 import { OverlayLayerProvider } from '../lib/overlay-layer';
 import { Button } from './button';
-import { DialogBackdrop, DialogPortal, useDialogShell } from './dialog-shell';
+import {
+  DialogBackdrop,
+  DialogClose,
+  DialogPortal,
+  DialogTitleBar,
+  useDialogShell,
+} from './dialog-shell';
+import { DIALOG_BODY, DIALOG_FOOTER, DIALOG_PANEL } from './dialog.styles';
 import { DialogPhrase } from './dialog.phrase';
 import type { DialogProps } from './dialog';
 
@@ -77,33 +84,33 @@ export const ConfirmDialog = ({
             aria-modal="true"
             aria-labelledby={title != null ? titleId : undefined}
             aria-describedby={description != null ? descId : undefined}
-            className={cn(
-              'relative z-10 w-full max-w-md rounded-lg border border-border bg-background p-4 shadow-[var(--shadow-popover)]',
-              className
-            )}
+            className={cn(DIALOG_PANEL, 'max-w-[560px]', className)}
             data-slot="dialog-content"
             {...props}
           >
-            <h2 id={titleId} className="m-0 text-sm font-semibold text-foreground">
-              {title}
-            </h2>
-            {description != null && (
-              <p id={descId} className="mt-1.5 text-ui text-muted-foreground">
-                {description}
-              </p>
-            )}
-            {children != null && <div className="mt-4">{children}</div>}
-            {confirmText != null && (
-              <div className="mt-4">
-                <DialogPhrase
-                  phrase={confirmText}
-                  value={typed}
-                  onChange={setTyped}
-                  confirmLabel={confirmLabel}
-                />
+            <DialogTitleBar
+              titleId={titleId}
+              title={title}
+              descriptionId={descId}
+              description={description}
+              close={
+                <DialogClose label="Close dialog" className="cursor-pointer" onClick={close} />
+              }
+            />
+            {(children != null || confirmText != null) && (
+              <div className={cn(DIALOG_BODY, 'flex flex-col gap-4')}>
+                {children}
+                {confirmText != null && (
+                  <DialogPhrase
+                    phrase={confirmText}
+                    value={typed}
+                    onChange={setTyped}
+                    confirmLabel={confirmLabel}
+                  />
+                )}
               </div>
             )}
-            <div className="mt-4 flex justify-end gap-2">
+            <div className={cn(DIALOG_FOOTER, 'rounded-b-card')} data-slot="dialog-footer">
               <Button type="button" variant="outline" data-cancel onClick={close}>
                 Cancel
               </Button>

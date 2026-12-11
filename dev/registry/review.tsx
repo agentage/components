@@ -1,6 +1,5 @@
 import type { CategoryEntry } from '../registry';
 import { sections } from './sections';
-import * as BeforeAfter from '../demos/before-after';
 import * as CatalogReview from '../demos/catalog-review';
 import * as Variants from '../demos/variants';
 
@@ -24,14 +23,6 @@ export const REVIEW: CategoryEntry = {
         { title: 'Release notes 0.21', Component: CatalogReview.ReleaseNotes },
         { title: 'Known limits', Component: CatalogReview.KnownLimits },
       ],
-    },
-    {
-      slug: 'before-after',
-      name: 'Before and after',
-      description: 'The consolidation over the existing catalog, the previous look next to live.',
-      exports: [],
-      parts: [],
-      demos: sections(BeforeAfter),
     },
     {
       slug: 'variants',

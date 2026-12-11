@@ -65,7 +65,9 @@ export const LogRow = React.memo(
           onClick={() => p.onPick(line.id)}
           style={wrap ? { minHeight: height } : { height }}
           className={cn(
-            'relative flex cursor-pointer items-start gap-2 px-2 font-mono text-xs leading-6 hover:bg-accent',
+            'relative flex items-start gap-2 px-2 font-mono text-xs leading-6 hover:bg-accent',
+            // Only a line with fields opens on click; a plain line is text, not a control.
+            p.expanded === undefined ? 'cursor-default' : 'cursor-pointer',
             MUTED_ON_HOVER,
             wrap && '[content-visibility:auto] [contain-intrinsic-size:auto_24px]',
             p.active && [
@@ -112,7 +114,7 @@ export const LogRow = React.memo(
             role="gridcell"
             className="flex h-6 shrink-0 items-center opacity-0 group-hover/log:opacity-100 group-aria-selected/log:opacity-100"
           >
-            <LazyCopy get={() => lineText(line)} label="Copy line" />
+            <LazyCopy get={() => lineText(line)} label={`Copy line ${String(index + 1)}`} />
           </span>
         </div>
         {p.expanded && (
