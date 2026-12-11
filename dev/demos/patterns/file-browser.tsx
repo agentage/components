@@ -48,6 +48,11 @@ const parentsOf = (path: string): string[] =>
 const Side = ({ path, onOpen }: { path: string; onOpen: (p: string) => void }) => {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(['work', 'work/tasks']);
+  const [seen, setSeen] = useState(path);
+  if (seen !== path) {
+    setSeen(path);
+    setOpen((o) => [...new Set([...o, ...parentsOf(path)])]);
+  }
   const items = filterTree(MEMORY_TREE, q);
   const note = NOTES[path] ? path : null;
   return (
@@ -72,7 +77,7 @@ const Side = ({ path, onOpen }: { path: string; onOpen: (p: string) => void }) =
           aria-label="Files"
           className="min-h-0 flex-1 overflow-auto"
           items={items}
-          expanded={[...new Set([...open, ...(note ? parentsOf(note) : [])])]}
+          expanded={open}
           onExpandedChange={setOpen}
           value={note}
           current={note ?? undefined}

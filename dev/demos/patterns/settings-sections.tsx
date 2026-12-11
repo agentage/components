@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import {
   Chip,
   FormField,
@@ -86,10 +86,11 @@ const Usage = () => (
 
 const Appearance = () => {
   const [zoom, setZoom] = useState('100');
+  const labelId = useId();
   return (
     <SettingsSection title="Appearance" description="One dark theme.">
-      <SettingsHeading id="zoom-label">Interface zoom</SettingsHeading>
-      <RadioGroup size="md" aria-labelledby="zoom-label" value={zoom} onValueChange={setZoom}>
+      <SettingsHeading id={labelId}>Interface zoom</SettingsHeading>
+      <RadioGroup size="md" aria-labelledby={labelId} value={zoom} onValueChange={setZoom}>
         {SETTINGS_ZOOMS.map((z) => (
           <RadioGroupItem key={z} value={String(z)}>
             {z}%
