@@ -33,7 +33,7 @@ describe('Button size scale', () => {
   it('renders the 28 px control metric by default', () => {
     render(<Button>Save</Button>);
     const cls = screen.getByRole('button').className;
-    for (const c of ['h-7', 'px-2.5', 'gap-1.5', 'rounded-lg', 'text-ui', 'font-semibold']) {
+    for (const c of ['h-7', 'px-2.5', 'gap-1.5', 'rounded-row', 'text-ui', 'font-semibold']) {
       expect(cls.split(' ')).toContain(c);
     }
   });
