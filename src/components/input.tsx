@@ -10,7 +10,7 @@ const state = {
 
 export const inputVariants = cva([fieldVariants({ size: null }), 'focus:bg-background'], {
   variants: {
-    /** md 30 px (default), sm 26 px at 12 px. */
+    /** md 30 px (default), sm 28 px at 12 px. */
     size: { sm: fieldVariants({ size: 'sm' }), md: fieldVariants({ size: 'md' }) },
     mono: { true: 'font-mono', false: '' },
     ...state,

@@ -28,7 +28,7 @@ export const Variants = () => {
 };
 
 export const Sizes = () => (
-  <Block caption="Size md is 30 px tall and the default; sm is 26 px.">
+  <Block caption="Size md is 30 px tall and the default; sm is 28 px.">
     <Row>
       <DatePicker size="md" placeholder="Medium" className="w-44" />
       <DatePicker size="sm" placeholder="Small" className="w-44" />

@@ -9,7 +9,7 @@ export const selectTriggerVariants = cva(
   ],
   {
     variants: {
-      /** md 30 px (default), sm 26 px. */
+      /** md 30 px (default), sm 28 px. */
       size: { sm: fieldVariants({ size: 'sm' }), md: fieldVariants({ size: 'md' }) },
       error: { true: 'border-destructive', false: '' },
     },

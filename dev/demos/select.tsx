@@ -52,7 +52,7 @@ export const Variants = () => {
 };
 
 export const Sizes = () => (
-  <Block caption="Size md is 30 px tall and the default; sm is 26 px for dense rows.">
+  <Block caption="Size md is 30 px tall and the default; sm is 28 px for dense rows.">
     <Row>
       <div className="w-40">
         <Select size="md" aria-label="Medium select" defaultValue="active" options={STATUSES} />

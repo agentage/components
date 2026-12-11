@@ -7,6 +7,7 @@ import * as InlineEdit from '../demos/inline-edit';
 import * as Input from '../demos/input';
 import * as Label from '../demos/label';
 import * as RadioGroup from '../demos/radio-group';
+import * as SearchField from '../demos/search-field';
 import * as SecretInput from '../demos/secret-input';
 import * as Section from '../demos/section';
 import * as Select from '../demos/select';
@@ -22,10 +23,20 @@ export const FORMS: CategoryEntry = {
       slug: 'input',
       name: 'Input and Textarea',
       core: true,
-      description: 'Text fields: md 30 px, sm 26 px at 12 px, mono and auto-grow options.',
+      description: 'Text fields: md 30 px, sm 28 px at 12 px, mono and auto-grow options.',
       exports: ['Input', 'Textarea'],
       parts: ['fieldVariants'],
       demos: sections(Input),
+    },
+    {
+      slug: 'search-field',
+      name: 'SearchField',
+      core: true,
+      description:
+        'A search or filter field: leading icon, trailing slot (Kbd or IconButton), 30 or 28 px, one ring on the whole field.',
+      exports: ['SearchField'],
+      parts: ['IconButton', 'Kbd'],
+      demos: sections(SearchField),
     },
     {
       slug: 'secret-input',

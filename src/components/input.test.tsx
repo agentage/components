@@ -11,10 +11,10 @@ describe('Input', () => {
     expect(cls).toContain('border-border');
   });
 
-  it('renders size sm at 26 px with 12 px text', () => {
+  it('renders size sm at 28 px with 12 px text', () => {
     render(<Input placeholder="S" size="sm" />);
     const cls = screen.getByPlaceholderText('S').className;
-    expect(cls).toContain('h-[26px]');
+    expect(cls).toContain('h-7');
     expect(cls).toContain('text-xs');
     expect(cls).not.toContain('h-[30px]');
   });

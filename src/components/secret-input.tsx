@@ -28,7 +28,7 @@ export interface SecretInputProps extends Omit<
   InputProps,
   'type' | 'value' | 'defaultValue' | 'onChange' | 'size'
 > {
-  /** Field height: md 30 px (default), sm 26 px. */
+  /** Field height: md 30 px (default), sm 28 px. */
   size?: 'sm' | 'md';
   /**
    * The unsaved draft. A stored secret never comes back to the client, so it is never a value

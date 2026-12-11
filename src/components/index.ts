@@ -48,6 +48,8 @@ export { Label } from './label';
 export type { LabelProps } from './label';
 export { RadioGroup, RadioGroupItem } from './radio-group';
 export type { RadioGroupItemProps, RadioGroupProps } from './radio-group';
+export { SearchField } from './search-field';
+export type { SearchFieldProps } from './search-field';
 export { SecretInput } from './secret-input';
 export type { SecretInputProps } from './secret-input';
 export { Section, SectionLabel } from './section';

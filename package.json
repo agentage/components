@@ -296,6 +296,10 @@
       "types": "./dist/components/resizable-split-prepaint.d.ts",
       "import": "./dist/components/resizable-split-prepaint.js"
     },
+    "./search-field": {
+      "types": "./dist/components/search-field.d.ts",
+      "import": "./dist/components/search-field.js"
+    },
     "./secret-input": {
       "types": "./dist/components/secret-input.d.ts",
       "import": "./dist/components/secret-input.js"
