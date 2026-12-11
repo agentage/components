@@ -9,9 +9,11 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
   IconButton,
 } from '../../src';
 import { Block, Row } from '../components/demo';
+import { ShellIcon } from '../lib/shell-icons';
 import { UiIcon } from '../lib/ui-icons';
 
 const MoreIcon = () => (
@@ -45,6 +47,41 @@ export const Example = () => (
     </DropdownMenu>
   </Block>
 );
+
+export const Sizes = () => {
+  const [hidden, setHidden] = useState(true);
+  return (
+    <Block caption="size sm is the app shell menu: 30 px rows at 13.5 px. Hints sit at the right, a disabled item keeps the default cursor, DropdownMenuSub nests a menu (hover, Right or Enter opens it; Left or Escape closes it).">
+      <DropdownMenu
+        size="sm"
+        align="start"
+        trigger={<Button variant="outline">Note actions</Button>}
+      >
+        <DropdownMenuItem icon={<ShellIcon name="file" />} hint="Ctrl N">
+          New note
+        </DropdownMenuItem>
+        <DropdownMenuItem icon={<ShellIcon name="pencil" />} hint="F2">
+          Rename
+        </DropdownMenuItem>
+        <DropdownMenuSub label="Move to" icon={<ShellIcon name="folder" />}>
+          <DropdownMenuItem icon={<ShellIcon name="folder" />}>journal</DropdownMenuItem>
+          <DropdownMenuItem icon={<ShellIcon name="folder" />}>people</DropdownMenuItem>
+          <DropdownMenuItem icon={<ShellIcon name="folder" />}>work</DropdownMenuItem>
+        </DropdownMenuSub>
+        <DropdownMenuCheckboxItem checked={hidden} onCheckedChange={setHidden}>
+          Show hidden files
+        </DropdownMenuCheckboxItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem icon={<ShellIcon name="share" />} disabled>
+          Share (soon)
+        </DropdownMenuItem>
+        <DropdownMenuItem icon={<ShellIcon name="trash" />} variant="destructive">
+          Delete
+        </DropdownMenuItem>
+      </DropdownMenu>
+    </Block>
+  );
+};
 
 export const States = () => (
   <Block caption="A disabled item is skipped by the keyboard and ignores clicks. An item without an icon keeps its text aligned with the others.">

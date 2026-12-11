@@ -53,9 +53,11 @@ export const OVERLAYS: CategoryEntry = {
       slug: 'dropdown-menu',
       name: 'DropdownMenu',
       core: true,
-      description: 'The menu: 28 px items, 13 px text, checkbox and radio items.',
+      description:
+        'The menu: md 28 px items at 13 px, sm 30 px at 13.5 px; hints, checkbox and radio items, submenus.',
       exports: [
         'DropdownMenu',
+        'DropdownMenuSub',
         'DropdownMenuItem',
         'DropdownMenuLabel',
         'DropdownMenuSeparator',

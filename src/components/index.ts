@@ -289,6 +289,7 @@ export {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
 } from './dropdown-menu';
 export type {
   DropdownMenuCheckboxItemProps,
@@ -298,6 +299,7 @@ export type {
   DropdownMenuRadioGroupProps,
   DropdownMenuRadioItemProps,
   DropdownMenuSeparatorProps,
+  DropdownMenuSubProps,
 } from './dropdown-menu';
 export { Popover } from './popover';
 export type { PopoverProps } from './popover';

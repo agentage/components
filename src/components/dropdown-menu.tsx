@@ -25,6 +25,8 @@ export interface DropdownMenuProps extends React.HTMLAttributes<HTMLDivElement> 
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** md: 28 px items (default); sm: the app shell menu, 30 px items at 13.5 px. */
+  size?: 'sm' | 'md';
 }
 
 export const DropdownMenu = ({
@@ -36,6 +38,7 @@ export const DropdownMenu = ({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
+  size = 'md',
   className,
   ...props
 }: DropdownMenuProps): React.JSX.Element => {
@@ -104,7 +107,7 @@ export const DropdownMenu = ({
   const TriggerComp = asSlot ? Slot : 'button';
 
   return (
-    <MenuCloseContext.Provider value={{ close: closeMenu, closeOnSelect }}>
+    <MenuCloseContext.Provider value={{ close: closeMenu, closeOnSelect, size }}>
       <div ref={wrapperRef} className="relative inline-flex" data-slot="dropdown-menu">
         <TriggerComp
           {...(asSlot ? {} : { type: 'button' as const })}
@@ -130,7 +133,7 @@ export const DropdownMenu = ({
                 tabIndex={-1}
                 onKeyDown={(e) => handleMenuKeyDown(e, closeMenu, layer)}
                 style={{ position: 'fixed', top, left }}
-                className={cn(dropdownMenuContentVariants(), className)}
+                className={cn(dropdownMenuContentVariants({ size }), className)}
                 data-slot="dropdown-menu-content"
                 {...props}
               >
@@ -144,6 +147,8 @@ export const DropdownMenu = ({
   );
 };
 
+export { DropdownMenuSub } from './dropdown-menu.sub';
+export type { DropdownMenuSubProps } from './dropdown-menu.sub';
 export {
   DropdownMenuCheckboxItem,
   DropdownMenuItem,
