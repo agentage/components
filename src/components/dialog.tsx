@@ -1,26 +1,13 @@
 'use client';
 
-import { useCallback, useId, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { cn } from '../lib/utils';
-import { OverlayLayerProvider } from '../lib/overlay-layer';
-import {
-  DialogBackdrop,
-  DialogClose,
-  DialogPortal,
-  DialogTitleBar,
-  useDialogShell,
-} from './dialog-shell';
 import { ConfirmDialog } from './dialog.confirm';
-import { DialogHandles } from './dialog.handles';
-import { useDialogRect } from './dialog.rect';
-import { DIALOG_BODY, DIALOG_FOOTER, DIALOG_PANEL } from './dialog.styles';
+import { DIALOG_FOOTER, DIALOG_SIZE, type DialogSize } from './dialog.styles';
+import { DialogWindow } from './dialog.window';
 
-const SIZE = {
-  sm: 'max-w-[440px]',
-  md: 'max-w-[560px]',
-  lg: 'max-w-[800px]',
-  xl: 'h-[800px] max-w-[1020px]',
-} as const;
+export { DialogWindow } from './dialog.window';
+export type { DialogWindowProps } from './dialog.window';
 
 export interface DialogProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -44,114 +31,34 @@ export interface DialogProps extends Omit<
   /** Confirm in flight from the caller's own state. */
   pending?: boolean;
   /** Width: sm 440 px, md 560 px (default), lg 800 px; xl is the 1020 x 800 px app settings box. */
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-  /** The body has no padding and does not scroll, for a full-bleed layout that scrolls its own panes. */
-  flush?: boolean;
-  /** Move it by the title bar; Alt+arrows move it from the keyboard. Plain dialogs only. */
-  draggable?: boolean;
-  /** Resize it by the edges and corners; Alt+Shift+arrows from the keyboard. Plain dialogs only. */
-  resizable?: boolean;
+  size?: DialogSize;
   children?: ReactNode;
 }
 
 /** A centred modal dialog; with `onConfirm` it is a confirm dialog with a safe default. */
 export const Dialog = ({
   size = 'md',
-  draggable: _d,
-  resizable: _r,
-  flush: _f,
+  onConfirm,
+  confirmLabel,
+  tone,
+  confirmText,
+  pending,
+  className,
   ...props
 }: DialogProps): React.JSX.Element | null =>
-  props.onConfirm ? (
+  onConfirm ? (
     <ConfirmDialog
       {...props}
-      className={cn(SIZE[size], props.className)}
-      onConfirm={props.onConfirm}
+      className={cn(DIALOG_SIZE[size], className)}
+      onConfirm={onConfirm}
+      confirmLabel={confirmLabel}
+      tone={tone}
+      confirmText={confirmText}
+      pending={pending}
     />
   ) : (
-    <PlainDialog size={size} draggable={_d} resizable={_r} flush={_f} {...props} />
+    <DialogWindow {...props} className={className} size={size} />
   );
-
-const PlainDialog = ({
-  open,
-  onOpenChange,
-  title,
-  description,
-  onConfirm: _onConfirm,
-  confirmLabel: _confirmLabel,
-  tone: _tone,
-  confirmText: _confirmText,
-  pending: _pending,
-  size = 'md',
-  draggable,
-  resizable,
-  flush,
-  children,
-  className,
-  style,
-  ...props
-}: DialogProps): React.JSX.Element | null => {
-  const onClose = useCallback((): void => onOpenChange(false), [onOpenChange]);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const instanceId = useId();
-  const titleId = `${instanceId}-title`;
-  const descId = `${instanceId}-desc`;
-  const { mounted, layer } = useDialogShell(panelRef, open, onClose);
-  const { rect, begin } = useDialogRect(panelRef, open && mounted, { draggable, resizable });
-  const free = rect && {
-    position: 'fixed' as const,
-    left: rect.x,
-    top: rect.y,
-    width: rect.w,
-    height: rect.h,
-    maxWidth: 'none',
-  };
-
-  if (!open || !mounted) return null;
-
-  return (
-    <DialogPortal>
-      <OverlayLayerProvider layer={layer}>
-        <div
-          className="fixed inset-0 z-[var(--z-overlay,50)] flex items-center justify-center p-4"
-          data-slot="dialog"
-        >
-          <DialogBackdrop layer={layer} onClick={onClose} />
-          <div
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={title != null ? titleId : undefined}
-            aria-describedby={description != null ? descId : undefined}
-            tabIndex={-1}
-            className={cn(DIALOG_PANEL, SIZE[size], className)}
-            style={{ ...style, ...free }}
-            data-slot="dialog-content"
-            {...props}
-          >
-            <div
-              className={draggable ? 'cursor-move touch-none select-none' : undefined}
-              onPointerDown={draggable ? begin('move') : undefined}
-              data-slot={draggable ? 'dialog-drag' : undefined}
-            >
-              <DialogTitleBar
-                titleId={titleId}
-                title={title}
-                descriptionId={descId}
-                description={description}
-                close={
-                  <DialogClose label="Close dialog" className="cursor-pointer" onClick={onClose} />
-                }
-              />
-            </div>
-            <div className={flush ? 'min-h-0 flex-1 overflow-hidden' : DIALOG_BODY}>{children}</div>
-            {resizable && <DialogHandles begin={begin} />}
-          </div>
-        </div>
-      </OverlayLayerProvider>
-    </DialogPortal>
-  );
-};
 
 export type DialogFooterProps = React.HTMLAttributes<HTMLDivElement>;
 

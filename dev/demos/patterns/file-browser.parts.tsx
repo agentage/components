@@ -86,7 +86,7 @@ export const NoteActions = ({ details, onDetails, starred, onStar, path }: Actio
       onClick={() => void navigator.clipboard?.writeText(path)}
     />
     <DropdownMenu
-      size="sm"
+      size="md"
       align="end"
       trigger={<IconButton label="More" icon={<ShellIcon name="more" />} onClick={() => {}} />}
     >

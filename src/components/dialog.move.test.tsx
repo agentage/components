@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Dialog } from './dialog';
+import { DialogWindow } from './dialog';
 import { DIALOG_MIN, fitRect, resizeRect } from './dialog.rect';
 
 const panel = () => screen.getByRole('dialog');
@@ -24,9 +24,9 @@ describe('Dialog size', () => {
     ['lg', 'max-w-[800px]'],
   ] as const)('sizes %s as %s', (size, cls) => {
     render(
-      <Dialog open onOpenChange={vi.fn()} title="T" size={size}>
+      <DialogWindow open onOpenChange={vi.fn()} title="T" size={size}>
         body
-      </Dialog>
+      </DialogWindow>
     );
     expect(panel().className).toContain(cls);
   });
@@ -35,9 +35,9 @@ describe('Dialog size', () => {
 describe('Dialog drag and resize', () => {
   it('moves by the title bar with listeners on window, so a fast drag never sticks', () => {
     render(
-      <Dialog open onOpenChange={vi.fn()} title="Settings" draggable>
+      <DialogWindow open onOpenChange={vi.fn()} title="Settings" draggable>
         body
-      </Dialog>
+      </DialogWindow>
     );
     box(100, 100, 400, 300);
     const bar = document.querySelector('[data-slot="dialog-drag"]') as HTMLElement;
@@ -55,9 +55,9 @@ describe('Dialog drag and resize', () => {
 
   it('does not start a drag from the close button', () => {
     render(
-      <Dialog open onOpenChange={vi.fn()} title="Settings" draggable>
+      <DialogWindow open onOpenChange={vi.fn()} title="Settings" draggable>
         body
-      </Dialog>
+      </DialogWindow>
     );
     box(100, 100, 400, 300);
     pointer('pointerdown', screen.getByRole('button', { name: 'Close dialog' }), 0, 0);
@@ -67,9 +67,9 @@ describe('Dialog drag and resize', () => {
 
   it('resizes from a corner down to the minimum size', () => {
     render(
-      <Dialog open onOpenChange={vi.fn()} title="Settings" resizable>
+      <DialogWindow open onOpenChange={vi.fn()} title="Settings" resizable>
         body
-      </Dialog>
+      </DialogWindow>
     );
     box(100, 100, 400, 300);
     const se = document.querySelector('[data-edge="se"]') as HTMLElement;
@@ -84,9 +84,9 @@ describe('Dialog drag and resize', () => {
 
   it('moves and resizes from the keyboard with Alt and Alt+Shift arrows', async () => {
     render(
-      <Dialog open onOpenChange={vi.fn()} title="Settings" draggable resizable>
+      <DialogWindow open onOpenChange={vi.fn()} title="Settings" draggable resizable>
         body
-      </Dialog>
+      </DialogWindow>
     );
     box(100, 100, 400, 300);
     panel().focus();
@@ -98,9 +98,9 @@ describe('Dialog drag and resize', () => {
 
   it('keeps focus trap and focus return', async () => {
     const Opener = () => (
-      <Dialog open onOpenChange={vi.fn()} title="Settings" draggable resizable>
+      <DialogWindow open onOpenChange={vi.fn()} title="Settings" draggable resizable>
         <button type="button">Inside</button>
-      </Dialog>
+      </DialogWindow>
     );
     render(<Opener />);
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Close dialog');
@@ -127,9 +127,9 @@ describe('dialog rect math', () => {
 describe('Dialog window resize', () => {
   it('pulls a moved dialog back inside a smaller window', () => {
     render(
-      <Dialog open onOpenChange={vi.fn()} title="Settings" draggable>
+      <DialogWindow open onOpenChange={vi.fn()} title="Settings" draggable>
         body
-      </Dialog>
+      </DialogWindow>
     );
     box(100, 100, 400, 300);
     const bar = document.querySelector('[data-slot="dialog-drag"]') as HTMLElement;
@@ -147,9 +147,9 @@ describe('Dialog window resize', () => {
 describe('Dialog xl and flush', () => {
   it('sizes xl as the 1020 x 800 px settings box and drops the body padding when flush', () => {
     render(
-      <Dialog open onOpenChange={vi.fn()} title="Settings" size="xl" flush>
+      <DialogWindow open onOpenChange={vi.fn()} title="Settings" size="xl" flush>
         <div data-testid="grid">grid</div>
-      </Dialog>
+      </DialogWindow>
     );
     expect(panel().className).toContain('max-w-[1020px]');
     expect(panel().className).toContain('h-[800px]');

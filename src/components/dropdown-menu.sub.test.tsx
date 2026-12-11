@@ -12,7 +12,7 @@ const flush = () => act(() => new Promise((r) => requestAnimationFrame(() => r(n
 
 const setup = (onPick = vi.fn()) =>
   render(
-    <DropdownMenu trigger={<button type="button">Menu</button>} size="sm">
+    <DropdownMenu trigger={<button type="button">Menu</button>} size="md">
       <DropdownMenuItem hint="Ctrl N">New</DropdownMenuItem>
       <DropdownMenuItem disabled>Locked</DropdownMenuItem>
       <DropdownMenuSub label="Move to">
@@ -26,7 +26,7 @@ const setup = (onPick = vi.fn()) =>
 const focusedText = () => document.activeElement?.textContent;
 
 describe('DropdownMenu size, hint and disabled', () => {
-  it('sizes the surface and items sm and shows the hint at the right', async () => {
+  it('sizes the surface and items md and shows the hint at the right', async () => {
     setup();
     await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
     const item = screen.getByRole('menuitem', { name: /New/ });
@@ -44,7 +44,7 @@ describe('DropdownMenu size, hint and disabled', () => {
     expect(locked.className).toContain('disabled:cursor-default');
   });
 
-  it('defaults to the md item size', async () => {
+  it('defaults to the sm item size (28 px)', async () => {
     render(
       <DropdownMenu trigger={<button type="button">M</button>}>
         <DropdownMenuItem>A</DropdownMenuItem>

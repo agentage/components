@@ -2,7 +2,7 @@
 import { Fragment, useState } from 'react';
 import {
   Button,
-  Dialog,
+  DialogWindow,
   NavItem,
   NavList,
   NavSeparator,
@@ -74,7 +74,7 @@ export const Example = () => {
       <div className="h-[600px] max-w-[1020px] overflow-hidden rounded-card border border-border bg-sidebar">
         <SettingsPanel section={section} onSection={setSection} />
       </div>
-      <Dialog
+      <DialogWindow
         open={open}
         onOpenChange={setOpen}
         title="Settings"
@@ -84,7 +84,7 @@ export const Example = () => {
         resizable
       >
         <SettingsPanel section={section} onSection={setSection} />
-      </Dialog>
+      </DialogWindow>
     </Block>
   );
 };

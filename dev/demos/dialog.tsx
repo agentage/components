@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
   Dialog,
+  DialogWindow,
   DialogFooter,
   FormField,
   Input,
@@ -98,7 +99,7 @@ export const Sizes = () => {
         <Button variant="outline" onClick={() => setWin(true)}>
           Open settings window
         </Button>
-        <Dialog
+        <DialogWindow
           open={win}
           onOpenChange={setWin}
           size="lg"
@@ -115,7 +116,7 @@ export const Sizes = () => {
               <Textarea rows={4} placeholder="A few words" />
             </FormField>
           </div>
-        </Dialog>
+        </DialogWindow>
       </Block>
     </div>
   );

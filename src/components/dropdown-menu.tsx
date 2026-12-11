@@ -25,7 +25,7 @@ export interface DropdownMenuProps extends React.HTMLAttributes<HTMLDivElement> 
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** md: 28 px items (default); sm: the app shell menu, 30 px items at 13.5 px. */
+  /** sm: 28 px items at 13 px (default); md: the app shell menu, 30 px items at 13.5 px. */
   size?: 'sm' | 'md';
 }
 
@@ -38,7 +38,7 @@ export const DropdownMenu = ({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
-  size = 'md',
+  size = 'sm',
   className,
   ...props
 }: DropdownMenuProps): React.JSX.Element => {

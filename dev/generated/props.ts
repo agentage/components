@@ -1150,22 +1150,6 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: '',
     },
     {
-      name: 'draggable',
-      type: 'boolean | undefined',
-      required: false,
-      defaultValue: null,
-      description:
-        'Move it by the title bar; Alt+arrows move it from the keyboard. Plain dialogs only.',
-    },
-    {
-      name: 'flush',
-      type: 'boolean | undefined',
-      required: false,
-      defaultValue: null,
-      description:
-        'The body has no padding and does not scroll, for a full-bleed layout that scrolls its own panes.',
-    },
-    {
       name: 'onConfirm',
       type: '(() => void | Promise<unknown>) | undefined',
       required: false,
@@ -1181,16 +1165,8 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: "Confirm in flight from the caller's own state.",
     },
     {
-      name: 'resizable',
-      type: 'boolean | undefined',
-      required: false,
-      defaultValue: null,
-      description:
-        'Resize it by the edges and corners; Alt+Shift+arrows from the keyboard. Plain dialogs only.',
-    },
-    {
       name: 'size',
-      type: '"sm" | "md" | "lg" | "xl" | undefined',
+      type: 'DialogSize | undefined',
       required: false,
       defaultValue: "'md'",
       description:
@@ -1204,6 +1180,54 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       defaultValue: null,
       description: 'Colour of the confirm button.',
     },
+  ],
+  DialogWindow: [
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      required: true,
+      defaultValue: null,
+      description: '',
+    },
+    { name: 'open', type: 'boolean', required: true, defaultValue: null, description: '' },
+    {
+      name: 'description',
+      type: 'ReactNode',
+      required: false,
+      defaultValue: null,
+      description: '',
+    },
+    {
+      name: 'draggable',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'Move it by the title bar; Alt+arrows move it from the keyboard.',
+    },
+    {
+      name: 'flush',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: null,
+      description:
+        'The body has no padding and does not scroll, for a full-bleed layout that scrolls its own panes.',
+    },
+    {
+      name: 'resizable',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'Resize it by the edges and corners; Alt+Shift+arrows from the keyboard.',
+    },
+    {
+      name: 'size',
+      type: 'DialogSize | undefined',
+      required: false,
+      defaultValue: "'md'",
+      description:
+        'Width: sm 440 px, md 560 px (default), lg 800 px; xl is the 1020 x 800 px app settings box.',
+    },
+    { name: 'title', type: 'ReactNode', required: false, defaultValue: null, description: '' },
   ],
   DirtyBar: [
     {
@@ -1398,8 +1422,9 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       name: 'size',
       type: '"sm" | "md" | undefined',
       required: false,
-      defaultValue: "'md'",
-      description: 'md: 28 px items (default); sm: the app shell menu, 30 px items at 13.5 px.',
+      defaultValue: "'sm'",
+      description:
+        'sm: 28 px items at 13 px (default); md: the app shell menu, 30 px items at 13.5 px.',
     },
   ],
   DropdownMenuCheckboxItem: [
@@ -4242,6 +4267,8 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   DialogFooter: './dialog',
   DialogFooterProps: './dialog',
   DialogProps: './dialog',
+  DialogWindow: '.',
+  DialogWindowProps: '.',
   DiffFile: '.',
   DiffHunk: '.',
   DirtyBar: './dirty-bar',

@@ -290,8 +290,8 @@ export type { StepListProps, StepProps, StepStatus } from './step-list';
 
 export { Command, CommandEmpty, CommandGroup, CommandItem, CommandSeparator } from './command';
 export type { CommandGroupProps, CommandItemProps, CommandProps } from './command';
-export { Dialog, DialogFooter } from './dialog';
-export type { DialogFooterProps, DialogProps } from './dialog';
+export { Dialog, DialogFooter, DialogWindow } from './dialog';
+export type { DialogFooterProps, DialogProps, DialogWindowProps } from './dialog';
 export {
   DropdownMenu,
   DropdownMenuCheckboxItem,

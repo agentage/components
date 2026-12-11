@@ -22,7 +22,7 @@ export const NOTES_LOOK: Note[] = [
   ['PageHeader, Sidebar', 'Header 48 px; rows 28 px.'],
   ['Section', 'An open form section: a rule and air between siblings, no box.'],
   ['Tabs', '38 px list with a 2 px accent bar (line) or a 34 px tray (pill).'],
-  ['Menus', '210 px wide, 28 px items, 13 px text; `size="md"` keeps the old menu.'],
+  ['Menus', '210 px wide, 28 px items, 13 px text; `size="sm"` (the default) keeps the old menu.'],
   [
     'Tokens',
     'Lighter info colour, `--text-2xs` 11 px, `--duration-fast` 140 ms, `--duration-normal` 180 ms.',

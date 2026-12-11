@@ -51,9 +51,9 @@ export const Example = () => (
 export const Sizes = () => {
   const [hidden, setHidden] = useState(true);
   return (
-    <Block caption="size sm is the app shell menu: 30 px rows at 13.5 px. Hints sit at the right, a disabled item keeps the default cursor, DropdownMenuSub nests a menu (hover, Right or Enter opens it; Left or Escape closes it).">
+    <Block caption="size md is the app shell menu: 30 px rows at 13.5 px. Hints sit at the right, a disabled item keeps the default cursor, DropdownMenuSub nests a menu (hover, Right or Enter opens it; Left or Escape closes it).">
       <DropdownMenu
-        size="sm"
+        size="md"
         align="start"
         trigger={<Button variant="outline">Note actions</Button>}
       >
