@@ -71,10 +71,12 @@ export const NAVIGATION: CategoryEntry = {
       slug: 'breadcrumb',
       name: 'Breadcrumb',
       core: true,
-      description: 'The ancestor trail ending in the current page.',
+      description:
+        'The ancestor trail ending in the current page: 28 px links with a hover fill, truncation per item or from the middle.',
       exports: [
         'Breadcrumb',
         'BreadcrumbList',
+        'BreadcrumbEllipsis',
         'BreadcrumbItem',
         'BreadcrumbLink',
         'BreadcrumbPage',

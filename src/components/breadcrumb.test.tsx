@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
   Breadcrumb,
+  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
@@ -61,5 +62,36 @@ describe('Breadcrumb', () => {
     const nav = screen.getByRole('navigation', { name: 'Breadcrumb' });
     expect(nav.dataset.variant).toBe('path');
     expect(nav.textContent).toContain('/');
+  });
+
+  it('truncates single items and keeps the hover fill inside the link padding', () => {
+    setup();
+    const link = screen.getByRole('link', { name: 'Home' });
+    for (const c of ['truncate', 'px-1', 'hover:bg-accent', 'rounded-row']) {
+      expect(link.className).toContain(c);
+    }
+    expect(link.className).not.toMatch(/(^|\s)-m/);
+    expect(link.closest('ol')?.className).toContain('overflow-hidden');
+    expect(screen.getByText('Settings').className).toContain('truncate');
+  });
+
+  it('collapses middle crumbs into a named ellipsis', () => {
+    render(
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/">demo</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator>/</BreadcrumbSeparator>
+          <BreadcrumbEllipsis />
+          <BreadcrumbSeparator>/</BreadcrumbSeparator>
+          <BreadcrumbItem>
+            <BreadcrumbPage>alex.md</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    );
+    expect(screen.getByText('More pages').className).toContain('sr-only');
+    expect(screen.getByText('…').getAttribute('aria-hidden')).toBe('true');
   });
 });

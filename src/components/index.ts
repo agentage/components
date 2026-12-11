@@ -74,13 +74,14 @@ export type { CronDescription } from '../lib/cron';
 
 export {
   Breadcrumb,
+  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from './breadcrumb';
-export type { BreadcrumbProps } from './breadcrumb';
+export type { BreadcrumbEllipsisProps, BreadcrumbProps } from './breadcrumb';
 export { NavHeading, NavItem, NavList } from './nav-list';
 export type { NavHeadingProps, NavItemProps, NavListProps } from './nav-list';
 export { NavRow, NavTree } from './nav-tree';
