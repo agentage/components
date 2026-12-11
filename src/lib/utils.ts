@@ -3,7 +3,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 
 // Custom font-size steps from tokens.css; unknown `text-*` would merge as a colour and be dropped.
 const twMerge = extendTailwindMerge({
-  extend: { theme: { text: ['3xs', '2xs', 'ui', 'row'], radius: ['row'] } },
+  extend: { theme: { text: ['3xs', '2xs', 'ui', 'row'], radius: ['row', 'card'] } },
 });
 
 export const cn = (...inputs: ClassValue[]): string => twMerge(clsx(inputs));

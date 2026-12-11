@@ -14,7 +14,12 @@ import { ConfirmDialog } from './dialog.confirm';
 import { DialogHandles } from './dialog.handles';
 import { useDialogRect } from './dialog.rect';
 
-const SIZE = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-2xl' } as const;
+const SIZE = {
+  sm: 'max-w-sm',
+  md: 'max-w-md',
+  lg: 'max-w-2xl',
+  xl: 'h-[800px] max-w-[1020px]',
+} as const;
 
 export interface DialogProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -37,8 +42,10 @@ export interface DialogProps extends Omit<
   confirmText?: string;
   /** Confirm in flight from the caller's own state. */
   pending?: boolean;
-  /** Width: sm 384 px, md 448 px (default), lg 672 px. */
-  size?: 'sm' | 'md' | 'lg';
+  /** Width: sm 384 px, md 448 px (default), lg 672 px; xl is the 1020 x 800 px app settings box. */
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** The body has no padding and does not scroll, for a full-bleed layout that scrolls its own panes. */
+  flush?: boolean;
   /** Move it by the title bar; Alt+arrows move it from the keyboard. Plain dialogs only. */
   draggable?: boolean;
   /** Resize it by the edges and corners; Alt+Shift+arrows from the keyboard. Plain dialogs only. */
@@ -51,6 +58,7 @@ export const Dialog = ({
   size = 'md',
   draggable: _d,
   resizable: _r,
+  flush: _f,
   ...props
 }: DialogProps): React.JSX.Element | null =>
   props.onConfirm ? (
@@ -60,7 +68,7 @@ export const Dialog = ({
       onConfirm={props.onConfirm}
     />
   ) : (
-    <PlainDialog size={size} draggable={_d} resizable={_r} {...props} />
+    <PlainDialog size={size} draggable={_d} resizable={_r} flush={_f} {...props} />
   );
 
 const PlainDialog = ({
@@ -76,6 +84,7 @@ const PlainDialog = ({
   size = 'md',
   draggable,
   resizable,
+  flush,
   children,
   className,
   style,
@@ -115,7 +124,7 @@ const PlainDialog = ({
             aria-describedby={description != null ? descId : undefined}
             tabIndex={-1}
             className={cn(
-              'relative z-10 flex max-h-full w-full flex-col rounded-lg border border-border bg-background shadow-[var(--shadow-popover)] outline-none',
+              'relative z-10 flex max-h-full w-full flex-col rounded-card border border-border bg-background shadow-[var(--shadow-popover)] outline-none',
               SIZE[size],
               className
             )}
@@ -138,7 +147,9 @@ const PlainDialog = ({
                 }
               />
             </div>
-            <div className="min-h-0 flex-1 overflow-auto p-4">{children}</div>
+            <div className={cn('min-h-0 flex-1', flush ? 'overflow-hidden' : 'overflow-auto p-4')}>
+              {children}
+            </div>
             {resizable && <DialogHandles begin={begin} />}
           </div>
         </div>
@@ -154,7 +165,7 @@ export const DialogFooter = ({ className, ...props }: DialogFooterProps): React.
   <div
     data-slot="dialog-footer"
     className={cn(
-      'flex items-center justify-end gap-2 border-t border-border -mx-4 -mb-4 mt-4 px-4 py-3 bg-muted/30 rounded-b-lg',
+      'flex items-center justify-end gap-2 border-t border-border -mx-4 -mb-4 mt-4 px-4 py-3 bg-muted/30 rounded-b-card',
       className
     )}
     {...props}

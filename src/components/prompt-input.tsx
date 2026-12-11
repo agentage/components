@@ -70,7 +70,7 @@ export const PromptInput = React.forwardRef<HTMLFormElement, PromptInputProps>(
       <form
         ref={ref}
         className={cn(
-          'flex flex-col rounded-lg border border-border bg-background focus-within:border-muted-foreground',
+          'flex flex-col rounded-card border border-border bg-background focus-within:border-muted-foreground',
           className
         )}
         data-slot="prompt-input"

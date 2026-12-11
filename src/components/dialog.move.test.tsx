@@ -143,3 +143,18 @@ describe('Dialog window resize', () => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: before });
   });
 });
+
+describe('Dialog xl and flush', () => {
+  it('sizes xl as the 1020 x 800 px settings box and drops the body padding when flush', () => {
+    render(
+      <Dialog open onOpenChange={vi.fn()} title="Settings" size="xl" flush>
+        <div data-testid="grid">grid</div>
+      </Dialog>
+    );
+    expect(panel().className).toContain('max-w-[1020px]');
+    expect(panel().className).toContain('h-[800px]');
+    const body = screen.getByTestId('grid').parentElement as HTMLElement;
+    expect(body.className).toContain('overflow-hidden');
+    expect(body.className).not.toContain('p-4');
+  });
+});

@@ -160,6 +160,8 @@
   --radius-xl: 0.75rem;
   /* 7 px: the app shell row, field and icon button radius. */
   --radius-row: 0.4375rem;
+  /* 10 px: the app shell card and dialog radius. */
+  --radius-card: 0.625rem;
   --radius-full: 9999px;
 }
 
