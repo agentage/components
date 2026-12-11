@@ -15,14 +15,14 @@ export interface DescriptionListProps
  * `inline` wraps each pair in a `div` and lays the pairs side by side, label over value.
  */
 export const DescriptionList = React.forwardRef<HTMLDListElement, DescriptionListProps>(
-  ({ variant, labelWidth, columns, className, ...props }, ref) => {
+  ({ variant, labelWidth, columns, size, className, ...props }, ref) => {
     const dl = (
       <dl
         ref={ref}
         className={cn(
           variant === 'inline'
             ? DESCRIPTION_LIST_INLINE
-            : descriptionListVariants({ variant, labelWidth, columns }),
+            : descriptionListVariants({ variant, labelWidth, columns, size }),
           className
         )}
         data-slot="description-list"

@@ -13,6 +13,11 @@ export const descriptionListVariants = cva('m-0 grid gap-x-3 gap-y-2.5 text-ui',
       md: '',
       auto: '',
     },
+    /** md: the app shell details panel, 12 px terms beside 13.5 px values. */
+    size: {
+      sm: '',
+      md: 'text-row leading-5 [&_dt]:self-baseline [&_dt]:text-xs [&_dd]:self-baseline',
+    },
     /** `responsive`: one pair per row, two pairs once the container is 520 px or wider. */
     columns: {
       1: '',
@@ -55,7 +60,7 @@ export const descriptionListVariants = cva('m-0 grid gap-x-3 gap-y-2.5 text-ui',
       class: '@min-[520px]:grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)]',
     },
   ],
-  defaultVariants: { variant: 'default', labelWidth: 'sm', columns: 1 },
+  defaultVariants: { variant: 'default', labelWidth: 'sm', columns: 1, size: 'sm' },
 });
 
 /** `inline`: pairs side by side, label over value; one row once the container is 15rem wide. */
