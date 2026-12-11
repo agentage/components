@@ -107,7 +107,7 @@ export const DialogTitleBar = ({
   extra,
   close,
 }: DialogTitleBarProps) => (
-  <div className="flex min-h-11 items-center justify-between gap-3 border-b border-border py-2 pr-2 pl-[18px]">
+  <div className="flex min-h-11 items-center justify-between gap-3 border-b border-border py-1.5 pr-2 pl-[18px]">
     <div className="min-w-0 flex-1">
       {title != null && (
         <h2 id={titleId} className="m-0 text-sm font-semibold text-foreground">
