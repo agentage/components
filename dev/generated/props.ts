@@ -1095,6 +1095,13 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: '',
     },
     {
+      name: 'size',
+      type: '"sm" | "md" | null | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'md: the app shell details panel, 12 px terms beside 13.5 px values.',
+    },
+    {
       name: 'variant',
       type: '"default" | "inline" | "editable" | null | undefined',
       required: false,
@@ -1984,6 +1991,16 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
         'Long lines wrap instead of cutting. Turns windowing off, so keep wrapped logs to a few thousand lines.',
     },
   ],
+  Markdown: [
+    {
+      name: 'size',
+      type: '"sm" | "md" | undefined',
+      required: false,
+      defaultValue: "'sm'",
+      description:
+        'sm (default): a chat answer at 13 px, 14 px headings; md: a note page at 13.5 px, 18 and 15 px headings, dense tables.',
+    },
+  ],
   Message: [
     {
       name: 'actions',
@@ -2160,6 +2177,24 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: 'boolean | undefined',
       required: false,
       defaultValue: 'false',
+      description: '',
+    },
+  ],
+  Outline: [
+    { name: 'items', type: 'OutlineItem[]', required: true, defaultValue: null, description: '' },
+    {
+      name: 'active',
+      type: 'number | undefined',
+      required: false,
+      defaultValue: '0',
+      description:
+        'Index of the heading in view: aria-current="location" and the primary text colour.',
+    },
+    {
+      name: 'onSelect',
+      type: '((index: number) => void) | undefined',
+      required: false,
+      defaultValue: null,
       description: '',
     },
   ],
@@ -4301,6 +4336,9 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   NavSeparatorProps: './nav-list',
   NavTree: './nav-tree',
   NavTreeProps: './nav-tree',
+  Outline: './outline',
+  OutlineItem: './outline',
+  OutlineProps: './outline',
   PRIORITY_LABEL: './priority-glyph',
   Page: './page',
   PageHeader: './page-header',

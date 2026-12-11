@@ -10,6 +10,7 @@ import * as Catalog from '../demos/patterns/catalog';
 import * as DashboardGrid from '../demos/patterns/dashboard-grid';
 import * as DetailPane from '../demos/patterns/detail-pane';
 import * as FileBrowser from '../demos/patterns/file-browser';
+import * as FilePreview from '../demos/patterns/file-preview';
 import * as GroupedList from '../demos/patterns/grouped-list';
 import * as GroupedTable from '../demos/patterns/grouped-table';
 import * as HistoryDetail from '../demos/patterns/history-detail';
@@ -153,10 +154,10 @@ export const PATTERNS: CategoryEntry = {
       slug: 'file-browser',
       name: 'File browser',
       description:
-        'A navigation tree beside a preview that switches between Markdown, code, data, a table and an image.',
+        'The memory files view: filter field and tree, crumbs with pinned icon actions, the rendered note or a folder listing, and a Details panel with facts and the outline. Plus a preview that switches by file type.',
       exports: [],
-      sources: ['file-browser'],
-      demos: parts(['Example', FileBrowser]),
+      sources: ['file-browser', 'file-browser.parts', 'file-preview'],
+      demos: parts(['Example', FileBrowser], ['Preview by file type', FilePreview]),
     },
     {
       slug: 'monitoring',
