@@ -7,6 +7,7 @@ import * as InlineEdit from '../demos/inline-edit';
 import * as Input from '../demos/input';
 import * as Label from '../demos/label';
 import * as RadioGroup from '../demos/radio-group';
+import * as SettingsLayout from '../demos/settings-layout';
 import * as SearchField from '../demos/search-field';
 import * as SecretInput from '../demos/secret-input';
 import * as Section from '../demos/section';
@@ -27,6 +28,15 @@ export const FORMS: CategoryEntry = {
       exports: ['Input', 'Textarea'],
       parts: ['fieldVariants'],
       demos: sections(Input),
+    },
+    {
+      slug: 'settings-layout',
+      name: 'SettingsLayout',
+      description:
+        'The app settings frame: section list with search, sections with a title and note, rows with the label at the left and the control at the right.',
+      exports: ['SettingsLayout', 'SettingsSection', 'SettingsHeading', 'SettingsRow'],
+      parts: [],
+      demos: sections(SettingsLayout),
     },
     {
       slug: 'search-field',

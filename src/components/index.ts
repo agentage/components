@@ -86,6 +86,13 @@ export { NavHeading, NavItem, NavList, NavSeparator } from './nav-list';
 export type { NavHeadingProps, NavItemProps, NavListProps, NavSeparatorProps } from './nav-list';
 export { NavRow, NavTree } from './nav-tree';
 export type { NavRowProps, NavTreeProps } from './nav-tree';
+export { SettingsHeading, SettingsLayout, SettingsRow, SettingsSection } from './settings-layout';
+export type {
+  SettingsHeadingProps,
+  SettingsLayoutProps,
+  SettingsRowProps,
+  SettingsSectionProps,
+} from './settings-layout';
 export { Page } from './page';
 export type { PageProps } from './page';
 export { MetaItem, PageHeader } from './page-header';

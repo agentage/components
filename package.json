@@ -320,6 +320,10 @@
       "types": "./dist/components/select.d.ts",
       "import": "./dist/components/select.js"
     },
+    "./settings-layout": {
+      "types": "./dist/components/settings-layout.d.ts",
+      "import": "./dist/components/settings-layout.js"
+    },
     "./sheet": {
       "types": "./dist/components/sheet.d.ts",
       "import": "./dist/components/sheet.js"
