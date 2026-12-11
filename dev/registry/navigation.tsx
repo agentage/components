@@ -3,6 +3,7 @@ import { sections } from './sections';
 import * as Breadcrumb from '../demos/breadcrumb';
 import * as NavList from '../demos/nav-list';
 import * as NavRow from '../demos/nav-row';
+import * as Page from '../demos/page';
 import * as PageHeader from '../demos/page-header';
 import * as SectionIndex from '../demos/section-index';
 import * as Sidebar from '../demos/sidebar';
@@ -103,6 +104,15 @@ export const NAVIGATION: CategoryEntry = {
       exports: ['SectionIndex', 'useScrollSpy'],
       parts: [],
       demos: sections(SectionIndex),
+    },
+    {
+      slug: 'page',
+      name: 'Page',
+      description:
+        'The main area of an app: a scroll box with the standard padding, an optional max width and a heading slot.',
+      exports: ['Page'],
+      parts: [],
+      demos: sections(Page),
     },
     {
       slug: 'page-header',

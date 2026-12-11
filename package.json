@@ -228,6 +228,10 @@
       "types": "./dist/components/nav-tree.d.ts",
       "import": "./dist/components/nav-tree.js"
     },
+    "./page": {
+      "types": "./dist/components/page.d.ts",
+      "import": "./dist/components/page.js"
+    },
     "./page-header": {
       "types": "./dist/components/page-header.d.ts",
       "import": "./dist/components/page-header.js"

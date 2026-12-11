@@ -86,6 +86,8 @@ export { NavHeading, NavItem, NavList } from './nav-list';
 export type { NavHeadingProps, NavItemProps, NavListProps } from './nav-list';
 export { NavRow, NavTree } from './nav-tree';
 export type { NavRowProps, NavTreeProps } from './nav-tree';
+export { Page } from './page';
+export type { PageProps } from './page';
 export { MetaItem, PageHeader } from './page-header';
 export type { MetaItemProps, PageHeaderAction, PageHeaderProps } from './page-header';
 export { Pagination } from './pagination';
