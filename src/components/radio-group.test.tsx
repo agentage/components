@@ -186,3 +186,17 @@ describe('RadioGroup targets', () => {
     expect(b.className).toContain('disabled:cursor-default');
   });
 });
+
+describe('RadioGroup size', () => {
+  it('md gives the app shell choice list: 30 px rows at 13.5 px, 7 px apart', () => {
+    render(
+      <RadioGroup value="a" aria-label="Zoom" size="md">
+        <RadioGroupItem value="a">90%</RadioGroupItem>
+      </RadioGroup>
+    );
+    expect(screen.getByRole('radiogroup').className).toBe('grid gap-[7px]');
+    const label = screen.getByRole('radio').parentElement as HTMLElement;
+    expect(label.className).toContain('h-[30px]');
+    expect(label.className).toContain('text-row');
+  });
+});

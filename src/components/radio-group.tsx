@@ -8,11 +8,12 @@ import { cn } from '../lib/utils';
 const GROUP_SELECTOR = '[data-slot="radio-group"]';
 const ITEM_SELECTOR = '[data-slot="radio-group-item"]';
 
-export const radioGroupItemVariants = cva('flex items-center gap-2 text-ui', {
+export const radioGroupItemVariants = cva('flex items-center gap-2', {
   variants: {
+    size: { sm: 'text-ui', md: 'h-[30px] text-row' },
     disabled: { true: 'opacity-50 cursor-default', false: 'cursor-pointer' },
   },
-  defaultVariants: { disabled: false },
+  defaultVariants: { disabled: false, size: 'sm' },
 });
 
 export const radioGroupIndicatorVariants = cva(
@@ -38,6 +39,7 @@ interface RadioGroupContextValue {
   value: string;
   onValueChange: (value: string) => void;
   name: string;
+  size?: 'sm' | 'md';
 }
 
 const RadioGroupContext = React.createContext<RadioGroupContextValue>({
@@ -53,6 +55,8 @@ export interface RadioGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   name?: string;
   children: React.ReactNode;
   error?: boolean;
+  /** sm (default): 13 px items 8 px apart; md: the app shell choice list, 30 px rows at 13.5 px, 7 px apart. */
+  size?: 'sm' | 'md';
 }
 
 export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
@@ -63,6 +67,7 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
       onValueChange,
       name: providedName,
       error = false,
+      size = 'sm',
       className,
       children,
       ...props
@@ -80,12 +85,12 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
     };
 
     return (
-      <RadioGroupContext.Provider value={{ value, onValueChange: handleChange, name }}>
+      <RadioGroupContext.Provider value={{ value, onValueChange: handleChange, name, size }}>
         <div
           ref={ref}
           role="radiogroup"
           aria-invalid={error || undefined}
-          className={cn('grid gap-2', className)}
+          className={cn('grid', size === 'md' ? 'gap-[7px]' : 'gap-2', className)}
           data-slot="radio-group"
           {...props}
         >
@@ -110,7 +115,7 @@ export const RadioGroupItem = React.forwardRef<HTMLButtonElement, RadioGroupItem
     { value: itemValue, id, disabled = false, error = false, className, children, ...props },
     ref
   ) => {
-    const { value, onValueChange, name } = React.useContext(RadioGroupContext);
+    const { value, onValueChange, name, size } = React.useContext(RadioGroupContext);
     const innerRef = React.useRef<HTMLButtonElement | null>(null);
     const labelId = React.useId();
     const [rovingFocusable, setRovingFocusable] = React.useState(false);
@@ -148,7 +153,7 @@ export const RadioGroupItem = React.forwardRef<HTMLButtonElement, RadioGroupItem
     };
 
     return (
-      <label id={labelId} className={cn(radioGroupItemVariants({ disabled, className }))}>
+      <label id={labelId} className={cn(radioGroupItemVariants({ disabled, size, className }))}>
         <button
           ref={setRefs}
           type="button"
