@@ -19,9 +19,9 @@ const pointer = (type: string, target: EventTarget, x: number, y: number) =>
 
 describe('Dialog size', () => {
   it.each([
-    ['sm', 'max-w-sm'],
-    ['md', 'max-w-md'],
-    ['lg', 'max-w-2xl'],
+    ['sm', 'max-w-[440px]'],
+    ['md', 'max-w-[560px]'],
+    ['lg', 'max-w-[800px]'],
   ] as const)('sizes %s as %s', (size, cls) => {
     render(
       <Dialog open onOpenChange={vi.fn()} title="T" size={size}>

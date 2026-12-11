@@ -65,7 +65,7 @@ describe('Dialog', () => {
 
 // Frozen panel classes; the look must not drift.
 const PANEL_BASE =
-  'relative z-10 flex max-h-full w-full flex-col rounded-card border border-border bg-background shadow-[var(--shadow-popover)] outline-none';
+  'relative z-10 flex max-h-full w-full flex-col rounded-card border border-border bg-sidebar shadow-[var(--shadow-popover)] outline-none';
 
 const panelClass = (): string | undefined =>
   document.body.querySelector('[data-slot="dialog-content"]')?.className;
@@ -93,7 +93,7 @@ describe('Dialog class parity', () => {
         body
       </Dialog>
     );
-    expect(panelClass()).toBe(`${PANEL_BASE} max-w-md`);
+    expect(panelClass()).toBe(`${PANEL_BASE} max-w-[560px]`);
   });
 
   it('merges className last and spreads props onto the panel', () => {
@@ -102,14 +102,14 @@ describe('Dialog class parity', () => {
         body
       </Dialog>
     );
-    expect(panelClass()).toBe(`${PANEL_BASE} max-w-md mt-4`);
+    expect(panelClass()).toBe(`${PANEL_BASE} max-w-[560px] mt-4`);
     expect(document.body.querySelector('#m')).not.toBeNull();
   });
 
   it('keeps the DialogFooter surface unchanged', () => {
     render(<DialogFooter className="pt-2">f</DialogFooter>);
     expect(document.body.querySelector('[data-slot="dialog-footer"]')?.className).toBe(
-      'flex items-center justify-end gap-2 border-t border-border -mx-4 -mb-4 mt-4 px-4 py-3 bg-muted/30 rounded-b-card pt-2'
+      'flex shrink-0 items-center justify-end gap-2 border-t border-border bg-muted/30 px-4 py-3 -mx-[18px] -mb-[18px] mt-[18px] rounded-b-card pt-2'
     );
   });
 });

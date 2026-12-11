@@ -82,7 +82,6 @@ export const Example = () => {
         flush
         draggable
         resizable
-        className="bg-sidebar"
       >
         <SettingsPanel section={section} onSection={setSection} />
       </Dialog>

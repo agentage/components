@@ -1194,7 +1194,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: "'md'",
       description:
-        'Width: sm 384 px, md 448 px (default), lg 672 px; xl is the 1020 x 800 px app settings box.',
+        'Width: sm 440 px, md 560 px (default), lg 800 px; xl is the 1020 x 800 px app settings box.',
     },
     { name: 'title', type: 'ReactNode', required: false, defaultValue: null, description: '' },
     {

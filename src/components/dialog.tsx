@@ -13,11 +13,12 @@ import {
 import { ConfirmDialog } from './dialog.confirm';
 import { DialogHandles } from './dialog.handles';
 import { useDialogRect } from './dialog.rect';
+import { DIALOG_BODY, DIALOG_FOOTER, DIALOG_PANEL } from './dialog.styles';
 
 const SIZE = {
-  sm: 'max-w-sm',
-  md: 'max-w-md',
-  lg: 'max-w-2xl',
+  sm: 'max-w-[440px]',
+  md: 'max-w-[560px]',
+  lg: 'max-w-[800px]',
   xl: 'h-[800px] max-w-[1020px]',
 } as const;
 
@@ -42,7 +43,7 @@ export interface DialogProps extends Omit<
   confirmText?: string;
   /** Confirm in flight from the caller's own state. */
   pending?: boolean;
-  /** Width: sm 384 px, md 448 px (default), lg 672 px; xl is the 1020 x 800 px app settings box. */
+  /** Width: sm 440 px, md 560 px (default), lg 800 px; xl is the 1020 x 800 px app settings box. */
   size?: 'sm' | 'md' | 'lg' | 'xl';
   /** The body has no padding and does not scroll, for a full-bleed layout that scrolls its own panes. */
   flush?: boolean;
@@ -123,11 +124,7 @@ const PlainDialog = ({
             aria-labelledby={title != null ? titleId : undefined}
             aria-describedby={description != null ? descId : undefined}
             tabIndex={-1}
-            className={cn(
-              'relative z-10 flex max-h-full w-full flex-col rounded-card border border-border bg-background shadow-[var(--shadow-popover)] outline-none',
-              SIZE[size],
-              className
-            )}
+            className={cn(DIALOG_PANEL, SIZE[size], className)}
             style={{ ...style, ...free }}
             data-slot="dialog-content"
             {...props}
@@ -147,9 +144,7 @@ const PlainDialog = ({
                 }
               />
             </div>
-            <div className={cn('min-h-0 flex-1', flush ? 'overflow-hidden' : 'overflow-auto p-4')}>
-              {children}
-            </div>
+            <div className={flush ? 'min-h-0 flex-1 overflow-hidden' : DIALOG_BODY}>{children}</div>
             {resizable && <DialogHandles begin={begin} />}
           </div>
         </div>
@@ -164,10 +159,7 @@ export type DialogFooterProps = React.HTMLAttributes<HTMLDivElement>;
 export const DialogFooter = ({ className, ...props }: DialogFooterProps): React.JSX.Element => (
   <div
     data-slot="dialog-footer"
-    className={cn(
-      'flex items-center justify-end gap-2 border-t border-border -mx-4 -mb-4 mt-4 px-4 py-3 bg-muted/30 rounded-b-card',
-      className
-    )}
+    className={cn(DIALOG_FOOTER, '-mx-[18px] -mb-[18px] mt-[18px] rounded-b-card', className)}
     {...props}
   />
 );

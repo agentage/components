@@ -44,7 +44,7 @@ export const DialogBackdrop = ({
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 bg-overlay backdrop-blur-sm"
+      className="fixed inset-0 bg-overlay"
       onMouseDown={() => {
         armed.current = !layer || isTopLayer(layer);
       }}
