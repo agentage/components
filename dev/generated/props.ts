@@ -1949,7 +1949,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: true,
       defaultValue: null,
       description:
-        'Oldest first. Keep ids stable so lines update in place; a capped buffer is fine.',
+        'In time order, the newest at the `newest` edge. Keep ids stable; a capped buffer is fine.',
     },
     {
       name: 'aria-label',
@@ -1977,7 +1977,8 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: 'boolean | undefined',
       required: false,
       defaultValue: null,
-      description: 'Live tail: stays at the bottom while lines arrive. Pair with `onFollowChange`.',
+      description:
+        'Live tail: stays at the newest edge while lines arrive. Pair with `onFollowChange`.',
     },
     {
       name: 'highlight',
@@ -1985,6 +1986,14 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description: 'Marks this text in every line.',
+    },
+    {
+      name: 'newest',
+      type: '"bottom" | "top" | undefined',
+      required: false,
+      defaultValue: "'bottom'",
+      description:
+        "Where the newest line is: 'bottom' (oldest first, the default) or 'top' (newest first).",
     },
     {
       name: 'onFollowChange',

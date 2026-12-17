@@ -4,7 +4,14 @@ import * as React from 'react';
 import { copyText } from '../lib/copy-text';
 import { useControlled } from '../lib/use-controlled';
 import { isCopyKey } from './data-tree.row';
-import { countAfter, indexAt, isAtBottom, lineText, type LogLine } from './log-view.model';
+import {
+  countAfter,
+  countBefore,
+  indexAt,
+  isAtBottom,
+  lineText,
+  type LogLine,
+} from './log-view.model';
 
 export interface FollowOptions {
   follow?: boolean;
@@ -16,32 +23,35 @@ export interface FollowOptions {
   offsets: number[];
   /** Keeps the top line in place while paused; off in wrap mode, where offsets are guesses. */
   anchor: boolean;
+  /** Where the newest line is: following sticks to that edge and new lines are counted there. */
+  top: boolean;
 }
 
-/** Live tail: follows the bottom, pauses on scroll up and counts lines after the last one seen. */
+/** Live tail: follows the newest edge, pauses on a scroll away and counts the lines that arrive. */
 export const useFollow = (o: FollowOptions) => {
   const [following, setFollowing] = useControlled(o.follow, false, o.onFollowChange);
-  const { lines, passes, shown, offsets } = o;
-  const last = lines.length > 0 ? lines[lines.length - 1].id : null;
-  const [seen, setSeen] = React.useState(last);
+  const { lines, passes, shown, offsets, top } = o;
+  const newest = (top ? lines[0] : lines[lines.length - 1])?.id ?? null;
+  const [seen, setSeen] = React.useState(newest);
   const [was, setWas] = React.useState(following);
   // Counts new lines from the moment following stops, however it stopped.
   if (was !== following) {
     setWas(following);
-    if (!following) setSeen(last);
+    if (!following) setSeen(newest);
   }
   const scroller = React.useRef<HTMLDivElement>(null);
   const lastTop = React.useRef(0);
   const anchor = React.useRef<{ id: string; y: number } | null>(null);
   const [scrollTop, setScrollTop] = React.useState(0);
-  const tailKey = `${shown[shown.length - 1]?.id ?? ''}:${String(offsets[shown.length])}`;
+  const edge = shown[top ? 0 : shown.length - 1]?.id ?? '';
+  const tailKey = `${edge}:${String(offsets[shown.length])}`;
 
   React.useLayoutEffect(() => {
     const el = scroller.current;
     if (!following || !el) return;
-    el.scrollTop = el.scrollHeight;
+    el.scrollTop = top ? 0 : el.scrollHeight;
     lastTop.current = el.scrollTop;
-  }, [following, tailKey]);
+  }, [following, tailKey, top]);
 
   React.useLayoutEffect(() => {
     const el = scroller.current;
@@ -55,25 +65,27 @@ export const useFollow = (o: FollowOptions) => {
   });
 
   const newCount = React.useMemo(
-    () => (following ? 0 : countAfter(lines, seen, passes)),
-    [following, lines, seen, passes]
+    () => (following ? 0 : (top ? countBefore : countAfter)(lines, seen, passes)),
+    [following, lines, seen, passes, top]
   );
 
   const onScroll = (): void => {
     const el = scroller.current;
     if (!el) return;
-    const top = el.scrollTop;
-    const bottom = isAtBottom(top, el.clientHeight, el.scrollHeight);
-    // Only an upward scroll pauses: growth below the view never moves scrollTop up.
-    if (following && !bottom && top < lastTop.current - 1) setFollowing(false);
-    else if (!following && bottom && top > lastTop.current) setFollowing(true);
-    lastTop.current = top;
-    setScrollTop(top);
+    const y = el.scrollTop;
+    const atEdge = top ? y <= 4 : isAtBottom(y, el.clientHeight, el.scrollHeight);
+    // Only a scroll away from the newest edge pauses: growth beyond the view never moves it.
+    const away = top ? y > lastTop.current + 1 : y < lastTop.current - 1;
+    const back = top ? y < lastTop.current : y > lastTop.current;
+    if (following && !atEdge && away) setFollowing(false);
+    else if (!following && atEdge && back) setFollowing(true);
+    lastTop.current = y;
+    setScrollTop(y);
   };
 
-  const jumpToEnd = (): void => {
+  const jumpToNewest = (): void => {
     const el = scroller.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (el) el.scrollTop = top ? 0 : el.scrollHeight;
     setFollowing(true);
   };
 
@@ -85,7 +97,7 @@ export const useFollow = (o: FollowOptions) => {
     else if (y + h > el.scrollTop + el.clientHeight) el.scrollTop = y + h - el.clientHeight;
   };
 
-  return { scroller, following, newCount, scrollTop, onScroll, jumpToEnd, reveal };
+  return { scroller, following, newCount, scrollTop, onScroll, jumpToNewest, reveal };
 };
 
 /** Ids of the open lines, with a setter that keeps the same set when nothing changes. */
@@ -127,7 +139,9 @@ export interface LogKeysOptions {
   setOpen: (id: string, open: boolean) => void;
   pick: (line: LogLine) => void;
   move: (index: number) => void;
-  jumpToEnd: () => void;
+  jumpToNewest: () => void;
+  /** The newest line is first: Home, not End, goes to it and follows. */
+  top: boolean;
 }
 
 /** Grid keys: Up, Down, Home, End move; Enter picks; Right and Left open and close; Ctrl+C copies. */
@@ -143,10 +157,13 @@ export const useLogKeys = (o: LogKeysOptions) => (e: React.KeyboardEvent<HTMLDiv
   const keys: Record<string, (() => void) | undefined> = {
     ArrowDown: () => move(i + 1),
     ArrowUp: () => move(i < 0 ? shown.length - 1 : i - 1),
-    Home: () => move(0),
+    Home: () => {
+      move(0);
+      if (o.top) o.jumpToNewest();
+    },
     End: () => {
       move(shown.length - 1);
-      o.jumpToEnd();
+      if (!o.top) o.jumpToNewest();
     },
     Enter: current && (() => o.pick(current)),
     ArrowRight: can && !o.isOpen(current) ? () => o.setOpen(current.id, true) : undefined,

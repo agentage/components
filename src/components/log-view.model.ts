@@ -108,3 +108,14 @@ export const countAfter = (
   for (let i = lines.length - 1; i >= 0 && lines[i].id !== seen; i--) if (passes(lines[i])) n++;
   return n;
 };
+
+/** Lines before the one with id `seen` that pass; all passing lines when it is gone. */
+export const countBefore = (
+  lines: LogLine[],
+  seen: string | null,
+  passes: (line: LogLine) => boolean
+): number => {
+  let n = 0;
+  for (let i = 0; i < lines.length && lines[i].id !== seen; i++) if (passes(lines[i])) n++;
+  return n;
+};
