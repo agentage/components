@@ -1993,7 +1993,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: "'bottom'",
       description:
-        "Where the newest line is: 'bottom' (oldest first, the default) or 'top' (newest first).",
+        "Where the newest line is: 'bottom' (default) or 'top'. With `wrap`, a paused view is not held in place.",
     },
     {
       name: 'onFollowChange',

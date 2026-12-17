@@ -33,10 +33,10 @@ export const useFollow = (o: FollowOptions) => {
   const { lines, passes, shown, offsets, top } = o;
   const newest = (top ? lines[0] : lines[lines.length - 1])?.id ?? null;
   const [seen, setSeen] = React.useState(newest);
-  const [was, setWas] = React.useState(following);
-  // Counts new lines from the moment following stops, however it stopped.
-  if (was !== following) {
-    setWas(following);
+  const [was, setWas] = React.useState({ following, top });
+  // Counts new lines from the moment following stops or the newest edge moves.
+  if (was.following !== following || was.top !== top) {
+    setWas({ following, top });
     if (!following) setSeen(newest);
   }
   const scroller = React.useRef<HTMLDivElement>(null);

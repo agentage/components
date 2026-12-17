@@ -103,6 +103,15 @@ describe('LogView with the newest line at the top', () => {
     expect(onFollowChange).toHaveBeenLastCalledWith(true);
   });
 
+  it('counts from the new edge when newest changes while paused', () => {
+    const lines = make(0, 100);
+    const { rerender } = render(<LogView lines={lines} follow={false} />);
+    rerender(<LogView lines={lines} follow={false} newest="top" />);
+    expect(jump()).toBeNull();
+    rerender(<LogView lines={lines} follow={false} />);
+    expect(jump()).toBeNull();
+  });
+
   it('keeps the jump button at the bottom by default', () => {
     let lines = make(0, 100).reverse();
     const { rerender } = render(<LogView lines={lines} follow={false} />);

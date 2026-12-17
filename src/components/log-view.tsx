@@ -27,7 +27,7 @@ export interface LogViewProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   showTime?: 'absolute' | 'relative' | false;
   /** Live tail: stays at the newest edge while lines arrive. Pair with `onFollowChange`. */
   follow?: boolean;
-  /** Where the newest line is: 'bottom' (oldest first, the default) or 'top' (newest first). */
+  /** Where the newest line is: 'bottom' (default) or 'top'. With `wrap`, a paused view is not held in place. */
   newest?: 'bottom' | 'top';
   onFollowChange?: (follow: boolean) => void;
   /** Called when a line is picked by click or Enter. */
