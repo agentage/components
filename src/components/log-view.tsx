@@ -16,7 +16,7 @@ import { LogRow } from './log-view.row';
 export type { LogLevel, LogLine } from './log-view.model';
 
 export interface LogViewProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onScroll'> {
-  /** Oldest first. Keep ids stable so lines update in place; a capped buffer is fine. */
+  /** In time order, the newest at the `newest` edge. Keep ids stable; a capped buffer is fine. */
   lines: LogLine[];
   /** Levels to show; all by default. */
   filter?: string[];
@@ -25,8 +25,10 @@ export interface LogViewProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   /** Long lines wrap instead of cutting. Turns windowing off, so keep wrapped logs to a few thousand lines. */
   wrap?: boolean;
   showTime?: 'absolute' | 'relative' | false;
-  /** Live tail: stays at the bottom while lines arrive. Pair with `onFollowChange`. */
+  /** Live tail: stays at the newest edge while lines arrive. Pair with `onFollowChange`. */
   follow?: boolean;
+  /** Where the newest line is: 'bottom' (default) or 'top'. With `wrap`, a paused view is not held in place. */
+  newest?: 'bottom' | 'top';
   onFollowChange?: (follow: boolean) => void;
   /** Called when a line is picked by click or Enter. */
   onLineOpen?: (line: LogLine) => void;
@@ -48,6 +50,7 @@ export const LogView = React.forwardRef<HTMLDivElement, LogViewProps>((props, re
     showTime = 'absolute',
     follow,
     onFollowChange,
+    newest = 'bottom',
     onLineOpen,
     expandable = true,
     className,
@@ -74,6 +77,7 @@ export const LogView = React.forwardRef<HTMLDivElement, LogViewProps>((props, re
   const tail = useFollow({
     ...{ follow, onFollowChange, lines, passes, shown, offsets },
     anchor: !wrap,
+    top: newest === 'top',
   });
   const { scroller } = tail;
   const viewH = useViewHeight(scroller, 480);
@@ -121,7 +125,8 @@ export const LogView = React.forwardRef<HTMLDivElement, LogViewProps>((props, re
     setOpen,
     pick,
     move,
-    jumpToEnd: tail.jumpToEnd,
+    jumpToNewest: tail.jumpToNewest,
+    top: newest === 'top',
   });
   return (
     <div
@@ -174,8 +179,11 @@ export const LogView = React.forwardRef<HTMLDivElement, LogViewProps>((props, re
       {tail.newCount > 0 && (
         <Button
           size="sm"
-          onClick={tail.jumpToEnd}
-          className="absolute bottom-2 left-1/2 -translate-x-1/2"
+          onClick={tail.jumpToNewest}
+          className={cn(
+            'absolute left-1/2 -translate-x-1/2',
+            newest === 'top' ? 'top-2' : 'bottom-2'
+          )}
           data-slot="log-view-jump"
         >
           {tail.newCount} new {tail.newCount === 1 ? 'line' : 'lines'}

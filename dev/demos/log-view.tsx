@@ -44,7 +44,37 @@ const odd = (): LogLine => {
   };
 };
 
-export const Variants = () => {
+const NewestFirst = () => {
+  const [lines, setLines] = useState(() => logLines(200).reverse());
+  const [follow, setFollow] = useState(true);
+  useEffect(() => {
+    const t = setInterval(() => setLines((l) => [logLine(l.length), ...l]), 900);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <Block caption="Newest first: new lines arrive at the top; scroll down to pause, Home follows again.">
+      <div className="rounded-lg border border-border bg-card">
+        <LogView
+          lines={lines}
+          newest="top"
+          follow={follow}
+          onFollowChange={setFollow}
+          className="h-64"
+          aria-label="Newest first log"
+        />
+      </div>
+    </Block>
+  );
+};
+
+export const Variants = () => (
+  <>
+    <CutOrWrap />
+    <NewestFirst />
+  </>
+);
+
+const CutOrWrap = () => {
   const lines = useMemo(() => [...logLines(40), odd()], []);
   const [mode, setMode] = useState<'cut' | 'wrap'>('cut');
   return (
