@@ -5,6 +5,7 @@ import { LevelCue, progressLevel, ProgressTop } from './progress.meter';
 import { ProgressSegments, type ProgressSegment } from './progress.segments';
 
 export type { ProgressSegment, ProgressSegmentTone } from './progress.segments';
+export { ProgressRing, type ProgressRingProps } from './progress.ring';
 
 export const progressVariants = cva('h-full rounded-full transition-all duration-300', {
   variants: {
