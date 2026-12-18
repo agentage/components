@@ -3787,7 +3787,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description:
-        'The time under the cursor; pass it with `onCursor` to move several charts together.',
+        'The time under the cursor; pass it with `onCursorChange` to move several charts together.',
     },
     {
       name: 'empty',
@@ -3819,7 +3819,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: 'A dashed destructive line at this value, named in the title.',
     },
     {
-      name: 'onCursor',
+      name: 'onCursorChange',
       type: '((time: number | null) => void) | undefined',
       required: false,
       defaultValue: null,

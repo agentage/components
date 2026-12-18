@@ -23,9 +23,9 @@ export interface TimeChartProps extends Omit<React.HTMLAttributes<HTMLDivElement
   scale?: { max?: number; unit?: string };
   /** A dashed destructive line at this value, named in the title. */
   limit?: number;
-  /** The time under the cursor; pass it with `onCursor` to move several charts together. */
+  /** The time under the cursor; pass it with `onCursorChange` to move several charts together. */
   cursor?: number | null;
-  onCursor?: (time: number | null) => void;
+  onCursorChange?: (time: number | null) => void;
   /** Time text for the readout and the ticks; the default is hours and minutes, with days past a day. */
   formatTime?: (time: number, tick: boolean) => string;
   /** Plot height in px. Default 176. */
@@ -50,9 +50,9 @@ const useWidth = (ref: React.RefObject<HTMLDivElement | null>, fallback: number)
 
 /** Series over time in plain SVG, with a limit line and a cursor that can be shared. */
 export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props, ref) => {
-  const { series, range, title, scale, limit, cursor: cursorProp, onCursor, ...more } = props;
+  const { series, range, title, scale, limit, cursor: cursorProp, onCursorChange, ...more } = props;
   const { formatTime, height = 176, empty, className, ...rest } = more;
-  const [cursor, setCursor] = useControlled<number | null>(cursorProp, null, onCursor);
+  const [cursor, setCursor] = useControlled<number | null>(cursorProp, null, onCursorChange);
   const box = React.useRef<HTMLDivElement>(null);
   const width = useWidth(box, 320);
   const max = scale?.max ?? 100;
@@ -89,8 +89,8 @@ export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props
         {at !== null && tones.length > 0 && (
           <span className={READ} data-slot="time-chart-readout">
             {time(at)}
-            {tones.map(({ s, tone }) => (
-              <span key={s.name} className="ml-2 inline-flex items-center gap-1">
+            {tones.map(({ s, tone }, i) => (
+              <span key={i} className="ml-2 inline-flex items-center gap-1">
                 <i
                   className={cn('size-2 rounded-[2px]', !s.color && tone.swatch)}
                   style={{ background: s.color }}

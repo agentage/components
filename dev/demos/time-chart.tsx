@@ -29,9 +29,9 @@ export const Example = () => (
 
 export const Variants = () => {
   const [cursor, setCursor] = useState<number | null>(null);
-  const shared = { range, cursor, onCursor: setCursor };
+  const shared = { range, cursor, onCursorChange: setCursor };
   return (
-    <Block caption="Charts that share cursor and onCursor move together; the default colours come from the theme. With no samples a chart says so.">
+    <Block caption="Charts that share cursor and onCursorChange move together; the default colours come from the theme. With no samples a chart says so.">
       <div className="grid max-w-4xl grid-cols-2 gap-3">
         <TimeChart title="CPU per host" series={hosts} limit={80} {...shared} />
         <TimeChart title="Disk %" series={[]} {...shared} />

@@ -62,12 +62,15 @@ export const timeText = (t: number, range: TimeRange, tick = false): string => {
   return tick ? md.format(t) : `${md.format(t)} ${hm.format(t)}`;
 };
 
+/** `t` snapped to `from` plus whole steps, inside the range. */
+export const snap = (t: number, { from, to, step }: TimeRange) =>
+  Math.min(to, Math.max(from, from + Math.round((t - from) / step) * step));
+
 /** The time under `x`, snapped to the step; null outside the plot. */
-export const timeAt = (x: number, left: number, width: number, range: TimeRange) => {
-  if (x < left || x > left + width) return null;
-  const t = range.from + ((x - left) / width) * (range.to - range.from);
-  return Math.round(t / range.step) * range.step;
-};
+export const timeAt = (x: number, left: number, width: number, range: TimeRange) =>
+  x < left || x > left + width
+    ? null
+    : snap(range.from + ((x - left) / width) * (range.to - range.from), range);
 
 /** An SVG path through the samples, closed down to `base` for an area. */
 export const pathOf = (
@@ -79,6 +82,6 @@ export const pathOf = (
   const xy = (t: number, v: number) => `${x(t).toFixed(1)},${v.toFixed(1)}`;
   const line = run.map((p) => xy(p.t, y(p.v))).join('L');
   return base === undefined
-    ? `M${line}`
+    ? `M${line}${run.length === 1 ? 'h0' : ''}`
     : `M${xy(run[0]!.t, base)}L${line}L${xy(run.at(-1)!.t, base)}Z`;
 };

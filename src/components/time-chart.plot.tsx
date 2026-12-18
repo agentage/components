@@ -36,17 +36,17 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
     setCursor(M.timeAt(((e.clientX - b.left) / (b.width || W)) * W, L, w, range));
   };
   const onKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    const dir = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
     if (e.key === 'Escape') setCursor(null);
     if (!dir) return;
     e.preventDefault();
-    const from = cursor ?? Math.round(range.to / range.step) * range.step;
-    setCursor(Math.min(range.to, Math.max(range.from, from + dir * range.step)));
+    setCursor(M.snap((cursor ?? range.to) + dir * range.step, range));
   };
+  const inRange = (q: { t: number }) => q.t >= range.from && q.t <= range.to;
   const cx = cursor === null ? 0 : x(cursor);
-  const hits = p.tones.flatMap(({ s, tone }) => {
+  const hits = p.tones.flatMap(({ s, tone }, i) => {
     const h = cursor === null ? null : M.nearest(s.points, cursor, range.step);
-    return h?.v == null ? [] : [{ s, tone, cy: y(h.v), hx: x(h.t) }];
+    return h?.v == null ? [] : [{ s, tone, i, cy: y(h.v), hx: x(h.t) }];
   });
   return (
     <div
@@ -89,9 +89,9 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
             </text>
           );
         })}
-        {p.tones.map(({ s, tone }) =>
-          M.runsOf(s.points, range.step).map((run, k) => (
-            <g key={`${s.name}-${String(k)}`} data-series={s.name}>
+        {p.tones.map(({ s, tone }, i) =>
+          M.runsOf(s.points.filter(inRange), range.step).map((run, k) => (
+            <g key={`${String(i)}-${String(k)}`} data-series={s.name}>
               {s.fill && (
                 <path
                   d={M.pathOf(run, x, y, y(0))}
@@ -105,6 +105,7 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
                 strokeWidth={s.thin ? 1 : 1.7}
                 opacity={s.thin ? 0.55 : 1}
                 strokeLinejoin="round"
+                strokeLinecap="round"
                 {...paint(s, tone.line, 'stroke')}
               />
             </g>
@@ -124,9 +125,9 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
         {cursor !== null && (
           <g data-slot="time-chart-cursor">
             <line x1={cx} x2={cx} y1={T} y2={H - B} className="stroke-muted-foreground" />
-            {hits.map(({ s, tone, cy, hx }) => (
+            {hits.map(({ s, tone, i, cy, hx }) => (
               <circle
-                key={s.name}
+                key={i}
                 {...{ cx: hx, cy, r: 3.2, strokeWidth: 1.5 }}
                 className={cn('stroke-card', !s.color && tone.area)}
                 style={s.color ? { fill: s.color } : undefined}

@@ -67,7 +67,7 @@ export const DISPLAY: CategoryEntry = {
       description:
         'Series over time in plain SVG: a fixed value axis, a limit line, gaps, and a cursor that charts can share.',
       exports: ['TimeChart'],
-      parts: ['Sparkline'],
+      parts: ['useControlled'],
       demos: sections(TimeChart),
     },
     {

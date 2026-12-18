@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { TimeChart, type TimeSeries } from './time-chart';
-import { nearest, pathOf, runsOf, timeAt, timeText } from './time-chart.model';
+import { nearest, pathOf, runsOf, snap, timeAt, timeText } from './time-chart.model';
 
 const MIN = 60_000;
 const FROM = new Date(2026, 11, 18, 10, 0).getTime();
@@ -19,6 +19,7 @@ describe('time chart model', () => {
     expect(nearest(pts([1, 2]), FROM + 5 * MIN, MIN)).toBeNull();
     expect(timeAt(36 + 100 * 0.51, 36, 100, range)).toBe(FROM + 31 * MIN);
     expect(timeAt(10, 36, 100, range)).toBeNull();
+    expect(snap(FROM + 90 * MIN, { ...range, from: FROM + 3 * MIN })).toBe(range.to);
     const long = { ...range, to: FROM + 3 * 86_400_000 };
     const times = [timeText(FROM, range), timeText(FROM, long, true), timeText(FROM, long)];
     expect(times).toEqual(['10:00', '18 Dec', '18 Dec 10:00']);
@@ -60,19 +61,19 @@ describe('TimeChart', () => {
   });
 
   it('follows a controlled cursor and reports the time under the pointer', () => {
-    const onCursor = vi.fn();
+    const onCursorChange = vi.fn();
     const formatTime = (t: number) => `t${String((t - FROM) / MIN)}`;
     const scale = { max: 200, unit: 'MB' };
-    const props = { series: [cpu], range, scale, formatTime, onCursor };
+    const props = { series: [cpu], range, scale, formatTime, onCursorChange };
     render(<TimeChart title="CPU" cursor={FROM + MIN} {...props} />);
     expect(readout()).toBe('t1average 20 MB');
     expect(document.querySelectorAll('[data-slot="time-chart-cursor"] circle')).toHaveLength(1);
     const svg = screen.getByRole('img');
     svg.getBoundingClientRect = () => ({ left: 0, width: 320 }) as DOMRect;
     fireEvent.pointerMove(svg, { clientX: 36 + 276 / 2 });
-    expect(onCursor).toHaveBeenLastCalledWith(FROM + 30 * MIN);
+    expect(onCursorChange).toHaveBeenLastCalledWith(FROM + 30 * MIN);
     fireEvent.pointerLeave(svg);
-    expect(onCursor).toHaveBeenLastCalledWith(null);
+    expect(onCursorChange).toHaveBeenLastCalledWith(null);
   });
 
   it('moves the cursor a step with the arrows and hides it with Escape or blur', () => {
