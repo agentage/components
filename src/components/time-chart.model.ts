@@ -62,6 +62,18 @@ export const timeText = (t: number, range: TimeRange, tick = false): string => {
   return tick ? md.format(t) : `${md.format(t)} ${hm.format(t)}`;
 };
 
+/** Values follow the scale: exact quarters with up to 2 decimals, compact from 10 000. */
+export const valueFormat = (max: number): ((v: number) => string) => {
+  const q = max / 4;
+  const digits = [0, 1].find((d) => Math.abs(q * 10 ** d - Math.round(q * 10 ** d)) < 1e-9) ?? 2;
+  const opts: Intl.NumberFormatOptions =
+    max >= 10_000
+      ? { notation: 'compact', maximumFractionDigits: 1 }
+      : { maximumFractionDigits: digits };
+  const nf = new Intl.NumberFormat('en-US', opts);
+  return (v) => nf.format(v);
+};
+
 /** `t` snapped to `from` plus whole steps, inside the range. */
 export const snap = (t: number, { from, to, step }: TimeRange) =>
   Math.min(to, Math.max(from, from + Math.round((t - from) / step) * step));

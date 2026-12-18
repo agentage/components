@@ -8,6 +8,7 @@ import {
   CHART_TONES,
   nearest,
   timeText,
+  valueFormat,
   type TimeRange,
   type TimeSeries,
 } from './time-chart.model';
@@ -21,7 +22,7 @@ export interface TimeChartProps extends Omit<React.HTMLAttributes<HTMLDivElement
   title: string;
   /** The top of the value axis and the unit after a value. Default `{ max: 100, unit: '%' }`. */
   scale?: { max?: number; unit?: string };
-  /** A dashed destructive line at this value, named in the title. */
+  /** A dashed destructive line at this value, named in the title; off the scale it has no line. */
   limit?: number;
   /** The time under the cursor; pass it with `onCursorChange` to move several charts together. */
   cursor?: number | null;
@@ -61,6 +62,8 @@ export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props
   const width = useWidth(box, 320);
   const max = scale?.max ?? 100;
   const unit = scale?.unit ?? '%';
+  const num = valueFormat(max);
+  const onScale = limit !== undefined && limit >= 0 && limit <= max;
   const tones = series
     .map((s, i) => ({ s, tone: CHART_TONES[i % CHART_TONES.length]! }))
     .map(({ s, tone }) => ({ s: { ...s, points: s.points.filter((p) => inRange(p.t)) }, tone }))
@@ -70,7 +73,7 @@ export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props
   const time = (t: number, tick = false) => formatTime?.(t, tick) ?? timeText(t, range, tick);
   const value = (s: TimeSeries) => {
     const p = at === null ? null : nearest(s.points, at, range.step);
-    return p?.v == null ? '-' : `${String(Number(p.v.toFixed(1)))} ${unit}`;
+    return p?.v == null ? '-' : `${num(p.v)} ${unit}`;
   };
   return (
     <div
@@ -87,7 +90,8 @@ export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props
           {title}
           {limit !== undefined && (
             <span className="ml-1.5 text-xs font-normal text-destructive">
-              limit {limit} {unit}
+              limit {num(limit)} {unit}
+              {onScale ? '' : ', off the scale'}
             </span>
           )}
         </span>
@@ -117,7 +121,8 @@ export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props
           </div>
         ) : (
           <TimeChartPlot
-            {...{ tones, range, max, limit, width }}
+            {...{ tones, range, max, num, width }}
+            limit={onScale ? limit : undefined}
             {...{ height, cursor, setCursor, time }}
             label={`${title} over time`}
           />

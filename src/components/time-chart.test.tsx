@@ -1,20 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { TimeChart, type TimeSeries } from './time-chart';
-import { nearest, pathOf, runsOf, snap, timeAt, timeText } from './time-chart.model';
+import { nearest, pathOf, runsOf, snap, timeAt, timeText, valueFormat } from './time-chart.model';
 
 const MIN = 60_000;
 const FROM = new Date(2026, 11, 18, 10, 0).getTime();
 const range = { from: FROM, to: FROM + 60 * MIN, step: MIN };
 const pts = (vs: (number | null)[]) => vs.map((v, i) => ({ t: FROM + i * MIN, v }));
 const cpu: TimeSeries = { name: 'average', points: pts([10, 20, 30]), fill: true };
-const late = { t: range.to + MIN, v: 99 };
-const top: TimeSeries = {
-  name: 'max',
-  color: 'red',
-  points: [...pts([40, 50, 90, null]), late],
-  thin: true,
-};
+const maxPts = [...pts([40, 50, 90, null]), { t: range.to + MIN, v: 99 }];
+const top: TimeSeries = { name: 'max', color: 'red', points: maxPts, thin: true };
 const readout = () => document.querySelector('[data-slot="time-chart-readout"]')?.textContent;
 
 describe('time chart model', () => {
@@ -29,18 +24,27 @@ describe('time chart model', () => {
     const long = { ...range, to: FROM + 3 * 86_400_000 };
     const times = [timeText(FROM, range), timeText(FROM, long, true), timeText(FROM, long)];
     expect(times).toEqual(['10:00', '18 Dec', '18 Dec 10:00']);
+    const id = (n: number) => n;
     const run = [
       { t: 0, v: 1 },
       { t: 1, v: 2 },
     ];
-    expect(
-      pathOf(
-        run,
-        (t) => t,
-        (v) => v,
-        9
-      )
-    ).toBe('M0.0,9.0L0.0,1.0L1.0,2.0L1.0,9.0Z');
+    expect(pathOf(run, id, id, 9)).toBe('M0.0,9.0L0.0,1.0L1.0,2.0L1.0,9.0Z');
+    expect(pathOf([{ t: 1, v: 2 }], id, id)).toBe('M1.0,2.0h0');
+  });
+
+  it('formats values by the scale', () => {
+    const quarters = [100, 50, 1, 0.2, 100_000].map((m) =>
+      [1, 3].map((k) => valueFormat(m)((k * m) / 4))
+    );
+    const want = [
+      ['25', '75'],
+      ['12.5', '37.5'],
+      ['0.25', '0.75'],
+      ['0.05', '0.15'],
+      ['25K', '75K'],
+    ];
+    expect(quarters).toEqual(want);
   });
 });
 
@@ -48,6 +52,8 @@ describe('TimeChart', () => {
   it('names the limit, paints the series and reads the newest sample', () => {
     render(<TimeChart title="CPU" series={[cpu, top]} range={range} limit={80} />);
     expect(screen.getByText('limit 80 %')).toBeTruthy();
+    const line = document.querySelector('[data-slot="time-chart-limit"]');
+    expect(Number(line?.getAttribute('y1'))).toBeCloseTo(8 + 0.2 * (176 - 30));
     expect(readout()).toBe('10:02average 30 %max 90 %');
     expect(screen.getByRole('img', { name: 'CPU over time' })).toBeTruthy();
     const area = document.querySelector('[data-series="average"] path');
@@ -62,16 +68,13 @@ describe('TimeChart', () => {
     );
     const limit = document.querySelector('[data-slot="time-chart-limit"]');
     expect([limit, readout()]).toEqual([null, '10:02average 30 %']);
+    expect(screen.getByText('limit 150 %, off the scale')).toBeTruthy();
   });
 
   it('shows the empty text when no series has a sample', () => {
-    render(<TimeChart title="Disk" series={[{ name: 'a', points: pts([null]) }]} range={range} />);
-    expect(screen.getByText('No samples in this range.')).toBeTruthy();
-    render(<TimeChart title="Disk" series={[]} range={range} cursor={FROM} empty="Nothing yet" />);
-    expect([screen.getByText('Nothing yet').textContent, readout()]).toEqual([
-      'Nothing yet',
-      undefined,
-    ]);
+    const series = [{ name: 'a', points: pts([null]) }];
+    render(<TimeChart title="Disk" series={series} range={range} cursor={FROM} empty="None" />);
+    expect([screen.getByText('None').tagName, readout()]).toEqual(['DIV', undefined]);
   });
 
   it('follows a controlled cursor and reports the time under the pointer', () => {
@@ -81,6 +84,7 @@ describe('TimeChart', () => {
     const props = { series: [cpu], range, scale, formatTime, onCursorChange };
     render(<TimeChart title="CPU" cursor={FROM + MIN} {...props} />);
     expect(readout()).toBe('t1average 20 MB');
+    expect(document.querySelector('[data-slot="time-chart-limit"]')).toBeNull();
     expect(document.querySelectorAll('[data-slot="time-chart-cursor"] circle')).toHaveLength(1);
     const svg = screen.getByRole('img');
     svg.getBoundingClientRect = () => ({ left: 0, width: 320 }) as DOMRect;

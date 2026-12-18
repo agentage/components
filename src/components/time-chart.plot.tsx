@@ -10,6 +10,7 @@ export interface TimeChartPlotProps {
   range: TimeRange;
   max: number;
   limit?: number;
+  num: (v: number) => string;
   width: number;
   height: number;
   cursor: number | null;
@@ -18,7 +19,7 @@ export interface TimeChartPlotProps {
   label: string;
 }
 
-const [L, R, T, B] = [36, 8, 8, 22];
+const [R, T, B] = [8, 8, 22];
 
 const paint = (s: TimeSeries, cls: string, prop: 'stroke' | 'fill') => ({
   className: s.color ? undefined : cls,
@@ -28,6 +29,9 @@ const paint = (s: TimeSeries, cls: string, prop: 'stroke' | 'fill') => ({
 /** The SVG of a TimeChart in a slider: Left and Right move the cursor a step, Escape hides it. */
 export const TimeChartPlot = (p: TimeChartPlotProps) => {
   const { range, max, width: W, height: H, cursor, setCursor } = p;
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => ({ v: f * max, text: p.num(f * max) }));
+  // The gutter fits the widest label: 2xs mono is about 6.6 px a character.
+  const L = 12 + Math.ceil(Math.max(...grid.map((g) => g.text.length)) * 6.6);
   const w = Math.max(1, W - L - R);
   const x = (t: number) => L + ((t - range.from) / (range.to - range.from)) * w;
   const y = (v: number) => T + (1 - Math.min(max, Math.max(0, v)) / max) * (H - T - B);
@@ -65,17 +69,17 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
         width={W}
         height={H}
         viewBox={`0 0 ${String(W)} ${String(H)}`}
-        className="block touch-none font-mono text-[11px]"
+        className="block touch-none font-mono text-2xs"
         role="img"
         aria-label={p.label}
         onPointerMove={onMove}
         onPointerLeave={() => setCursor(null)}
       >
-        {[0, 0.25, 0.5, 0.75, 1].map((f) => (
-          <g key={f}>
-            <line x1={L} x2={W - R} y1={y(f * max)} y2={y(f * max)} className="stroke-border" />
-            <text x={L - 6} y={y(f * max) + 4} textAnchor="end" className="fill-muted-foreground">
-              {Number((f * max).toFixed(1))}
+        {grid.map((g) => (
+          <g key={g.v}>
+            <line x1={L} x2={W - R} y1={y(g.v)} y2={y(g.v)} className="stroke-border" />
+            <text x={L - 6} y={y(g.v) + 4} textAnchor="end" className="fill-muted-foreground">
+              {g.text}
             </text>
           </g>
         ))}
@@ -110,7 +114,7 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
             </g>
           ))
         )}
-        {p.limit !== undefined && p.limit >= 0 && p.limit <= max && (
+        {p.limit !== undefined && (
           <line
             x1={L}
             x2={W - R}

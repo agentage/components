@@ -3816,7 +3816,8 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: 'number | undefined',
       required: false,
       defaultValue: null,
-      description: 'A dashed destructive line at this value, named in the title.',
+      description:
+        'A dashed destructive line at this value, named in the title; off the scale it has no line.',
     },
     {
       name: 'onCursorChange',
