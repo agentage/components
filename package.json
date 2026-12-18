@@ -380,6 +380,10 @@
       "types": "./dist/components/tabs.d.ts",
       "import": "./dist/components/tabs.js"
     },
+    "./time-chart": {
+      "types": "./dist/components/time-chart.d.ts",
+      "import": "./dist/components/time-chart.js"
+    },
     "./toast": {
       "types": "./dist/components/toast.d.ts",
       "import": "./dist/components/toast.js"

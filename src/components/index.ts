@@ -284,6 +284,8 @@ export type { RelativeTimeProps, RelativeTimeValue } from './relative-time';
 export { formatRelativeTime } from '../lib/relative-time-format';
 export { MiniBars, Sparkline } from './sparkline';
 export type { MiniBarsProps, MiniBarsTone, SparklineProps } from './sparkline';
+export { TimeChart } from './time-chart';
+export type { TimeChartProps, TimePoint, TimeRange, TimeSeries } from './time-chart';
 export { StatCard } from './stat-card';
 export type { StatCardProps, StatCardSentiment, StatCardTrend } from './stat-card';
 export { StatusBar } from './status-bar';

@@ -16,6 +16,7 @@ import * as Sparkline from '../demos/sparkline';
 import * as StatCard from '../demos/stat-card';
 import * as StatusBar from '../demos/status-bar';
 import * as StepList from '../demos/step-list';
+import * as TimeChart from '../demos/time-chart';
 
 export const DISPLAY: CategoryEntry = {
   slug: 'display',
@@ -59,6 +60,15 @@ export const DISPLAY: CategoryEntry = {
       exports: ['Sparkline', 'MiniBars'],
       parts: [],
       demos: sections(Sparkline),
+    },
+    {
+      slug: 'time-chart',
+      name: 'TimeChart',
+      description:
+        'Series over time in plain SVG: a fixed value axis, a limit line, gaps, and a cursor that charts can share.',
+      exports: ['TimeChart'],
+      parts: ['useControlled'],
+      demos: sections(TimeChart),
     },
     {
       slug: 'description-list',
