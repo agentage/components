@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ProgressRing } from './progress.ring';
 
@@ -29,9 +29,13 @@ describe('ProgressRing', () => {
     expect(meter.dataset.over).toBe('true');
     expect(arc()?.getAttribute('class')).toContain('stroke-destructive');
     expect(arc()?.getAttribute('stroke-dasharray')).toBe('131.9 175.9');
+    expect(document.querySelector('[data-slot="progress-level-cue"]')).toBeTruthy();
   });
 
   it('shows a dash and no arc without a reading', () => {
+    render(<ProgressRing label="Idle" value={0} />);
+    expect([arc(), screen.getByText('0%').tagName]).toEqual([null, 'text']);
+    cleanup();
     render(<ProgressRing label="Disk" value={null} />);
     const meter = screen.getByRole('meter');
     expect([meter.getAttribute('aria-valuenow'), meter.getAttribute('aria-valuetext')]).toEqual([

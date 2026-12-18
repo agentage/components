@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from '../lib/utils';
+import { LevelCue } from './progress.meter';
 
 export interface ProgressRingProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Null or omitted shows a dash: no reading. */
@@ -41,7 +42,7 @@ export const ProgressRing = React.forwardRef<HTMLDivElement, ProgressRingProps>(
       >
         <svg viewBox="0 0 68 68" className="size-[68px] shrink-0" aria-hidden="true">
           <circle cx={34} cy={34} r={R} fill="none" strokeWidth={6} className="stroke-accent" />
-          {value !== null && (
+          {value !== null && pct > 0 && (
             <circle
               cx={34}
               cy={34}
@@ -71,7 +72,10 @@ export const ProgressRing = React.forwardRef<HTMLDivElement, ProgressRingProps>(
           </text>
         </svg>
         <span className="min-w-0">
-          <span className="block text-xs text-muted-foreground">{label}</span>
+          <span className="block text-xs text-muted-foreground">
+            <LevelCue level={over ? 'critical' : undefined} />
+            {label}
+          </span>
           {detail && <span className="block text-ui">{detail}</span>}
         </span>
       </div>
