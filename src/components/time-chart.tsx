@@ -52,20 +52,23 @@ const useWidth = (ref: React.RefObject<HTMLDivElement | null>, fallback: number)
 export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props, ref) => {
   const { series, range, title, scale, limit, cursor: cursorProp, onCursorChange, ...more } = props;
   const { formatTime, height = 176, empty, className, ...rest } = more;
-  const [cursor, setCursor] = useControlled<number | null>(cursorProp, null, onCursorChange);
+  const [shared, setCursor] = useControlled<number | null>(cursorProp, null, onCursorChange);
+  const inRange = (t: number | null) => t !== null && t >= range.from && t <= range.to;
+  const cursor = inRange(shared) ? shared : null;
   const box = React.useRef<HTMLDivElement>(null);
   const width = useWidth(box, 320);
   const max = scale?.max ?? 100;
   const unit = scale?.unit ?? '%';
   const tones = series
     .map((s, i) => ({ s, tone: CHART_TONES[i % CHART_TONES.length]! }))
+    .map(({ s, tone }) => ({ s: { ...s, points: s.points.filter((p) => inRange(p.t)) }, tone }))
     .filter(({ s }) => s.points.some((p) => p.v !== null));
-  const ends = tones.flatMap(({ s }) => s.points.slice(-1).map((p) => p.t));
+  const ends = tones.map(({ s }) => s.points.findLast((p) => p.v !== null)!.t);
   const at = cursor ?? (ends.length ? Math.max(...ends) : null);
   const time = (t: number, tick = false) => formatTime?.(t, tick) ?? timeText(t, range, tick);
   const value = (s: TimeSeries) => {
     const p = at === null ? null : nearest(s.points, at, range.step);
-    return p?.v == null ? '-' : `${String(Math.round(p.v))} ${unit}`;
+    return p?.v == null ? '-' : `${String(Number(p.v.toFixed(1)))} ${unit}`;
   };
   return (
     <div

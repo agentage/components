@@ -8,7 +8,13 @@ const FROM = new Date(2026, 11, 18, 10, 0).getTime();
 const range = { from: FROM, to: FROM + 60 * MIN, step: MIN };
 const pts = (vs: (number | null)[]) => vs.map((v, i) => ({ t: FROM + i * MIN, v }));
 const cpu: TimeSeries = { name: 'average', points: pts([10, 20, 30]), fill: true };
-const top: TimeSeries = { name: 'max', color: 'red', points: pts([40, 50, 90]), thin: true };
+const late = { t: range.to + MIN, v: 99 };
+const top: TimeSeries = {
+  name: 'max',
+  color: 'red',
+  points: [...pts([40, 50, 90, null]), late],
+  thin: true,
+};
 const readout = () => document.querySelector('[data-slot="time-chart-readout"]')?.textContent;
 
 describe('time chart model', () => {
@@ -48,6 +54,14 @@ describe('TimeChart', () => {
     expect(area?.getAttribute('class')).toBe('fill-primary');
     const max = document.querySelectorAll('[data-series="max"] path');
     expect([max.length, (max[0] as SVGElement).style.stroke]).toEqual([1, 'red']);
+  });
+
+  it('hides a limit above max and a cursor outside the range', () => {
+    render(
+      <TimeChart title="CPU" series={[cpu]} range={range} limit={150} cursor={range.to + MIN} />
+    );
+    const limit = document.querySelector('[data-slot="time-chart-limit"]');
+    expect([limit, readout()]).toEqual([null, '10:02average 30 %']);
   });
 
   it('shows the empty text when no series has a sample', () => {

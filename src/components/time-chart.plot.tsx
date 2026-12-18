@@ -42,7 +42,6 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
     e.preventDefault();
     setCursor(M.snap((cursor ?? range.to) + dir * range.step, range));
   };
-  const inRange = (q: { t: number }) => q.t >= range.from && q.t <= range.to;
   const cx = cursor === null ? 0 : x(cursor);
   const hits = p.tones.flatMap(({ s, tone }, i) => {
     const h = cursor === null ? null : M.nearest(s.points, cursor, range.step);
@@ -76,7 +75,7 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
           <g key={f}>
             <line x1={L} x2={W - R} y1={y(f * max)} y2={y(f * max)} className="stroke-border" />
             <text x={L - 6} y={y(f * max) + 4} textAnchor="end" className="fill-muted-foreground">
-              {Math.round(f * max)}
+              {Number((f * max).toFixed(1))}
             </text>
           </g>
         ))}
@@ -90,7 +89,7 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
           );
         })}
         {p.tones.map(({ s, tone }, i) =>
-          M.runsOf(s.points.filter(inRange), range.step).map((run, k) => (
+          M.runsOf(s.points, range.step).map((run, k) => (
             <g key={`${String(i)}-${String(k)}`} data-series={s.name}>
               {s.fill && (
                 <path
@@ -111,7 +110,7 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
             </g>
           ))
         )}
-        {p.limit !== undefined && (
+        {p.limit !== undefined && p.limit <= max && (
           <line
             x1={L}
             x2={W - R}
