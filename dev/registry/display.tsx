@@ -10,6 +10,7 @@ import * as ContentBlocks from '../demos/content-blocks';
 import * as DescriptionList from '../demos/description-list';
 import * as EmptyState from '../demos/empty-state';
 import * as Progress from '../demos/progress';
+import * as ProgressRing from '../demos/progress-ring';
 import * as RelativeTime from '../demos/relative-time';
 import * as Sparkline from '../demos/sparkline';
 import * as StatCard from '../demos/stat-card';
@@ -85,10 +86,10 @@ export const DISPLAY: CategoryEntry = {
       name: 'Progress',
       core: true,
       description:
-        'A bar with an optional value or label row, quota thresholds as a meter, or segments with a legend.',
-      exports: ['Progress'],
+        'A bar with an optional value or label row, quota thresholds as a meter, segments with a legend, or a ring gauge.',
+      exports: ['Progress', 'ProgressRing'],
       parts: ['StatusGlyph', 'resolveUsageLevel'],
-      demos: sections(Progress),
+      demos: [...sections(Progress), ...more('ProgressRing', ProgressRing)],
     },
     {
       slug: 'status-bar',

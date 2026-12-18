@@ -272,8 +272,13 @@ export type {
 } from './property-select';
 export { EmptyState } from './empty-state';
 export type { EmptyStateProps } from './empty-state';
-export { Progress } from './progress';
-export type { ProgressProps, ProgressSegment, ProgressSegmentTone } from './progress';
+export { Progress, ProgressRing } from './progress';
+export type {
+  ProgressProps,
+  ProgressRingProps,
+  ProgressSegment,
+  ProgressSegmentTone,
+} from './progress';
 export { RelativeTime } from './relative-time';
 export type { RelativeTimeProps, RelativeTimeValue } from './relative-time';
 export { formatRelativeTime } from '../lib/relative-time-format';
