@@ -1,0 +1,93 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { TimeChart, type TimeSeries } from './time-chart';
+import { nearest, pathOf, runsOf, timeAt, timeText } from './time-chart.model';
+
+const MIN = 60_000;
+const FROM = new Date(2026, 11, 18, 10, 0).getTime();
+const range = { from: FROM, to: FROM + 60 * MIN, step: MIN };
+const pts = (vs: (number | null)[]) => vs.map((v, i) => ({ t: FROM + i * MIN, v }));
+const cpu: TimeSeries = { name: 'average', points: pts([10, 20, 30]), fill: true };
+const top: TimeSeries = { name: 'max', color: 'red', points: pts([40, 50, 90]), thin: true };
+const readout = () => document.querySelector('[data-slot="time-chart-readout"]')?.textContent;
+
+describe('time chart model', () => {
+  it('breaks runs, finds near samples, snaps and writes times', () => {
+    const p = [...pts([1, null, 3, 4]), { t: FROM + 10 * MIN, v: 5 }];
+    expect(runsOf(p, MIN).map((r) => r.map((s) => s.v))).toEqual([[1], [3, 4], [5]]);
+    expect(nearest(pts([1, 2]), FROM + 1.2 * MIN, MIN)?.v).toBe(2);
+    expect(nearest(pts([1, 2]), FROM + 5 * MIN, MIN)).toBeNull();
+    expect(timeAt(36 + 100 * 0.51, 36, 100, range)).toBe(FROM + 31 * MIN);
+    expect(timeAt(10, 36, 100, range)).toBeNull();
+    const long = { ...range, to: FROM + 3 * 86_400_000 };
+    const times = [timeText(FROM, range), timeText(FROM, long, true), timeText(FROM, long)];
+    expect(times).toEqual(['10:00', '18 Dec', '18 Dec 10:00']);
+    const run = [
+      { t: 0, v: 1 },
+      { t: 1, v: 2 },
+    ];
+    expect(
+      pathOf(
+        run,
+        (t) => t,
+        (v) => v,
+        9
+      )
+    ).toBe('M0.0,9.0L0.0,1.0L1.0,2.0L1.0,9.0Z');
+  });
+});
+
+describe('TimeChart', () => {
+  it('names the limit, paints the series and reads the newest sample', () => {
+    render(<TimeChart title="CPU" series={[cpu, top]} range={range} limit={80} />);
+    expect(screen.getByText('limit 80 %')).toBeTruthy();
+    expect(readout()).toBe('10:02average 30 %max 90 %');
+    expect(screen.getByRole('img', { name: 'CPU over time' })).toBeTruthy();
+    const area = document.querySelector('[data-series="average"] path');
+    expect(area?.getAttribute('class')).toBe('fill-primary');
+    const max = document.querySelectorAll('[data-series="max"] path');
+    expect([max.length, (max[0] as SVGElement).style.stroke]).toEqual([1, 'red']);
+  });
+
+  it('shows the empty text when no series has a sample', () => {
+    render(<TimeChart title="Disk" series={[{ name: 'a', points: pts([null]) }]} range={range} />);
+    expect(screen.getByText('No samples in this range.')).toBeTruthy();
+    render(<TimeChart title="Disk" series={[]} range={range} cursor={FROM} empty="Nothing yet" />);
+    expect([screen.getByText('Nothing yet').textContent, readout()]).toEqual([
+      'Nothing yet',
+      undefined,
+    ]);
+  });
+
+  it('follows a controlled cursor and reports the time under the pointer', () => {
+    const onCursor = vi.fn();
+    const formatTime = (t: number) => `t${String((t - FROM) / MIN)}`;
+    const scale = { max: 200, unit: 'MB' };
+    const props = { series: [cpu], range, scale, formatTime, onCursor };
+    render(<TimeChart title="CPU" cursor={FROM + MIN} {...props} />);
+    expect(readout()).toBe('t1average 20 MB');
+    expect(document.querySelectorAll('[data-slot="time-chart-cursor"] circle')).toHaveLength(1);
+    const svg = screen.getByRole('img');
+    svg.getBoundingClientRect = () => ({ left: 0, width: 320 }) as DOMRect;
+    fireEvent.pointerMove(svg, { clientX: 36 + 276 / 2 });
+    expect(onCursor).toHaveBeenLastCalledWith(FROM + 30 * MIN);
+    fireEvent.pointerLeave(svg);
+    expect(onCursor).toHaveBeenLastCalledWith(null);
+  });
+
+  it('moves the cursor a step with the arrows and hides it with Escape or blur', () => {
+    render(<TimeChart title="CPU" series={[cpu]} range={range} />);
+    const slider = screen.getByRole('slider', { name: 'CPU over time, cursor' });
+    const text = () => slider.getAttribute('aria-valuetext');
+    fireEvent.keyDown(slider, { key: 'ArrowLeft' });
+    expect(text()).toBe('10:59');
+    fireEvent.keyDown(slider, { key: 'ArrowRight' });
+    fireEvent.keyDown(slider, { key: 'ArrowRight' });
+    expect(slider.getAttribute('aria-valuenow')).toBe(String(range.to));
+    fireEvent.keyDown(slider, { key: 'Escape' });
+    expect(text()).toBe('No cursor');
+    fireEvent.keyDown(slider, { key: 'ArrowLeft' });
+    fireEvent.blur(slider);
+    expect(readout()).toBe('10:02average 30 %');
+  });
+});
