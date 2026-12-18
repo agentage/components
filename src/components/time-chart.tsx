@@ -41,7 +41,9 @@ const useWidth = (ref: React.RefObject<HTMLDivElement | null>, fallback: number)
   React.useLayoutEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => el.clientWidth && setWidth(el.clientWidth));
+    const read = () => el.clientWidth && setWidth(el.clientWidth);
+    read();
+    const ro = new ResizeObserver(read);
     ro.observe(el);
     return () => ro.disconnect();
   }, [ref]);

@@ -110,7 +110,7 @@ export const TimeChartPlot = (p: TimeChartPlotProps) => {
             </g>
           ))
         )}
-        {p.limit !== undefined && p.limit <= max && (
+        {p.limit !== undefined && p.limit >= 0 && p.limit <= max && (
           <line
             x1={L}
             x2={W - R}
