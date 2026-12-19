@@ -18,6 +18,7 @@ export interface GroupHeadRowProps {
   summary?: React.ReactNode;
   /** Columns the name cell spans; default all. */
   span?: number;
+  size?: 'sm' | 'md';
   /** Cells after the name cell, one per column from the first hideable one on. */
   trailing?: React.ReactNode;
   children?: React.ReactNode;
@@ -45,6 +46,7 @@ export const GroupHeadRow = ({
   addLabel = 'Add',
   summary,
   span,
+  size,
   trailing,
   children,
 }: GroupHeadRowProps): React.JSX.Element => (
@@ -60,6 +62,7 @@ export const GroupHeadRow = ({
         icon={icon}
         count={count}
         summary={summary}
+        size={size}
         open={expanded}
         onOpenChange={onToggle}
         actions={

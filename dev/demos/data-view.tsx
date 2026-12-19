@@ -258,3 +258,22 @@ export const Composition = () => (
     />
   </Block>
 );
+
+export const Sizes = () => (
+  <Block
+    caption="groupSize md makes the group rows 44 px for two short lines. showToolbar false hides the toolbar and the count when the page has its own header and filters."
+    className={FRAME}
+  >
+    <DataView
+      aria-label="Documents without a toolbar"
+      className="h-[400px]"
+      rows={DOCS}
+      columns={HOST_COLUMNS}
+      getRowId={(d) => d.id}
+      defaultState={{ groupBy: 'priority' }}
+      groupSize="md"
+      showToolbar={false}
+      empty={empty}
+    />
+  </Block>
+);
