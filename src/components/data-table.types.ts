@@ -21,6 +21,11 @@ export interface DataTableColumn<T> {
   className?: string;
   /** Takes the free width and truncates its content (one per table, for example a title). */
   grow?: boolean;
+  /**
+   * Summary of a group, shown on its header row under this column. On the first column it sits
+   * at the right of the group name, inside the collapse toggle (text or chips, no buttons or links); later columns get their own cell. Needs `groupBy`.
+   */
+  groupCell?: (rows: T[], group: DataTableGroup) => React.ReactNode;
 }
 
 export interface DataTableProps<T> {

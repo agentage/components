@@ -227,16 +227,30 @@ export const States = () => {
   );
 };
 
+const HOST_COLUMNS: DataViewColumn<Doc>[] = COLUMNS.map((c) => {
+  if (c.key === 'title')
+    return {
+      ...c,
+      groupCell: (rows: Doc[]) => {
+        const late = rows.filter((d) => d.priority === 'high').length;
+        return late > 0 ? <Badge variant="outline-destructive">{late} high</Badge> : null;
+      },
+    };
+  if (c.key === 'due')
+    return { ...c, visibility: 'shown', groupCell: (rows: Doc[]) => `${rows.length} due` };
+  return c;
+});
+
 export const Composition = () => (
   <Block
-    caption="A toggle column and a grouped list together: the Mine toggle filters rows, and each group header keeps its count."
+    caption="A grouped list with the Mine toggle. A column groupCell puts a summary on the group header row: the first column's beside the group name, the others under their own column."
     className={FRAME}
   >
     <DataView
       aria-label="Grouped documents"
       className="h-[400px]"
       rows={DOCS}
-      columns={[...COLUMNS, MINE]}
+      columns={[...HOST_COLUMNS, MINE]}
       getRowId={(d) => d.id}
       defaultState={{ groupBy: 'priority' }}
       actions={{ menu }}

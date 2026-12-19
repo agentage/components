@@ -14,6 +14,12 @@ export interface GroupHeadRowProps {
   /** Shows a 24 px "+" at the right of the header. */
   onAdd?: () => void;
   addLabel?: string;
+  /** Right-aligned content of the name cell. */
+  summary?: React.ReactNode;
+  /** Columns the name cell spans; default all. */
+  span?: number;
+  /** Cells after the name cell, one per column from the first hideable one on. */
+  trailing?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -37,11 +43,14 @@ export const GroupHeadRow = ({
   icon,
   onAdd,
   addLabel = 'Add',
+  summary,
+  span,
+  trailing,
   children,
 }: GroupHeadRowProps): React.JSX.Element => (
   <tr data-slot="data-table-group" data-group={groupKey}>
     <th
-      colSpan={columnCount}
+      colSpan={span ?? columnCount}
       scope="colgroup"
       className="sticky z-20 p-0 text-left font-semibold"
       style={{ top: 'var(--dt-head, 0px)' }}
@@ -50,6 +59,7 @@ export const GroupHeadRow = ({
         label={children}
         icon={icon}
         count={count}
+        summary={summary}
         open={expanded}
         onOpenChange={onToggle}
         actions={
@@ -68,5 +78,6 @@ export const GroupHeadRow = ({
         }
       />
     </th>
+    {trailing}
   </tr>
 );
