@@ -18,7 +18,7 @@ export interface GroupHeadRowProps {
   summary?: React.ReactNode;
   /** Columns the name cell spans; default all. */
   span?: number;
-  /** Cells after the name cell, one per column that carries a group summary. */
+  /** Cells after the name cell, one per column from the first hideable one on. */
   trailing?: React.ReactNode;
   children?: React.ReactNode;
 }
