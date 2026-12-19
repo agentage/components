@@ -34,6 +34,16 @@ const PlusIcon = () => (
   </svg>
 );
 
+const OWN_CONTROL =
+  '[data-slot="group-header-toggle"], a, button, input, select, textarea, [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="menuitem"]';
+
+/** A click on plain row space toggles; the toggle button and any control inside the row do not. */
+export const toggleOnRowClick = (e: React.MouseEvent<HTMLElement>, onToggle: () => void): void => {
+  const target = e.target as Element;
+  if (!e.currentTarget.contains(target) || target.closest(OWN_CONTROL)) return;
+  onToggle();
+};
+
 /** Sticky group header row: a GroupHeader across every column, optional add button. */
 export const GroupHeadRow = ({
   groupKey,
@@ -50,7 +60,12 @@ export const GroupHeadRow = ({
   trailing,
   children,
 }: GroupHeadRowProps): React.JSX.Element => (
-  <tr data-slot="data-table-group" data-group={groupKey}>
+  <tr
+    data-slot="data-table-group"
+    data-group={groupKey}
+    className="cursor-pointer"
+    onClick={(e) => toggleOnRowClick(e, onToggle)}
+  >
     <th
       colSpan={span ?? columnCount}
       scope="colgroup"
