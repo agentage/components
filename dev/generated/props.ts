@@ -2792,6 +2792,37 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: '`relative` (default) or `absolute` mono time such as `14:03:22`.',
     },
   ],
+  ReorderableList: [
+    {
+      name: 'aria-label',
+      type: 'string',
+      required: true,
+      defaultValue: null,
+      description: 'Accessible name of the list.',
+    },
+    { name: 'items', type: 'T[]', required: true, defaultValue: null, description: '' },
+    {
+      name: 'onReorder',
+      type: '(ids: string[]) => void',
+      required: true,
+      defaultValue: null,
+      description: 'Called with all ids in the new order after a drag or an Alt + arrow move.',
+    },
+    {
+      name: 'renderItem',
+      type: '(item: T, index: number) => ReactNode',
+      required: true,
+      defaultValue: null,
+      description: 'Content of one row; the grip handle is added beside it.',
+    },
+    {
+      name: 'className',
+      type: 'string | undefined',
+      required: false,
+      defaultValue: null,
+      description: '',
+    },
+  ],
   ResizableHandle: [
     {
       name: 'direction',
@@ -4528,6 +4559,8 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   RelativeTime: './relative-time',
   RelativeTimeProps: './relative-time',
   RelativeTimeValue: './relative-time-format',
+  ReorderableList: './reorderable-list',
+  ReorderableListProps: './reorderable-list',
   ResizableHandle: '.',
   ResizableHandleProps: '.',
   ResizablePanel: '.',
