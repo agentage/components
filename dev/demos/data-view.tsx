@@ -243,7 +243,7 @@ const HOST_COLUMNS: DataViewColumn<Doc>[] = COLUMNS.map((c) => {
 
 export const Composition = () => (
   <Block
-    caption="A grouped list with the Mine toggle. A column groupCell puts a summary on the group header row: the first column's beside the group name, the others under their own column."
+    caption="A grouped list with the Mine toggle. A click anywhere on a group row collapses or expands it. A column groupCell puts a summary on the group header row: the first column's beside the group name, the others under their own column."
     className={FRAME}
   >
     <DataView

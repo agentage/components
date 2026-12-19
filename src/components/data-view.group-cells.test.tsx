@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DataView, type DataViewActions, type DataViewColumn } from './data-view';
 
 interface Item {
@@ -55,6 +55,39 @@ describe('DataView group cells', () => {
     const toggle = screen.getByRole('button', { name: /one/ });
     fireEvent.click(toggle);
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('toggles the group from a summary cell and from the row, once per click', () => {
+    view();
+    const toggle = screen.getByRole('button', { name: /one/ });
+    fireEvent.click(document.querySelector('[data-slot="data-table-group-cell"]')!);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(document.querySelector('[data-slot="data-table-group"]')?.className).toContain(
+      'cursor-pointer'
+    );
+  });
+
+  it('does not toggle from a control inside a group cell', () => {
+    const onClick = vi.fn();
+    view(
+      COLUMNS.map((c) =>
+        c.key === 'cpu'
+          ? {
+              ...c,
+              groupCell: () => (
+                <a href="#x" onClick={onClick}>
+                  link
+                </a>
+              ),
+            }
+          : c
+      )
+    );
+    fireEvent.click(screen.getAllByText('link')[0]!);
+    expect(onClick).toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: /one/ }).getAttribute('aria-expanded')).toBe('true');
   });
 
   it('renders one header cell when only the first column has a summary', () => {
