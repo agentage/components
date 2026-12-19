@@ -6,6 +6,7 @@ import * as GroupHeader from '../demos/group-header';
 import * as ListDemo from '../demos/list';
 import * as ListToolbar from '../demos/list-toolbar';
 import * as LogView from '../demos/log-view';
+import * as Reorderable from '../demos/reorderable-list';
 import * as Pagination from '../demos/pagination';
 import * as Table from '../demos/table';
 
@@ -23,6 +24,15 @@ export const LISTS: CategoryEntry = {
       exports: ['List', 'ListRow', 'GroupHeader', 'Disclosure'],
       parts: ['GroupHeader', 'Disclosure', 'useRovingFocus'],
       demos: [...sections(ListDemo), ...more('Group header', GroupHeader)],
+    },
+    {
+      slug: 'reorderable-list',
+      name: 'ReorderableList',
+      description:
+        'Rows the user reorders by dragging the grip or with Alt and the arrow keys; the caller owns the order.',
+      exports: ['ReorderableList'],
+      parts: [],
+      demos: sections(Reorderable),
     },
     {
       slug: 'table',

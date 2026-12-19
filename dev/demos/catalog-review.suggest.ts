@@ -15,12 +15,6 @@ export const SUGGEST_ADD: Suggestion[] = [
     context: 'label and filter editing on detail views',
   },
   {
-    item: 'Reorderable List',
-    rec: 'List rows on the existing drag reorder hook, with keyboard move up and down.',
-    effort: 'medium',
-    context: 'ordered settings, priority lists',
-  },
-  {
     item: 'Status matrix',
     rec: 'Only if rows of StatusBar stop scaling: items by time slots in one grid.',
     effort: 'medium',

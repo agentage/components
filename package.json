@@ -292,6 +292,10 @@
       "types": "./dist/lib/relative-time-format.d.ts",
       "import": "./dist/lib/relative-time-format.js"
     },
+    "./reorderable-list": {
+      "types": "./dist/components/reorderable-list.d.ts",
+      "import": "./dist/components/reorderable-list.js"
+    },
     "./resizable": {
       "types": "./dist/components/resizable.d.ts",
       "import": "./dist/components/resizable.js"

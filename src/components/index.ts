@@ -127,6 +127,8 @@ export type { TreeItemState, TreeViewItem, TreeViewProps } from './tree-view';
 
 // Lists and data: rows, tables, the DataView, its toolbar, logs and data trees.
 
+export { ReorderableList } from './reorderable-list';
+export type { ReorderableListProps } from './reorderable-list';
 export { DataTree } from './data-tree';
 export type { DataKind, DataTreeProps } from './data-tree';
 export { DataView } from './data-view';
