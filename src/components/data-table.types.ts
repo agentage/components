@@ -23,7 +23,7 @@ export interface DataTableColumn<T> {
   grow?: boolean;
   /**
    * Summary of a group, shown on its header row under this column. On the first column it sits
-   * at the right of the group name; later columns get their own cell. Needs `groupBy`.
+   * at the right of the group name, inside the collapse toggle (text or chips, no buttons); later columns get their own cell. Needs `groupBy`.
    */
   groupCell?: (rows: T[], group: DataTableGroup) => React.ReactNode;
 }

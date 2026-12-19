@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { DataView, type DataViewColumn } from './data-view';
+import { DataView, type DataViewActions, type DataViewColumn } from './data-view';
 
 interface Item {
   id: string;
@@ -27,13 +27,14 @@ const COLUMNS: DataViewColumn<Item>[] = [
   { key: 'cpu', header: 'CPU', align: 'right', groupCell: (rows) => `${sum(rows)}%` },
 ];
 
-const view = (columns = COLUMNS) =>
+const view = (columns = COLUMNS, actions: DataViewActions<Item> = {}) =>
   render(
     <DataView
       rows={ROWS}
       columns={columns}
       getRowId={(r) => r.id}
       state={{ groupBy: 'host' }}
+      actions={actions}
       aria-label="Items"
     />
   );
@@ -62,5 +63,19 @@ describe('DataView group cells', () => {
     expect(
       document.querySelector('[data-slot="data-table-group"] th')?.getAttribute('colspan')
     ).toBe('3');
+  });
+
+  it('keeps cells under their columns with selection, actions and a hidden column', () => {
+    const columns = [
+      COLUMNS[0]!,
+      { key: 'host', header: 'Host', groupable: true, hideBelow: 400 },
+      COLUMNS[2]!,
+    ];
+    view(columns, { bulk: () => null, menu: () => null });
+    const head = document.querySelector('[data-slot="data-table-group"]');
+    const spans = Array.from(head?.children ?? []).map((c) => c.getAttribute('colspan') ?? '1');
+    expect(spans).toEqual(['2', '1', '1', '1']);
+    expect(head?.children[1]?.getAttribute('data-col')).toBe('host');
+    expect(head?.children[2]?.getAttribute('data-col')).toBe('cpu');
   });
 });

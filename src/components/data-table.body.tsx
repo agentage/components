@@ -147,7 +147,7 @@ const BodyRow = <T,>({ row, rowId, shut, ...o }: RowProps<T>): React.JSX.Element
 const SUMMARY_CELL =
   'sticky z-20 h-8 whitespace-nowrap border-b border-border bg-card px-3 text-xs font-medium text-muted-foreground';
 
-/** The name cell spans up to the first later column with a `groupCell`; those columns get cells. */
+/** The name cell spans the always-visible columns before the first summary; later ones get cells. */
 const groupParts = <T,>(
   columns: DataTableColumn<T>[],
   group: DataTableGroupSlice<T>,
@@ -157,8 +157,11 @@ const groupParts = <T,>(
   const at = columns.findIndex((c, i) => i > 0 && c.groupCell);
   const first = columns[0]?.groupCell?.(group.rows, group);
   if (at < 0) return { summary: first };
-  const rest = columns.slice(at);
-  const lead = (multi ? 1 : 0) + at;
+  // A column hidden by a container query takes no grid slot, so a span over it would shift cells.
+  const stable = columns.findIndex((c, i) => i > 0 && c.hideBelow !== undefined);
+  const run = Math.min(at, stable < 0 ? at : stable);
+  const rest = columns.slice(run);
+  const lead = (multi ? 1 : 0) + run;
   const tail = columnCount - lead - rest.length;
   const align = { left: 'text-left', center: 'text-center', right: 'text-right' } as const;
   return {
@@ -174,7 +177,7 @@ const groupParts = <T,>(
             data-slot="data-table-group-cell"
             data-col={c.key}
           >
-            {c.groupCell?.(group.rows, group)}
+            {columns.indexOf(c) >= at ? c.groupCell?.(group.rows, group) : null}
           </td>
         ))}
         {tail > 0 && (
