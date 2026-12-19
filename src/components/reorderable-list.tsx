@@ -48,7 +48,9 @@ const lineTop = (root: HTMLElement, dragging: string | null, toIndex: number): n
   );
   const at = rows[toIndex];
   const edge = at ? at.getBoundingClientRect().top : rows.at(-1)?.getBoundingClientRect().bottom;
-  return (edge ?? root.getBoundingClientRect().top) - root.getBoundingClientRect().top;
+  return (
+    (edge ?? root.getBoundingClientRect().top) - root.getBoundingClientRect().top + root.scrollTop
+  );
 };
 
 /** A vertical list whose rows move by dragging the grip or by Alt + arrow keys; the caller owns the order. */
@@ -73,8 +75,10 @@ export const ReorderableList = <T extends { id: string }>({
     const el = root.current;
     setTop(el && drag.target ? lineTop(el, drag.dragging, drag.target.toIndex) : null);
   }, [drag.target, drag.dragging]);
-  const onGrip = (e: React.SyntheticEvent): boolean =>
-    (e.target as HTMLElement).closest('[data-slot="reorderable-grip"]') !== null;
+  // A nested list's events bubble to this row too; only a grip of this very row counts.
+  const onGrip = (e: React.SyntheticEvent<HTMLElement>): boolean =>
+    (e.target as HTMLElement).closest('[data-slot="reorderable-grip"]')?.closest('li') ===
+    e.currentTarget;
 
   return (
     <div ref={root} className={cn('relative', className)} data-slot="reorderable-list">
@@ -105,7 +109,7 @@ export const ReorderableList = <T extends { id: string }>({
                 data-slot="reorderable-grip"
                 aria-label={`Move item ${String(index + 1)} of ${String(items.length)}`}
                 aria-describedby={hintId}
-                className="flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-sm text-muted-foreground opacity-0 focus-ring focus-visible:opacity-100 group-hover/row:opacity-100 group-focus-within/row:opacity-100"
+                className="flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-sm text-muted-foreground opacity-0 focus-ring focus-visible:opacity-100 in-data-[slot=drag-ghost]:opacity-100 group-data-[dragging]/row:opacity-100 group-hover/row:opacity-100 group-focus-within/row:opacity-100"
               >
                 <GripIcon />
               </button>

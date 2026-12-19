@@ -112,4 +112,44 @@ describe('ReorderableList', () => {
     expect(onReorder).not.toHaveBeenCalled();
     expect(document.querySelector('[data-slot="drag-ghost"]')).toBeNull();
   });
+
+  it('adds the scroll offset of the list to the line', () => {
+    render(<List onReorder={vi.fn()} />);
+    layout();
+    const root = document.querySelector('[data-slot="reorderable-list"]') as HTMLElement;
+    root.scrollTop = 30;
+    fireEvent.pointerDown(grip(1), { button: 0, clientX: 10, clientY: 10 });
+    fireEvent.pointerMove(window, { clientX: 20, clientY: 80 });
+    act(() => vi.advanceTimersToNextFrame());
+    const line = document.querySelector<HTMLElement>('[data-slot="reorderable-drop-line"]');
+    expect(line?.style.top).toBe('102px');
+  });
+
+  it('a nested list moves only its own rows', () => {
+    const outer = vi.fn();
+    const inner = vi.fn();
+    render(
+      <ReorderableList
+        aria-label="Outer"
+        items={[{ id: 'x' }, { id: 'y' }]}
+        onReorder={outer}
+        renderItem={(i) =>
+          i.id === 'x' ? (
+            <ReorderableList
+              aria-label="Inner"
+              items={[{ id: 'p' }, { id: 'q' }]}
+              onReorder={inner}
+              renderItem={(n) => <span>{n.id}</span>}
+            />
+          ) : (
+            <span>y</span>
+          )
+        }
+      />
+    );
+    const g = screen.getAllByRole('button', { name: /^Move item 1 of 2$/ });
+    fireEvent.keyDown(g[1] as HTMLElement, { key: 'ArrowDown', altKey: true });
+    expect(inner).toHaveBeenCalledWith(['q', 'p']);
+    expect(outer).not.toHaveBeenCalled();
+  });
 });
