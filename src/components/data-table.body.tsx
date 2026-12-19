@@ -144,6 +144,52 @@ const BodyRow = <T,>({ row, rowId, shut, ...o }: RowProps<T>): React.JSX.Element
   );
 };
 
+const SUMMARY_CELL =
+  'sticky z-20 h-8 whitespace-nowrap border-b border-border bg-card px-3 text-xs font-medium text-muted-foreground';
+
+/** The name cell spans up to the first later column with a `groupCell`; those columns get cells. */
+const groupParts = <T,>(
+  columns: DataTableColumn<T>[],
+  group: DataTableGroupSlice<T>,
+  multi: boolean,
+  columnCount: number
+) => {
+  const at = columns.findIndex((c, i) => i > 0 && c.groupCell);
+  const first = columns[0]?.groupCell?.(group.rows, group);
+  if (at < 0) return { summary: first };
+  const rest = columns.slice(at);
+  const lead = (multi ? 1 : 0) + at;
+  const tail = columnCount - lead - rest.length;
+  const align = { left: 'text-left', center: 'text-center', right: 'text-right' } as const;
+  return {
+    summary: first,
+    span: lead,
+    trailing: (
+      <>
+        {rest.map((c) => (
+          <td
+            key={c.key}
+            className={cn(SUMMARY_CELL, align[c.align ?? 'left'], hideBelowClass(c.hideBelow))}
+            style={{ top: 'var(--dt-head, 0px)' }}
+            data-slot="data-table-group-cell"
+            data-col={c.key}
+          >
+            {c.groupCell?.(group.rows, group)}
+          </td>
+        ))}
+        {tail > 0 && (
+          <td
+            className={SUMMARY_CELL}
+            colSpan={tail}
+            style={{ top: 'var(--dt-head, 0px)' }}
+            aria-hidden="true"
+          />
+        )}
+      </>
+    ),
+  };
+};
+
 export interface GroupedBodyProps<T> extends BodyOptions<T> {
   /** `null` renders the rows without group headers. */
   groups: DataTableGroupSlice<T>[] | null;
@@ -180,6 +226,7 @@ export const DataTableRows = <T,>({
   let index = 0;
   return groups.flatMap((group) => {
     const shut = collapsed.includes(group.key);
+    const parts = groupParts(o.columns, group, o.selection?.mode === 'multi', columnCount);
     const text = typeof group.label === 'string' ? group.label : group.key;
     const head = (
       <GroupHeadRow
@@ -192,6 +239,7 @@ export const DataTableRows = <T,>({
         onToggle={() => onToggleGroup(group.key)}
         onAdd={onAddToGroup ? () => onAddToGroup(group.key) : undefined}
         addLabel={addToGroupLabel ? addToGroupLabel(text) : `Add to ${text}`}
+        {...parts}
       >
         {group.label}
       </GroupHeadRow>
