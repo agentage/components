@@ -171,6 +171,7 @@ export const DataTable = <T,>(props: DataTableProps<T>): React.JSX.Element => {
               onToggleGroup={toggleGroup}
               columnCount={columnCount}
               groupIcon={props.groupIcon}
+              groupSize={props.groupSize}
               onAddToGroup={props.onAddToGroup}
             />
           )}

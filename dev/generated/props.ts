@@ -941,6 +941,14 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: 'Shown when no row matches.',
     },
     {
+      name: 'groupSize',
+      type: '"sm" | "md" | undefined',
+      required: false,
+      defaultValue: null,
+      description:
+        'Height of a group row in the table: `sm` 32 px (default), `md` 44 px for two short lines.',
+    },
+    {
       name: 'onStateChange',
       type: '((state: DataViewState) => void) | undefined',
       required: false,
@@ -954,6 +962,14 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       defaultValue: null,
       description:
         'Card of the cards and board views; an item card built from the columns by default.',
+    },
+    {
+      name: 'showToolbar',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: null,
+      description:
+        '`false` hides the toolbar and its count, for a page with its own header and filters; default `true`.',
     },
     {
       name: 'state',

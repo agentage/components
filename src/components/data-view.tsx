@@ -100,21 +100,25 @@ export const DataView = <T,>(props: DataViewProps<T>): React.JSX.Element => {
         props.className
       )}
       data-slot="data-view"
+      role={props.showToolbar === false ? 'region' : undefined}
+      aria-label={props.showToolbar === false ? props['aria-label'] : undefined}
     >
-      <DataViewToolbar
-        c={c}
-        columns={columns}
-        filters={filters}
-        toggles={toggles}
-        views={views}
-        view={view}
-        shown={result.rows.length}
-        total={rows.length}
-        selected={picked}
-        onClearSelection={() => v.setSelection([])}
-        bulkActions={actions.bulk}
-        aria-label={props['aria-label']}
-      />
+      {props.showToolbar !== false && (
+        <DataViewToolbar
+          c={c}
+          columns={columns}
+          filters={filters}
+          toggles={toggles}
+          views={views}
+          view={view}
+          shown={result.rows.length}
+          total={rows.length}
+          selected={picked}
+          onClearSelection={() => v.setSelection([])}
+          bulkActions={actions.bulk}
+          aria-label={props['aria-label']}
+        />
+      )}
       <div className="min-h-0 flex-1 overflow-auto" data-slot="data-view-body">
         {result.rows.length === 0 && !(showEmpty && groupCol) && view !== 'table' ? (
           props.empty
@@ -149,6 +153,7 @@ export const DataView = <T,>(props: DataViewProps<T>): React.JSX.Element => {
             collapsedGroups={state.collapsed}
             onCollapsedGroupsChange={v.setCollapsed}
             groupIcon={groupCol?.valueIcon}
+            groupSize={props.groupSize}
             onAddToGroup={actions.add}
             sort={state.sort ? { key: state.sort.key, direction: state.sort.dir } : null}
             onSortChange={(s) => c.setSort(s ? { key: s.key, dir: s.direction } : null)}

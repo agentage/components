@@ -67,6 +67,8 @@ export interface DataTableProps<T> {
   selectedKeys?: string[];
   defaultSelectedKeys?: string[];
   onSelectedKeysChange?: (keys: string[]) => void;
+  /** Height of a group header row: `sm` 32 px (default), `md` 44 px for two short lines. */
+  groupSize?: 'sm' | 'md';
   /** Leading glyph in a group header, by group key. */
   groupIcon?: (key: string) => React.ReactNode;
   /** Shows a "+" in each group header. */

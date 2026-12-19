@@ -145,14 +145,15 @@ const BodyRow = <T,>({ row, rowId, shut, ...o }: RowProps<T>): React.JSX.Element
 };
 
 const SUMMARY_CELL =
-  'sticky z-20 h-8 whitespace-nowrap border-b border-border bg-card px-3 text-xs font-medium text-muted-foreground';
+  'sticky z-20 whitespace-nowrap border-b border-border bg-card px-3 text-xs font-medium text-muted-foreground';
 
 /** The name cell spans the always-visible columns before the first summary; later ones get cells. */
 const groupParts = <T,>(
   columns: DataTableColumn<T>[],
   group: DataTableGroupSlice<T>,
   multi: boolean,
-  columnCount: number
+  columnCount: number,
+  size: 'sm' | 'md' = 'sm'
 ) => {
   const at = columns.findIndex((c, i) => i > 0 && c.groupCell);
   const first = columns[0]?.groupCell?.(group.rows, group);
@@ -172,7 +173,12 @@ const groupParts = <T,>(
         {rest.map((c) => (
           <td
             key={c.key}
-            className={cn(SUMMARY_CELL, align[c.align ?? 'left'], hideBelowClass(c.hideBelow))}
+            className={cn(
+              SUMMARY_CELL,
+              size === 'md' ? 'h-11' : 'h-8',
+              align[c.align ?? 'left'],
+              hideBelowClass(c.hideBelow)
+            )}
             style={{ top: 'var(--dt-head, 0px)' }}
             data-slot="data-table-group-cell"
             data-col={c.key}
@@ -182,7 +188,7 @@ const groupParts = <T,>(
         ))}
         {tail > 0 && (
           <td
-            className={SUMMARY_CELL}
+            className={cn(SUMMARY_CELL, size === 'md' ? 'h-11' : 'h-8')}
             colSpan={tail}
             style={{ top: 'var(--dt-head, 0px)' }}
             aria-hidden="true"
@@ -201,6 +207,7 @@ export interface GroupedBodyProps<T> extends BodyOptions<T> {
   onToggleGroup: (key: string) => void;
   columnCount: number;
   groupIcon?: (key: string) => React.ReactNode;
+  groupSize?: 'sm' | 'md';
   onAddToGroup?: (key: string) => void;
   addToGroupLabel?: (label: string) => string;
 }
@@ -216,6 +223,7 @@ export const DataTableRows = <T,>({
   onToggleGroup,
   columnCount,
   groupIcon,
+  groupSize,
   onAddToGroup,
   addToGroupLabel,
   ...o
@@ -229,7 +237,13 @@ export const DataTableRows = <T,>({
   let index = 0;
   return groups.flatMap((group) => {
     const shut = collapsed.includes(group.key);
-    const parts = groupParts(o.columns, group, o.selection?.mode === 'multi', columnCount);
+    const parts = groupParts(
+      o.columns,
+      group,
+      o.selection?.mode === 'multi',
+      columnCount,
+      groupSize
+    );
     const text = typeof group.label === 'string' ? group.label : group.key;
     const head = (
       <GroupHeadRow
@@ -239,6 +253,7 @@ export const DataTableRows = <T,>({
         expanded={!shut}
         count={group.rows.length}
         icon={groupIcon?.(group.key)}
+        size={groupSize}
         onToggle={() => onToggleGroup(group.key)}
         onAdd={onAddToGroup ? () => onAddToGroup(group.key) : undefined}
         addLabel={addToGroupLabel ? addToGroupLabel(text) : `Add to ${text}`}

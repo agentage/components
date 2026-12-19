@@ -48,6 +48,10 @@ export interface DataViewProps<T> {
   actions?: DataViewActions<T>;
   /** Card of the cards and board views; an item card built from the columns by default. */
   renderCard?: (row: T) => React.ReactNode;
+  /** Height of a group row in the table: `sm` 32 px (default), `md` 44 px for two short lines. */
+  groupSize?: 'sm' | 'md';
+  /** `false` hides the toolbar and its count, for a page with its own header and filters; default `true`. */
+  showToolbar?: boolean;
   /** Shown when no row matches. */
   empty?: React.ReactNode;
   'aria-label'?: string;
