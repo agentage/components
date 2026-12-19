@@ -43,7 +43,7 @@ const moved = (ids: string[], m: DragMove): string[] => {
 
 /** Insertion line y, relative to the list: the top of the row it lands before, or the end. */
 const lineTop = (root: HTMLElement, dragging: string | null, toIndex: number): number => {
-  const rows = [...root.querySelectorAll<HTMLElement>('[data-drag-id]')].filter(
+  const rows = [...root.querySelectorAll<HTMLElement>(':scope > ul > [data-drag-id]')].filter(
     (r) => r.dataset.dragId !== dragging
   );
   const at = rows[toIndex];
