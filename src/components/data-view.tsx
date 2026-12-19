@@ -100,6 +100,8 @@ export const DataView = <T,>(props: DataViewProps<T>): React.JSX.Element => {
         props.className
       )}
       data-slot="data-view"
+      role={props.showToolbar === false ? 'region' : undefined}
+      aria-label={props.showToolbar === false ? props['aria-label'] : undefined}
     >
       {props.showToolbar !== false && (
         <DataViewToolbar

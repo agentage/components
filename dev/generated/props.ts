@@ -1727,13 +1727,6 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
         'With `onOpenChange` the header is a collapse toggle with a chevron; open by default.',
     },
     {
-      name: 'size',
-      type: '"sm" | "md" | undefined',
-      required: false,
-      defaultValue: "'sm'",
-      description: 'Height of a `group` header: `sm` 32 px (default), `md` 44 px.',
-    },
-    {
       name: 'summary',
       type: 'ReactNode',
       required: false,

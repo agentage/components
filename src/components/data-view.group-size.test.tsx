@@ -58,5 +58,6 @@ describe('DataView groupSize and showToolbar', () => {
     expect(document.querySelector('[data-slot="data-view-status"]')).toBeNull();
     expect(screen.queryByText('2 items')).toBeNull();
     expect(screen.getByRole('table')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Items' })).toBeTruthy();
   });
 });

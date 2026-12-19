@@ -62,7 +62,7 @@ export const GroupHeadRow = ({
         icon={icon}
         count={count}
         summary={summary}
-        size={size}
+        className={size === 'md' ? 'h-11' : undefined}
         open={expanded}
         onOpenChange={onToggle}
         actions={

@@ -11,17 +11,11 @@ const rootVariants = cva('flex min-w-0 items-center text-ui font-semibold text-f
   variants: {
     /** Both 32 px: `group` a ruled list or table group header, `section` an unruled section header. */
     variant: {
-      group: 'border-b border-border bg-card pr-2',
+      group: 'h-8 border-b border-border bg-card pr-2',
       section: 'min-h-8',
     },
-    /** `md` is a 44 px group row that fits two short lines; it applies to `group` only. */
-    size: { sm: '', md: '' },
   },
-  compoundVariants: [
-    { variant: 'group', size: 'sm', className: 'h-8' },
-    { variant: 'group', size: 'md', className: 'h-11' },
-  ],
-  defaultVariants: { variant: 'group', size: 'sm' },
+  defaultVariants: { variant: 'group' },
 });
 
 const toggleVariants = cva('flex h-full min-w-0 flex-1 items-center gap-2 text-left', {
@@ -54,8 +48,6 @@ export interface GroupHeaderProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   /** Buttons at the right edge, outside the toggle. */
   actions?: React.ReactNode;
   variant?: 'group' | 'section';
-  /** Height of a `group` header: `sm` 32 px (default), `md` 44 px. */
-  size?: 'sm' | 'md';
   /** Wraps the toggle in a heading of this level; the look stays the same. */
   level?: 2 | 3 | 4;
 }
@@ -73,7 +65,6 @@ export const GroupHeader = React.forwardRef<HTMLDivElement, GroupHeaderProps>(
       controls,
       actions,
       variant = 'group',
-      size = 'sm',
       level,
       className,
       ...props
@@ -121,7 +112,7 @@ export const GroupHeader = React.forwardRef<HTMLDivElement, GroupHeaderProps>(
     return (
       <div
         ref={ref}
-        className={cn(rootVariants({ variant, size }), className)}
+        className={cn(rootVariants({ variant }), className)}
         data-slot="group-header"
         data-state={interactive ? (open ? 'open' : 'closed') : undefined}
         {...props}
