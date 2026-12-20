@@ -20,18 +20,36 @@ export interface BoardViewProps<T> {
   renderCard: (row: T) => React.ReactNode;
   /** Columns in order, empty ones included. */
   columns: BoardGroup[];
-  columnOf: (row: T) => string;
+  /** The column key of a row; a list shows the card in each of those columns. */
+  columnOf: (row: T) => string | string[];
   /** Swimlanes in order; one lane without a header when absent. */
   lanes?: BoardGroup[];
-  laneOf?: (row: T) => string;
+  /** The lane key of a row; a list shows the card in each of those lanes. */
+  laneOf?: (row: T) => string | string[];
   collapsed: string[];
   onCollapsedChange: (keys: string[]) => void;
   /** Empty columns stay open; otherwise they collapse to a strip. */
   showEmpty?: boolean;
-  onMove?: (move: DragMove) => void;
+  /** `fromGroup` and `fromRow` tell which copy moved when a row sits in several cells. */
+  onMove?: (move: BoardMove) => void;
   onAdd?: (columnKey: string) => void;
 }
 
+export interface BoardMove extends DragMove {
+  /** Set only when the row is in several cells: the column and lane of the moved copy. */
+  fromGroup?: string;
+  fromRow?: string;
+}
+
+interface Placed<T> {
+  /** The row id for the first cell of a row; id, column and lane for each further cell. */
+  pid: string;
+  row: T;
+  col: string;
+  lane: string;
+}
+
+const SEP = '\u0000';
 const COL = 280;
 const STRIP = 40;
 const GAP = 8;
@@ -53,12 +71,24 @@ export const BoardView = <T,>(p: BoardViewProps<T>) => {
   const [opened, setOpened] = React.useState<string[]>([]);
   const lanes = p.lanes && p.laneOf ? p.lanes : [NO_LANE];
   const laneOf = p.lanes && p.laneOf ? p.laneOf : () => '';
-  const cells = new Map<string, T[]>();
+  const cells = new Map<string, Placed<T>[]>();
+  const byPid = new Map<string, Placed<T>>();
+  const copies = new Map<string, number>();
   for (const row of p.rows) {
-    const k = `${p.columnOf(row)}\u0000${laneOf(row)}`;
-    cells.set(k, [...(cells.get(k) ?? []), row]);
+    const id = p.getRowId(row);
+    let first = true;
+    for (const col of [p.columnOf(row)].flat())
+      for (const lane of [laneOf(row)].flat()) {
+        const pid = first ? id : [id, col, lane].join(SEP);
+        const entry: Placed<T> = { pid, row, col, lane };
+        first = false;
+        copies.set(id, (copies.get(id) ?? 0) + 1);
+        byPid.set(pid, entry);
+        const k = `${col}${SEP}${lane}`;
+        cells.set(k, [...(cells.get(k) ?? []), entry]);
+      }
   }
-  const at = (c: string, l: string) => cells.get(`${c}\u0000${l}`) ?? [];
+  const at = (c: string, l: string) => cells.get(`${c}${SEP}${l}`) ?? [];
   const count = (c: string) => lanes.reduce((n, l) => n + at(c, l.key).length, 0);
   const folds = (c: string) => !p.showEmpty && count(c) === 0;
   const shut = (c: string) => (folds(c) ? !opened.includes(c) : p.collapsed.includes(c));
@@ -67,25 +97,30 @@ export const BoardView = <T,>(p: BoardViewProps<T>) => {
       p.columns.map((c) => ({
         key: c.key,
         row: l.key || undefined,
-        ids: at(c.key, l.key).map(p.getRowId),
+        ids: at(c.key, l.key).map((x) => x.pid),
       }))
     );
   const label = (key: string) => {
     const c = p.columns.find((x) => x.key === key);
     return typeof c?.label === 'string' ? c.label : key;
   };
+  const translate = (m: DragMove): BoardMove => {
+    const from = byPid.get(m.id);
+    if (!from || (copies.get(p.getRowId(from.row)) ?? 0) < 2) return m;
+    return { ...m, id: p.getRowId(from.row), fromGroup: from.col, fromRow: from.lane || undefined };
+  };
   const drag = useDragReorder({
     rootRef: root,
     scrollRef: scroller,
     layout,
-    onMove: p.onMove,
+    onMove: p.onMove && ((m) => p.onMove?.(translate(m))),
     describe: (m, total) =>
       `Moved to ${label(m.toGroup)}, position ${String(m.toIndex + 1)} of ${String(total)}`,
   });
   // Before useFlip: FLIP must read the stacked places.
   useCellStack(root, GAP, INSET);
   useKeepFocus(root);
-  const order = p.rows.map((r) => `${p.getRowId(r)}:${p.columnOf(r)}:${laneOf(r)}`).join('|');
+  const order = [...byPid.values()].map((x) => `${x.pid}:${x.col}:${x.lane}`).join('|');
   const shape = p.columns.map((c) => (shut(c.key) ? '0' : '1')).join('');
   useFlip(root, '[data-drag-id]', 'data-drag-id', 180, `${order}#${shape}`);
 
@@ -159,20 +194,24 @@ export const BoardView = <T,>(p: BoardViewProps<T>) => {
         {/* DOM order is lane, column, position, so Tab follows the board, not the data. */}
         {placed
           .flatMap(({ lane: l }) => p.columns.flatMap((c) => at(c.key, l.key)))
-          .map((row) => {
-            const id = p.getRowId(row);
-            const c = p.columnOf(row);
+          .map((item) => {
+            const { pid, row, col: c, lane: l } = item;
             const ci = p.columns.findIndex((x) => x.key === c);
-            const lane = placed.find((x) => x.lane.key === laneOf(row));
-            const peers = at(c, laneOf(row));
-            const index = peers.indexOf(row);
+            const lane = placed.find((x) => x.lane.key === l);
+            const peers = at(c, l);
+            const index = peers.indexOf(item);
             if (ci < 0 || !lane) return null;
+            const named = typeof lane.lane.label === 'string' && lane.lane.label;
+            const where =
+              named && (copies.get(p.getRowId(row)) ?? 0) > 1
+                ? `${label(c)}, ${lane.lane.label}`
+                : label(c);
             return (
               <div
-                key={id}
-                {...drag.itemProps(id)}
+                key={pid}
+                {...drag.itemProps(pid)}
                 role="group"
-                aria-label={`${label(c)}, ${String(index + 1)} of ${String(peers.length)}`}
+                aria-label={`${where}, ${String(index + 1)} of ${String(peers.length)}`}
                 aria-describedby={p.onMove ? hintId : undefined}
                 className={cn(
                   'relative z-10 mx-1.5 mb-1.5 min-w-0 self-start data-[dragging]:opacity-40',
@@ -180,7 +219,7 @@ export const BoardView = <T,>(p: BoardViewProps<T>) => {
                 )}
                 // A first guess for the server render; useCellStack sets the measured margin.
                 style={{ gridColumn: ci + 1, gridRow: lane.start, marginTop: INSET + index * EST }}
-                data-stack-cell={JSON.stringify([c, laneOf(row)])}
+                data-stack-cell={JSON.stringify([c, l])}
                 data-slot="board-card"
               >
                 {p.renderCard(row)}

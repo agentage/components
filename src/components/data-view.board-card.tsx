@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { cn } from '../lib/utils';
 import { RowMenu } from './data-table.menu';
-import { valueOf, type DataViewColumn } from './data-view.config';
+import { cellText, valueOf, type DataViewColumn } from './data-view.config';
 
 export interface BoardCardProps<T> {
   row: T;
@@ -18,7 +18,7 @@ export interface BoardCardProps<T> {
 const cellOf = <T,>(column: DataViewColumn<T>, row: T): React.ReactNode => {
   if (column.cell) return column.cell(row);
   const v = valueOf(column, row);
-  return v === null || v === undefined ? null : String(v);
+  return v === null || v === undefined ? null : cellText(v);
 };
 
 /** Plain text beats a cell here: a cell may truncate to one line, the title clamps to two. */

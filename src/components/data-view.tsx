@@ -23,7 +23,7 @@ import { BoardCard } from './data-view.board-card';
 import { CardsView, DefaultCard } from './data-view.parts';
 import { DataViewToolbar } from './data-view.toolbar';
 
-export type { DataViewColumn, DataViewValue } from './data-view.config';
+export type { DataViewColumn, DataViewValue, DataViewValues } from './data-view.config';
 export type {
   DataViewActions,
   DataViewDefault,
