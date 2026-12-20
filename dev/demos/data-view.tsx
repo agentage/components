@@ -151,6 +151,40 @@ const MINE: DataViewColumn<Doc> = {
   visibility: 'none',
 };
 
+interface Task {
+  id: string;
+  title: string;
+  status: 'todo' | 'doing';
+  tags: string[];
+}
+
+const TASKS: Task[] = [
+  { id: 'T-1', title: 'Fix login redirect', status: 'doing', tags: ['bug', 'auth'] },
+  { id: 'T-2', title: 'Dark theme tokens', status: 'todo', tags: ['design'] },
+  { id: 'T-3', title: 'Cover token refresh', status: 'todo', tags: ['auth', 'test'] },
+  { id: 'T-4', title: 'Rate limit hint', status: 'todo', tags: [] },
+];
+
+const TASK_COLUMNS: DataViewColumn<Task>[] = [
+  { key: 'id', header: 'ID', cardSlot: 'id' },
+  { key: 'title', header: 'Task', cardSlot: 'title', grow: true },
+  {
+    key: 'status',
+    header: 'Status',
+    groupable: true,
+    groupOrder: ['todo', 'doing'],
+    formatValue: (v) => (v === 'doing' ? 'Doing' : 'To do'),
+  },
+  {
+    key: 'tags',
+    header: 'Tags',
+    value: (t) => t.tags,
+    filter: 'multi',
+    groupable: true,
+    cardSlot: 'chip',
+  },
+];
+
 const FRAME = 'overflow-hidden rounded-lg border border-border';
 
 const menu = (d: Doc) => (
@@ -242,6 +276,13 @@ const HOST_COLUMNS: DataViewColumn<Doc>[] = COLUMNS.map((c) => {
 });
 
 export const Composition = () => (
+  <>
+    <GroupedBlock />
+    <TagLanes />
+  </>
+);
+
+const GroupedBlock = () => (
   <Block
     caption="A grouped list with the Mine toggle. A click anywhere on a group row collapses or expands it. A column groupCell puts a summary on the group header row: the first column's beside the group name, the others under their own column."
     className={FRAME}
@@ -254,6 +295,24 @@ export const Composition = () => (
       getRowId={(d) => d.id}
       defaultState={{ groupBy: 'priority' }}
       actions={{ menu }}
+      empty={empty}
+    />
+  </Block>
+);
+
+const TagLanes = () => (
+  <Block
+    caption="A column value may be a list: a task with two tags sits in both tag lanes, and the Filter menu counts it once in each tag."
+    className={FRAME}
+  >
+    <DataView
+      aria-label="Tasks by tag"
+      className="h-[460px]"
+      rows={TASKS}
+      columns={TASK_COLUMNS}
+      getRowId={(t) => t.id}
+      views={['board']}
+      defaultState={{ groupBy: 'status', rowsBy: 'tags' }}
       empty={empty}
     />
   </Block>

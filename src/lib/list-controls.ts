@@ -29,8 +29,8 @@ export interface ListApplyConfig<T> {
   flags?: Record<string, (row: T) => boolean>;
   /** Sort key to a value accessor or a comparator of two rows. */
   sorts?: Record<string, ((row: T) => SortableValue) | { compare: (a: T, b: T) => number }>;
-  /** Group key to the group of a row. */
-  groups?: Record<string, (row: T) => ListGroup>;
+  /** Group key to the group of a row; a list puts the row in each group. */
+  groups?: Record<string, (row: T) => ListGroup | ListGroup[]>;
   /** Explicit group order per group key; unknown groups follow in first-seen order. */
   groupOrder?: Record<string, string[]>;
 }
@@ -39,7 +39,7 @@ export interface ListApplyResult<T> {
   rows: T[];
   /** Null when `groupBy` is unset or unknown. */
   groups: (ListGroup & { rows: T[] })[] | null;
-  /** The active group accessor, for a DataTable `groupBy`. */
+  /** The active group accessor (the first group of a row), for a DataTable `groupBy`. */
   groupOf: ((row: T) => ListGroup) | null;
 }
 
@@ -76,14 +76,14 @@ const comparator = <T>(state: ListControlsState, config: ListApplyConfig<T>) => 
   return (a: T, b: T) => compareValues(sorter(a), sorter(b), dir);
 };
 
-const groupList = <T>(rows: T[], of: (row: T) => ListGroup, order?: string[]) => {
+const groupList = <T>(rows: T[], of: (row: T) => ListGroup[], order?: string[]) => {
   const map = new Map<string, ListGroup & { rows: T[] }>();
-  for (const row of rows) {
-    const g = of(row);
-    const slot = map.get(g.key);
-    if (slot) slot.rows.push(row);
-    else map.set(g.key, { ...g, rows: [row] });
-  }
+  for (const row of rows)
+    for (const g of of(row)) {
+      const slot = map.get(g.key);
+      if (slot) slot.rows.push(row);
+      else map.set(g.key, { ...g, rows: [row] });
+    }
   const groups = [...map.values()];
   if (!order) return groups;
   const rank = (k: string) => (order.includes(k) ? order.indexOf(k) : order.length);
@@ -99,11 +99,13 @@ export const applyListControls = <T>(
   const kept = rows.filter((row) => passes(row, state, config));
   const compare = comparator(state, config);
   const sorted = compare ? [...kept].sort(compare) : kept;
-  const groupOf = (state.groupBy && config.groups?.[state.groupBy]) || null;
+  const raw = (state.groupBy && config.groups?.[state.groupBy]) || null;
+  const all = raw ? (row: T): ListGroup[] => [raw(row)].flat() : null;
+  const groupOf = all ? (row: T): ListGroup => all(row)[0] ?? { key: '', label: '' } : null;
   const order = state.groupBy ? config.groupOrder?.[state.groupBy] : undefined;
   return {
     rows: sorted,
-    groups: groupOf ? groupList(sorted, groupOf, order) : null,
+    groups: all ? groupList(sorted, all, order) : null,
     groupOf,
   };
 };

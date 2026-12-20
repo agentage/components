@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { cn } from '../lib/utils';
 import type { DataViewColumn } from './data-view.config';
-import { labelOf, valueOf } from './data-view.config';
+import { cellText, labelOf, valueOf } from './data-view.config';
 import { EntityCard } from './entity-card';
 
 export interface CardContext<T> {
@@ -14,7 +14,7 @@ export interface CardContext<T> {
 }
 
 const cellOf = <T,>(column: DataViewColumn<T>, row: T): React.ReactNode =>
-  column.cell ? column.cell(row) : String(valueOf(column, row) ?? '');
+  column.cell ? column.cell(row) : cellText(valueOf(column, row));
 
 /** Default card: the first column is the title, the next four are facts. */
 export const DefaultCard = <T,>({ row, columns, onOpen, menu }: CardContext<T>) => {
@@ -22,7 +22,7 @@ export const DefaultCard = <T,>({ row, columns, onOpen, menu }: CardContext<T>) 
   return (
     <EntityCard
       title={first ? cellOf(first, row) : ''}
-      name={first ? String(valueOf(first, row) ?? '') : undefined}
+      name={first ? cellText(valueOf(first, row)) : undefined}
       facts={rest.slice(0, 4).map((c) => ({ label: labelOf(c), value: cellOf(c, row) }))}
       onOpen={onOpen}
       menu={menu}

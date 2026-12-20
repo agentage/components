@@ -8,6 +8,7 @@ import {
   allGroups,
   boardAxes,
   buildConfig,
+  cellText,
   filterGroups,
   isShown,
   labelOf,
@@ -23,7 +24,8 @@ import { BoardCard } from './data-view.board-card';
 import { CardsView, DefaultCard } from './data-view.parts';
 import { DataViewToolbar } from './data-view.toolbar';
 
-export type { DataViewColumn, DataViewValue } from './data-view.config';
+export type { DataViewColumn, DataViewValue, DataViewValues } from './data-view.config';
+export type { BoardMove } from './data-view.board';
 export type {
   DataViewActions,
   DataViewDefault,
@@ -40,7 +42,7 @@ const labelFor = <T,>(columns: DataViewColumn<T>[]) => {
     .map((slot) => columns.find((c) => c.cardSlot === slot))
     .filter((c): c is DataViewColumn<T> => c !== undefined);
   const parts = named.length > 0 ? named : columns.slice(0, 1);
-  return (row: T) => parts.map((c) => String(valueOf(c, row) ?? '')).join(' ');
+  return (row: T) => parts.map((c) => cellText(valueOf(c, row))).join(' ');
 };
 
 /**

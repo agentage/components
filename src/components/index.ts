@@ -140,6 +140,7 @@ export type {
   DataViewProps,
   DataViewState,
   DataViewValue,
+  DataViewValues,
 } from './data-view';
 export { Disclosure } from './disclosure';
 export type { DisclosureProps } from './disclosure';

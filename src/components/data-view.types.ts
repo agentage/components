@@ -1,5 +1,5 @@
 import type * as React from 'react';
-import type { DragMove } from '../lib/use-drag-reorder';
+import type { BoardMove } from './data-view.board';
 import type { ListControlsState } from '../lib/list-controls';
 import type { DataViewColumn } from './data-view.config';
 
@@ -28,8 +28,8 @@ export interface DataViewActions<T> {
   bulk?: (rows: T[]) => React.ReactNode;
   /** Shows a "+" in each group header. */
   add?: (groupKey: string) => void;
-  /** Board: drag and Alt + arrow moves report here; the view never changes `rows` itself. */
-  move?: (move: DragMove) => void;
+  /** Board: drag and Alt + arrow moves report here (`fromGroup` and `fromRow` name the copy of a row in several cells); the view never changes `rows` itself. */
+  move?: (move: BoardMove) => void;
 }
 
 export interface DataViewProps<T> {

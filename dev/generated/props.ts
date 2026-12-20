@@ -4415,6 +4415,7 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   DataViewProps: '.',
   DataViewState: '.',
   DataViewValue: '.',
+  DataViewValues: '.',
   DatePicker: './date-picker',
   DatePickerProps: './date-picker',
   DatePickerRangeProps: './date-picker',
