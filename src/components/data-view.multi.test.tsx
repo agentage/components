@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { DataView, type DataViewColumn } from './data-view';
 import { applyListControls, EMPTY_LIST_CONTROLS } from '../lib/list-controls';
 import { buildConfig, boardAxes, domainOf, filterGroups, keysOf } from './data-view.config';
@@ -25,7 +25,7 @@ const COLUMNS: DataViewColumn<Task>[] = [
 
 const cards = (id: string) =>
   [...document.querySelectorAll<HTMLElement>('[data-slot="board-card"]')].filter(
-    (el) => el.dataset.dragId === id || el.dataset.dragId?.startsWith(`${id}\u0000`)
+    (el) => el.dataset.dragId === id || el.dataset.dragId?.startsWith(`${id}\u001f`)
   );
 
 describe('multi-value columns', () => {
@@ -94,5 +94,31 @@ describe('multi-value columns', () => {
       ['auth', 2],
       ['', 1],
     ]);
+  });
+
+  it('reports the moved copy of a row that sits in two lanes', () => {
+    vi.useFakeTimers();
+    const onMove = vi.fn();
+    render(
+      <DataView
+        rows={TASKS}
+        columns={COLUMNS}
+        getRowId={(r) => r.id}
+        views={['board']}
+        defaultState={{ groupBy: 'status', rowsBy: 'tags' }}
+        renderCard={(r) => <div>{r.title}</div>}
+        actions={{ move: onMove }}
+      />
+    );
+    fireEvent.keyDown(screen.getAllByText('Alpha')[1] as HTMLElement, {
+      key: 'ArrowRight',
+      altKey: true,
+    });
+    act(() => vi.advanceTimersByTime(100));
+    vi.useRealTimers();
+    const [move] = onMove.mock.calls[0] as [{ id: string; fromGroup?: string; fromRow?: string }];
+    expect(move.id).toBe('a');
+    expect(move.fromGroup).toBe('todo');
+    expect(move.fromRow).toBe('auth');
   });
 });

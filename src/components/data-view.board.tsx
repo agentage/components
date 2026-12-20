@@ -49,7 +49,7 @@ interface Placed<T> {
   lane: string;
 }
 
-const SEP = '\u0000';
+const SEP = '\u001f';
 const COL = 280;
 const STRIP = 40;
 const GAP = 8;
