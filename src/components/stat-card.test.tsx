@@ -14,6 +14,8 @@ describe('StatCard', () => {
     const value = () => card().querySelector('[data-tone]');
     expect(value()?.className).toContain('text-destructive');
     expect(card().className).toContain('border-destructive/50');
+    expect(card().className).toContain('hover:border-destructive');
+    expect(card().className).not.toContain('hover:border-muted-foreground');
     expect(card().className).not.toMatch(/(^| )border-border( |$)/);
     rerender(<StatCard title="Need attention" value="0" />);
     expect(value()).toBeNull();
