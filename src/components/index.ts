@@ -290,7 +290,7 @@ export type { MiniBarsProps, MiniBarsTone, SparklineProps } from './sparkline';
 export { TimeChart } from './time-chart';
 export type { TimeChartProps, TimePoint, TimeRange, TimeSeries } from './time-chart';
 export { StatCard } from './stat-card';
-export type { StatCardProps, StatCardSentiment, StatCardTrend } from './stat-card';
+export type { StatCardProps, StatCardSentiment, StatCardTone, StatCardTrend } from './stat-card';
 export { StatusBar } from './status-bar';
 export type { StatusBarCell, StatusBarProps, StatusBarTone } from './status-bar';
 export { Step, StepList } from './step-list';

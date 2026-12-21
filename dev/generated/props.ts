@@ -946,7 +946,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description:
-        'Height of a group row in the table: `sm` 32 px (default), `md` 44 px for two short lines.',
+        'Group rows of the table: `sm` 32 px on the card (default), `md` 44 px for two short lines on a tinted band.',
     },
     {
       name: 'onStateChange',
@@ -3419,6 +3419,14 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
         '`loading`, `empty` and `error` cover the body at its own height; `stale` badges the card.',
     },
     {
+      name: 'tone',
+      type: 'StatCardTone | undefined',
+      required: false,
+      defaultValue: null,
+      description:
+        'Colour meaning of the value: tints the number and the card border; none keeps them neutral.',
+    },
+    {
       name: 'trend',
       type: 'StatCardTrend | undefined',
       required: false,
@@ -4632,6 +4640,7 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   StatCard: './stat-card',
   StatCardProps: '.',
   StatCardSentiment: '.',
+  StatCardTone: '.',
   StatCardTrend: '.',
   StatusBar: './status-bar',
   StatusBarCell: './status-bar',

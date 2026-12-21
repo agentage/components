@@ -12,6 +12,9 @@ export interface StatCardTrend {
   sentiment?: StatCardSentiment;
 }
 
+/** The state the number marks: good, near a limit, over it, or a plain fact. */
+export type StatCardTone = 'success' | 'warning' | 'destructive' | 'info';
+
 export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   title: string;
   value: React.ReactNode;
@@ -25,6 +28,8 @@ export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   state?: CardState;
   /** Bodies for those states: loading placeholder, empty line, error with Retry. */
   fallback?: CardFallback;
+  /** Colour meaning of the value: tints the number and the card border; none keeps them neutral. */
+  tone?: StatCardTone;
   /** A bottom row above a 1 px rule; put a `CardMeta` in it for source and last update. */
   footer?: React.ReactNode;
 }

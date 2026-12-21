@@ -9,6 +9,17 @@ import { StatCard } from './stat-card';
 const card = () => document.querySelector('[data-slot="stat-card"]') as HTMLElement;
 
 describe('StatCard', () => {
+  it('tints the value and the border by tone, and stays neutral without one', () => {
+    const { rerender } = render(<StatCard title="Need attention" value="2" tone="destructive" />);
+    const value = () => card().querySelector('[data-tone]');
+    expect(value()?.className).toContain('text-destructive');
+    expect(card().className).toContain('border-destructive/50');
+    expect(card().className).not.toMatch(/(^| )border-border( |$)/);
+    rerender(<StatCard title="Need attention" value="0" />);
+    expect(value()).toBeNull();
+    expect(card().className).toContain('border-border');
+  });
+
   it('renders a div by default and forwards its ref', () => {
     const ref = createRef<HTMLDivElement>();
     render(<StatCard ref={ref} title="Documents" value={12} />);

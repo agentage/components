@@ -8,6 +8,14 @@ export const STAT_CARD =
 export const STAT_CARD_PRESSABLE =
   'relative cursor-pointer text-left has-[[data-card-activator]:focus-visible]:outline-2 has-[[data-card-activator]:focus-visible]:outline-ring has-[[data-card-activator]:focus-visible]:-outline-offset-2';
 
+/** Value colour and border of a toned card; the border stays quiet so colour marks state only. */
+export const STAT_TONE = {
+  success: { value: 'text-success', card: 'border-success/40' },
+  warning: { value: 'text-warning', card: 'border-warning/50' },
+  destructive: { value: 'text-destructive', card: 'border-destructive/50' },
+  info: { value: 'text-info', card: 'border-info/40' },
+} as const;
+
 const TONE = { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' };
 
 /** The colour of a change: its direction read through the sentiment. */

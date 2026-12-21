@@ -70,6 +70,13 @@ export const Variants = () => (
         />
       </div>
     </Block>
+    <Block caption="With a tone: the value and the border mark a state, success, warning, destructive or info. Keep most cards neutral.">
+      <div className={GRID}>
+        <StatCard title="Hosts reporting" value="3 of 3" hint="all sent a sample" tone="success" />
+        <StatCard title="Busiest host" value="78%" hint="near the 80% limit" tone="warning" />
+        <StatCard title="Need attention" value={2} hint="users, cloud" tone="destructive" />
+      </div>
+    </Block>
     <Block caption="With a chart: a Sparkline or MiniBars as a child, full width under the value.">
       <div className={GRID}>
         <StatCard title="Requests" value="48.2k">

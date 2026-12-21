@@ -1,6 +1,7 @@
 'use client';
 
 import type * as React from 'react';
+import { cn } from '../lib/utils';
 import { GroupHeader } from './group-header';
 
 export interface GroupHeadRowProps {
@@ -37,6 +38,13 @@ const PlusIcon = () => (
 const OWN_CONTROL =
   '[data-slot="group-header-toggle"], a, button, input, select, textarea, [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="menuitem"]';
 
+// Opaque, as the cells are sticky: a warm band darker than the card keeps muted text AA.
+const BAND = 'bg-[color-mix(in_oklch,var(--color-primary)_7%,var(--color-background))]';
+
+/** Classes of every cell of a group row: one hover for the whole row, a tinted band at `md`. */
+export const groupCellTone = (size?: 'sm' | 'md'): string =>
+  cn(size === 'md' && BAND, 'group-hover/group-row:bg-accent');
+
 /** A click on plain row space toggles; the toggle button and any control inside the row do not. */
 export const toggleOnRowClick = (e: React.MouseEvent<HTMLElement>, onToggle: () => void): void => {
   const target = e.target as Element;
@@ -63,7 +71,7 @@ export const GroupHeadRow = ({
   <tr
     data-slot="data-table-group"
     data-group={groupKey}
-    className="cursor-pointer"
+    className="group/group-row cursor-pointer"
     onClick={(e) => toggleOnRowClick(e, onToggle)}
   >
     <th
@@ -77,7 +85,7 @@ export const GroupHeadRow = ({
         icon={icon}
         count={count}
         summary={summary}
-        className={size === 'md' ? 'h-11' : undefined}
+        className={cn(size === 'md' && 'h-11', groupCellTone(size))}
         open={expanded}
         onOpenChange={onToggle}
         actions={
