@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { DataView, type DataViewColumn } from './data-view';
 
@@ -45,6 +45,34 @@ describe('DataView groupSize and showToolbar', () => {
     expect(head()?.className).toContain('h-11');
     expect(head()?.className).not.toContain('h-8');
     expect(cell()?.className).toContain('h-11');
+  });
+
+  it('highlights the whole group row: the name cell and every summary cell', () => {
+    view();
+    const row = document.querySelector('[data-slot="data-table-group"]');
+    expect(row?.className).toContain('group/group-row');
+    const cells = [head(), ...(row?.querySelectorAll('[data-slot="data-table-group-cell"]') ?? [])];
+    expect(cells.length).toBe(2);
+    for (const c of cells) expect(c?.className).toContain('group-hover/group-row:bg-accent');
+  });
+
+  it('gives the md group row a tinted band; sm keeps the card', () => {
+    view({ groupSize: 'md' });
+    expect(head()?.className).toContain('color-mix');
+    expect(cell()?.className).toContain('color-mix');
+    expect(cell()?.className).not.toMatch(/(^| )bg-card( |$)/);
+  });
+
+  it('toggles from a summary cell, from the name cell padding and from the chevron', () => {
+    view();
+    const expanded = () =>
+      document.querySelector('[data-slot="group-header-toggle"]')?.getAttribute('aria-expanded');
+    fireEvent.click(cell() as Element);
+    expect(expanded()).toBe('false');
+    fireEvent.click(head() as Element);
+    expect(expanded()).toBe('true');
+    fireEvent.click(document.querySelector('[data-slot="group-header-toggle"] svg') as Element);
+    expect(expanded()).toBe('false');
   });
 
   it('shows the toolbar and count by default', () => {

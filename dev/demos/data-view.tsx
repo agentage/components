@@ -320,7 +320,7 @@ const TagLanes = () => (
 
 export const Sizes = () => (
   <Block
-    caption="groupSize md makes the group rows 44 px for two short lines. showToolbar false hides the toolbar and the count when the page has its own header and filters."
+    caption="groupSize md makes the group rows 44 px for two short lines on a tinted band. A click anywhere on a group row folds it, and the whole row highlights on hover. showToolbar false hides the toolbar and the count when the page has its own header and filters."
     className={FRAME}
   >
     <DataView

@@ -2,11 +2,16 @@ import * as React from 'react';
 import { cn } from '../lib/utils';
 import { CardAnnounce, CardMeta } from './card-state';
 import { RAISE, splitControlProps, StatHeader } from './stat-card.header';
-import { STAT_CARD, STAT_CARD_PRESSABLE, Trend } from './stat-card.parts';
+import { STAT_CARD, STAT_CARD_PRESSABLE, STAT_TONE, Trend } from './stat-card.parts';
 import { StatStateBody } from './stat-card.state';
 import type { StatCardProps } from './stat-card.types';
 
-export type { StatCardProps, StatCardSentiment, StatCardTrend } from './stat-card.types';
+export type {
+  StatCardProps,
+  StatCardSentiment,
+  StatCardTone,
+  StatCardTrend,
+} from './stat-card.types';
 
 const FOOTER = 'flex items-center justify-between gap-2 text-xs text-muted-foreground';
 type MetaEl = React.ReactElement<{ stale?: boolean }>;
@@ -35,6 +40,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
       state,
       fallback,
       footer,
+      tone,
       className,
       onClick,
       children,
@@ -60,7 +66,11 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
         <div className="space-y-1">
           <div
             id={`${uid}-value`}
-            className="text-xl leading-7 font-semibold tabular-nums text-foreground"
+            className={cn(
+              'text-xl leading-7 font-semibold tabular-nums text-foreground',
+              tone && STAT_TONE[tone].value
+            )}
+            data-tone={tone}
           >
             {value}
           </div>
@@ -81,7 +91,12 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
     return (
       <div
         ref={ref}
-        className={cn(STAT_CARD, pressable && STAT_CARD_PRESSABLE, className)}
+        className={cn(
+          STAT_CARD,
+          tone && STAT_TONE[tone].card,
+          pressable && STAT_CARD_PRESSABLE,
+          className
+        )}
         data-slot="stat-card"
         data-pressable={pressable ? '' : undefined}
         data-state={state}

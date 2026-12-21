@@ -5,7 +5,7 @@ import type * as React from 'react';
 import type { SortableValue } from '../lib/table-sort';
 import { cn } from '../lib/utils';
 import { type DataTableDensity, type DataTableGroupSlice, isDense } from './data-table.group';
-import { GroupHeadRow } from './data-table.group-head';
+import { GroupHeadRow, groupCellTone } from './data-table.group-head';
 import { RowActivator } from './data-table.parts';
 import { Disclosure } from './disclosure';
 import { SelectBox, type SelectionState } from './data-table.selection';
@@ -176,6 +176,7 @@ const groupParts = <T,>(
             className={cn(
               SUMMARY_CELL,
               size === 'md' ? 'h-11' : 'h-8',
+              groupCellTone(size),
               align[c.align ?? 'left'],
               hideBelowClass(c.hideBelow)
             )}
@@ -188,7 +189,7 @@ const groupParts = <T,>(
         ))}
         {tail > 0 && (
           <td
-            className={cn(SUMMARY_CELL, size === 'md' ? 'h-11' : 'h-8')}
+            className={cn(SUMMARY_CELL, size === 'md' ? 'h-11' : 'h-8', groupCellTone(size))}
             colSpan={tail}
             style={{ top: 'var(--dt-head, 0px)' }}
             aria-hidden="true"
