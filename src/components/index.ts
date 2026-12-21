@@ -56,6 +56,8 @@ export { Section, SectionLabel } from './section';
 export type { SectionLabelProps, SectionProps } from './section';
 export { Select } from './select';
 export type { SelectOption, SelectProps } from './select';
+export { MultiSelect } from './multi-select';
+export type { MultiSelectLabels, MultiSelectProps } from './multi-select';
 export { Switch } from './switch';
 export type { SwitchProps } from './switch';
 export { ToggleButton, ToggleGroup } from './toggle-group';

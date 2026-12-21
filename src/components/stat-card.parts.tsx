@@ -10,10 +10,13 @@ export const STAT_CARD_PRESSABLE =
 
 /** Value colour and border of a toned card; the border stays quiet so colour marks state only. */
 export const STAT_TONE = {
-  success: { value: 'text-success', card: 'border-success/40' },
-  warning: { value: 'text-warning', card: 'border-warning/50' },
-  destructive: { value: 'text-destructive', card: 'border-destructive/50' },
-  info: { value: 'text-info', card: 'border-info/40' },
+  success: { value: 'text-success', card: 'border-success/40 hover:border-success' },
+  warning: { value: 'text-warning', card: 'border-warning/50 hover:border-warning' },
+  destructive: {
+    value: 'text-destructive',
+    card: 'border-destructive/50 hover:border-destructive',
+  },
+  info: { value: 'text-info', card: 'border-info/40 hover:border-info' },
 } as const;
 
 const TONE = { good: 'text-success', bad: 'text-destructive', neutral: 'text-muted-foreground' };

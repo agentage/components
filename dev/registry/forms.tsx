@@ -11,6 +11,7 @@ import * as SettingsLayout from '../demos/settings-layout';
 import * as SearchField from '../demos/search-field';
 import * as SecretInput from '../demos/secret-input';
 import * as Section from '../demos/section';
+import * as MultiSelect from '../demos/multi-select';
 import * as Select from '../demos/select';
 import * as ToggleGroup from '../demos/toggle-group';
 import * as TreeSelect from '../demos/tree-select';
@@ -64,6 +65,14 @@ export const FORMS: CategoryEntry = {
       exports: ['Select'],
       parts: ['fieldVariants'],
       demos: sections(Select),
+    },
+    {
+      slug: 'multi-select',
+      name: 'MultiSelect',
+      description: 'Several values from a list, for a filter; nothing picked means all.',
+      exports: ['MultiSelect'],
+      parts: ['DropdownMenu', 'fieldVariants'],
+      demos: sections(MultiSelect),
     },
     {
       slug: 'tree-select',

@@ -220,6 +220,10 @@
       "types": "./dist/components/message.d.ts",
       "import": "./dist/components/message.js"
     },
+    "./multi-select": {
+      "types": "./dist/components/multi-select.d.ts",
+      "import": "./dist/components/multi-select.js"
+    },
     "./nav-list": {
       "types": "./dist/components/nav-list.d.ts",
       "import": "./dist/components/nav-list.js"
