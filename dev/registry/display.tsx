@@ -9,6 +9,7 @@ import * as Collapsible from '../demos/collapsible';
 import * as ContentBlocks from '../demos/content-blocks';
 import * as DescriptionList from '../demos/description-list';
 import * as EmptyState from '../demos/empty-state';
+import * as LatencyRange from '../demos/latency-range';
 import * as Progress from '../demos/progress';
 import * as ProgressRing from '../demos/progress-ring';
 import * as RelativeTime from '../demos/relative-time';
@@ -69,6 +70,14 @@ export const DISPLAY: CategoryEntry = {
       exports: ['TimeChart'],
       parts: ['useControlled'],
       demos: sections(TimeChart),
+    },
+    {
+      slug: 'latency-range',
+      name: 'LatencyRange',
+      description: 'P50 to P99 as a bar on a log scale with a dot at P90, for table cells.',
+      exports: ['LatencyRange'],
+      parts: [],
+      demos: sections(LatencyRange),
     },
     {
       slug: 'description-list',

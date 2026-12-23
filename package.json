@@ -200,6 +200,10 @@
       "types": "./dist/components/label.d.ts",
       "import": "./dist/components/label.js"
     },
+    "./latency-range": {
+      "types": "./dist/components/latency-range.d.ts",
+      "import": "./dist/components/latency-range.js"
+    },
     "./list-controls": {
       "types": "./dist/lib/list-controls.d.ts",
       "import": "./dist/lib/list-controls.js"

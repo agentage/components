@@ -1866,6 +1866,43 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: '',
     },
   ],
+  LatencyRange: [
+    {
+      name: 'label',
+      type: 'string | undefined',
+      required: false,
+      defaultValue: "'Latency'",
+      description: 'Names the bar for screen readers, before the values. Default `Latency`.',
+    },
+    {
+      name: 'p50',
+      type: 'number | null | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'Percentiles in ms. P50 and P99 are the ends of the bar, P90 is the dot.',
+    },
+    {
+      name: 'p90',
+      type: 'number | null | undefined',
+      required: false,
+      defaultValue: null,
+      description: '',
+    },
+    {
+      name: 'p99',
+      type: 'number | null | undefined',
+      required: false,
+      defaultValue: null,
+      description: '',
+    },
+    {
+      name: 'tone',
+      type: '"default" | "warning" | undefined',
+      required: false,
+      defaultValue: "'default'",
+      description: 'The colour of the dot; the caller owns the threshold.',
+    },
+  ],
   List: [
     {
       name: 'defaultCollapsedGroups',
@@ -4568,6 +4605,8 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   KbdProps: './kbd',
   Label: './label',
   LabelProps: './label',
+  LatencyRange: './latency-range',
+  LatencyRangeProps: './latency-range',
   List: './entity-list',
   ListApplyConfig: './list-controls',
   ListApplyResult: './list-controls',
