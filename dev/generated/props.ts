@@ -3995,11 +3995,10 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
     },
     {
       name: 'scale',
-      type: '{ max?: number | undefined; unit?: string | undefined; } | undefined',
+      type: 'TimeScale | undefined',
       required: false,
       defaultValue: null,
-      description:
-        "The top of the value axis and the unit after a value. Default `{ max: 100, unit: '%' }`.",
+      description: "The value axis. Default linear, `{ max: 100, unit: '%' }`.",
     },
   ],
   ToggleButton: [
@@ -4801,6 +4800,7 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   TimeChartProps: './time-chart',
   TimePoint: '.',
   TimeRange: '.',
+  TimeScale: '.',
   TimeSeries: '.',
   ToastProvider: './toast',
   ToggleButton: './toggle-group',

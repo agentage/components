@@ -8,20 +8,21 @@ import {
   CHART_TONES,
   nearest,
   timeText,
-  valueFormat,
+  axisOf,
   type TimeRange,
+  type TimeScale,
   type TimeSeries,
 } from './time-chart.model';
 
-export type { TimePoint, TimeRange, TimeSeries } from './time-chart.model';
+export type { TimePoint, TimeRange, TimeScale, TimeSeries } from './time-chart.model';
 
 export interface TimeChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   series: TimeSeries[];
   /** The time window and the sample step, in ms. */
   range: TimeRange;
   title: string;
-  /** The top of the value axis and the unit after a value. Default `{ max: 100, unit: '%' }`. */
-  scale?: { max?: number; unit?: string };
+  /** The value axis. Default linear, `{ max: 100, unit: '%' }`. */
+  scale?: TimeScale;
   /** A dashed destructive line at this value, named in the title; off the scale it has no line. */
   limit?: number;
   /** The time under the cursor; pass it with `onCursorChange` to move several charts together. */
@@ -60,20 +61,19 @@ export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props
   const cursor = inRange(shared) ? shared : null;
   const box = React.useRef<HTMLDivElement>(null);
   const width = useWidth(box, 320);
-  const max = scale?.max ?? 100;
-  const unit = scale?.unit ?? '%';
-  const num = valueFormat(max);
-  const onScale = limit !== undefined && limit >= 0 && limit <= max;
   const tones = series
     .map((s, i) => ({ s, tone: CHART_TONES[i % CHART_TONES.length]! }))
     .map(({ s, tone }) => ({ s: { ...s, points: s.points.filter((p) => inRange(p.t)) }, tone }))
     .filter(({ s }) => s.points.some((p) => p.v !== null));
+  const values = tones.flatMap(({ s }) => s.points.flatMap((p) => p.v ?? []));
+  const axis = axisOf(scale ?? {}, values);
+  const onScale = limit !== undefined && limit >= axis.floor && limit <= axis.top;
   const ends = tones.map(({ s }) => s.points.findLast((p) => p.v !== null)!.t);
   const at = cursor ?? (ends.length ? Math.max(...ends) : null);
   const time = (t: number, tick = false) => formatTime?.(t, tick) ?? timeText(t, range, tick);
   const value = (s: TimeSeries) => {
     const p = at === null ? null : nearest(s.points, at, range.step);
-    return p?.v == null ? '-' : `${num(p.v)} ${unit}`;
+    return p?.v == null ? '-' : axis.text(p.v);
   };
   return (
     <div
@@ -90,7 +90,7 @@ export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props
           {title}
           {limit !== undefined && (
             <span className="ml-1.5 text-xs font-normal text-destructive">
-              limit {num(limit)} {unit}
+              limit {axis.text(limit)}
               {onScale ? '' : ', off the scale'}
             </span>
           )}
@@ -121,7 +121,7 @@ export const TimeChart = React.forwardRef<HTMLDivElement, TimeChartProps>((props
           </div>
         ) : (
           <TimeChartPlot
-            {...{ tones, range, max, num, width }}
+            {...{ tones, range, axis, width }}
             limit={onScale ? limit : undefined}
             {...{ height, cursor, setCursor, time }}
             label={`${title} over time`}
