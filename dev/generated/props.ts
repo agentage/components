@@ -3546,6 +3546,22 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: 'Change chip at the end of the header.',
     },
   ],
+  StateStrip: [
+    {
+      name: 'states',
+      type: 'StripState[]',
+      required: true,
+      defaultValue: null,
+      description: 'One state for each period, the oldest first; an empty list is "no data yet".',
+    },
+    {
+      name: 'label',
+      type: 'string | undefined',
+      required: false,
+      defaultValue: "'State'",
+      description: 'Names the strip and its time span for screen readers. Default `State`.',
+    },
+  ],
   StatusBar: [
     {
       name: 'cells',
@@ -4758,6 +4774,8 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   StatCardSentiment: '.',
   StatCardTone: '.',
   StatCardTrend: '.',
+  StateStrip: './state-strip',
+  StateStripProps: './state-strip',
   StatusBar: './status-bar',
   StatusBarCell: './status-bar',
   StatusBarProps: './status-bar',
@@ -4770,6 +4788,7 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   StepListProps: './step-list',
   StepProps: './step-list',
   StepStatus: '.',
+  StripState: './state-strip',
   Switch: './switch',
   SwitchProps: './switch',
   TabStrip: './tab-strip',
