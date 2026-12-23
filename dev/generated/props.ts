@@ -2501,7 +2501,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description:
-        'Part of whole: one proportional bar per segment with 2 px gaps, in place of value and max.',
+        'Part of whole: one proportional bar per segment with 2 px gaps, in place of value.',
     },
     {
       name: 'showValue',

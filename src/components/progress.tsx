@@ -43,7 +43,7 @@ export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   meter?: boolean;
   /** `md` 8 px track (default), `sm` 6 px. */
   size?: 'sm' | 'md';
-  /** Part of whole: one proportional bar per segment with 2 px gaps, in place of value and max. */
+  /** Part of whole: one proportional bar per segment with 2 px gaps, in place of value. */
   segments?: ProgressSegment[];
   /** With `segments`: a legend row of glyph, name and count. */
   legend?: boolean;

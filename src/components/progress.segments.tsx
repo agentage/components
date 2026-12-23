@@ -53,9 +53,11 @@ export const ProgressSegments = React.forwardRef<HTMLDivElement, ProgressSegment
     const limit = max !== undefined && max > 0 ? max : undefined;
     const format = (count: number) =>
       formatValue ? formatValue(count, limit ?? sum) : String(count);
-    const summary = label ?? segments.map((s) => `${s.label} ${format(s.count)}`).join(', ');
-    // Flex-grow below 1 in total underfills the row, so with a max the shares add up to 100.
-    const scale = limit === undefined ? 1 : 100 / Math.max(limit, sum);
+    const values = segments.map((s) => `${s.label} ${format(s.count)}`).join(', ');
+    const summary = label ?? values;
+    // Flex-grow below 1 in total underfills the row, so small totals are scaled up.
+    const small = sum > 0 && sum < 1 ? 1 / sum : 1;
+    const scale = limit === undefined ? small : 100 / Math.max(limit, sum);
     let seen = false;
     return (
       <div
@@ -72,7 +74,7 @@ export const ProgressSegments = React.forwardRef<HTMLDivElement, ProgressSegment
                 'aria-valuemin': 0,
                 'aria-valuenow': Math.min(limit, Math.max(0, sum)),
                 'aria-valuemax': limit,
-                'aria-valuetext': summary,
+                'aria-valuetext': values,
               })}
           aria-label={summary}
           className="flex h-2 overflow-hidden rounded-[4px]"
@@ -102,7 +104,7 @@ export const ProgressSegments = React.forwardRef<HTMLDivElement, ProgressSegment
               className="h-full basis-0 bg-muted transition-[flex-grow,margin] duration-normal ease-out motion-reduce:transition-none"
               style={{
                 flexGrow: Math.max(0, limit - sum) * scale,
-                marginLeft: sum < limit ? 2 : 0,
+                marginLeft: sum > 0 && sum < limit ? 2 : 0,
               }}
               data-slot="segmented-rest"
             />

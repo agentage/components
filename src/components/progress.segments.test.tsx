@@ -65,10 +65,25 @@ describe('Progress segments with formatValue and max', () => {
   it('fills the bar when the sum is above max', () => {
     const { container } = render(<Progress segments={MONEY} max={0.25} label="Spend" />);
     const bar = screen.getByRole('meter', { name: 'Spend' });
+    expect(bar.getAttribute('aria-valuetext')).toBe('Models 0.30000000000000004, CI 0.2');
     expect(bar.getAttribute('aria-valuenow')).toBe('0.25');
     const [models, ci, rest] = grows(container);
     expect(Math.round(models + ci)).toBe(100);
     expect(rest).toBe(0);
+  });
+});
+
+describe('Progress segments edge totals', () => {
+  it('fills the bar without max when the sum is under 1', () => {
+    const { container } = render(<Progress segments={MONEY} />);
+    const [models, ci] = grows(container);
+    expect(models + ci).toBeCloseTo(1);
+  });
+
+  it('gives the empty rest no gap when every count is zero', () => {
+    const { container } = render(<Progress segments={[{ ...MONEY[1], count: 0 }]} max={5} />);
+    const rest = container.querySelector<HTMLElement>('[data-slot="segmented-rest"]');
+    expect(rest?.style.marginLeft).toBe('0px');
   });
 });
 
