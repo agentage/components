@@ -114,7 +114,11 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 const logAxis = ({ max, min = 1 }: TimeScale, values: number[]) => {
   const floor = min > 0 ? min : 1;
-  const above = 10 ** Math.ceil(Math.log10(values.reduce((a, b) => Math.max(a, b), floor * 10)));
+  const above =
+    10 **
+    Math.ceil(
+      Math.log10(values.filter(Number.isFinite).reduce((a, b) => Math.max(a, b), floor * 10))
+    );
   const top = max !== undefined && max > floor ? max : above;
   const decades = Math.log10(top / floor);
   const pos = (v: number) => clamp(Math.log10(Math.max(v, floor) / floor) / decades);

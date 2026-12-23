@@ -138,6 +138,8 @@ describe('log scale', () => {
     expect(axisOf(ms, [3, 250]).ticks).toEqual([1, 10, 100, 1000]);
     expect(axisOf({ ...ms, min: 0, max: 0 }, []).ticks).toEqual([1, 10]);
     expect(axisOf({ ...ms, max: 5 }, []).ticks).toEqual([1, 5]);
+    expect(axisOf({ ...ms, min: 10, max: 1000 }, []).pos(100)).toBe(0.5);
+    expect(axisOf(ms, [Number.NaN, 250]).ticks).toEqual([1, 10, 100, 1000]);
     expect(axisOf({ ...ms, max: 1_000_000 }, []).tick(1_000_000)).toBe('1M');
   });
 
