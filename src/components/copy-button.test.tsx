@@ -1,7 +1,7 @@
 import { createRef } from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CopyButton } from './copy-button';
 
 const writeText = vi.fn(() => Promise.resolve());
@@ -109,5 +109,64 @@ describe('CopyButton fallbacks', () => {
     });
     expect(spans[1].getAttribute('aria-hidden')).toBeNull();
     expect(spans[2].className).toContain('invisible');
+  });
+});
+
+describe('CopyButton unmount', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('clears the reset timer when it unmounts after a copy', async () => {
+    vi.useFakeTimers();
+    const error = vi.spyOn(console, 'error');
+    const { unmount } = render(<CopyButton text="npm i" />);
+    fireEvent.click(screen.getByRole('button'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(screen.getByRole('button').dataset.copied).toBe('true');
+    expect(vi.getTimerCount()).toBe(1);
+
+    unmount();
+
+    expect(vi.getTimerCount()).toBe(0);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(error).not.toHaveBeenCalled();
+  });
+
+  it('starts no timer when it unmounts before the copy resolves', async () => {
+    vi.useFakeTimers();
+    let resolve = (): void => undefined;
+    writeText.mockReturnValueOnce(
+      new Promise<void>((done) => {
+        resolve = done;
+      })
+    );
+    const { unmount } = render(<CopyButton text="npm i" />);
+    fireEvent.click(screen.getByRole('button'));
+    unmount();
+
+    await act(async () => {
+      resolve();
+      await vi.advanceTimersByTimeAsync(0);
+    });
+
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('restarts the reset timer on a second copy', async () => {
+    vi.useFakeTimers();
+    render(<CopyButton text="npm i" />);
+    const button = screen.getByRole('button');
+    for (const wait of [1000, 1000]) {
+      fireEvent.click(button);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(wait);
+      });
+    }
+    expect(button.dataset.copied).toBe('true');
+    expect(vi.getTimerCount()).toBe(1);
   });
 });
