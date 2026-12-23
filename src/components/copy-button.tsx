@@ -91,13 +91,25 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
     const [state, setState] = useState<'idle' | 'copied' | 'error'>('idle');
     const copied = state === 'copied';
     const failed = state === 'error';
+    const mounted = React.useRef(true);
+    const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+
+    React.useEffect(() => {
+      mounted.current = true;
+      return () => {
+        mounted.current = false;
+        clearTimeout(timer.current);
+      };
+    }, []);
 
     const handle = async (e: React.MouseEvent<HTMLButtonElement>): Promise<void> => {
       onClick?.(e);
       if (e.defaultPrevented) return;
       const ok = await copyText(text);
+      if (!mounted.current) return;
       setState(ok ? 'copied' : 'error');
-      setTimeout(() => setState('idle'), duration);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setState('idle'), duration);
     };
 
     const currentLabel = copied ? successLabel : failed ? errorLabel : label;
