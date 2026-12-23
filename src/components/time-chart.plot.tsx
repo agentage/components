@@ -8,9 +8,8 @@ import type { TimeRange, TimeSeries, Tone } from './time-chart.model';
 export interface TimeChartPlotProps {
   tones: { s: TimeSeries; tone: Tone }[];
   range: TimeRange;
-  max: number;
+  axis: M.TimeAxis;
   limit?: number;
-  num: (v: number) => string;
   width: number;
   height: number;
   cursor: number | null;
@@ -28,13 +27,13 @@ const paint = (s: TimeSeries, cls: string, prop: 'stroke' | 'fill') => ({
 
 /** The SVG of a TimeChart in a slider: Left and Right move the cursor a step, Escape hides it. */
 export const TimeChartPlot = (p: TimeChartPlotProps) => {
-  const { range, max, width: W, height: H, cursor, setCursor } = p;
-  const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => ({ v: f * max, text: p.num(f * max) }));
+  const { range, axis, width: W, height: H, cursor, setCursor } = p;
+  const grid = axis.ticks.map((v) => ({ v, text: axis.tick(v) }));
   // The gutter fits the widest label: 2xs mono is about 6.6 px a character.
   const L = 12 + Math.ceil(Math.max(...grid.map((g) => g.text.length)) * 6.6);
   const w = Math.max(1, W - L - R);
   const x = (t: number) => L + ((t - range.from) / (range.to - range.from)) * w;
-  const y = (v: number) => T + (1 - Math.min(max, Math.max(0, v)) / max) * (H - T - B);
+  const y = (v: number) => T + (1 - axis.pos(v)) * (H - T - B);
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const b = e.currentTarget.getBoundingClientRect();
     setCursor(M.timeAt(((e.clientX - b.left) / (b.width || W)) * W, L, w, range));

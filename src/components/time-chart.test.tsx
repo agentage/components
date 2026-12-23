@@ -1,7 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { TimeChart, type TimeSeries } from './time-chart';
-import { nearest, pathOf, runsOf, snap, timeAt, timeText, valueFormat } from './time-chart.model';
+import {
+  axisOf,
+  nearest,
+  pathOf,
+  runsOf,
+  snap,
+  timeAt,
+  timeText,
+  valueFormat,
+} from './time-chart.model';
 
 const MIN = 60_000;
 const FROM = new Date(2026, 11, 18, 10, 0).getTime();
@@ -108,5 +117,42 @@ describe('TimeChart', () => {
     fireEvent.keyDown(slider, { key: 'ArrowLeft' });
     fireEvent.blur(slider);
     expect(readout()).toBe('10:02average 30 %');
+  });
+});
+
+describe('log scale', () => {
+  const ms = { log: true, unit: 'ms' };
+
+  it('steps by powers of ten and keeps zero and large values on the axis', () => {
+    const axis = axisOf({ ...ms, max: 10_000 }, []);
+    expect(axis.ticks).toEqual([1, 100, 10_000]);
+    expect([0, 0.5, 1, 100, 10_000, 90_000].map(axis.pos)).toEqual([0, 0, 0, 0.5, 1, 1]);
+    expect([axis.text(0), axis.text(1234), axis.tick(10_000)]).toEqual([
+      '0 ms',
+      '1,230 ms',
+      '10,000',
+    ]);
+  });
+
+  it('takes the top from the data and survives bad bounds', () => {
+    expect(axisOf(ms, [3, 250]).ticks).toEqual([1, 10, 100, 1000]);
+    expect(axisOf({ ...ms, min: 0, max: 0 }, []).ticks).toEqual([1, 10]);
+    expect(axisOf({ ...ms, max: 5 }, []).ticks).toEqual([1, 5]);
+    expect(axisOf({ ...ms, min: 10, max: 1000 }, []).pos(100)).toBe(0.5);
+    expect(axisOf(ms, [Number.NaN, 250]).ticks).toEqual([1, 10, 100, 1000]);
+    expect(axisOf({ ...ms, max: 1_000_000 }, []).tick(1_000_000)).toBe('1M');
+  });
+
+  it('writes every value with format', () => {
+    const format = (v: number) => (v < 1000 ? `${String(v)} ms` : `${String(v / 1000)} s`);
+    const series = [{ name: 'p99', points: pts([100, null, 0]) }];
+    const scale = { log: true, max: 10_000, format };
+    render(<TimeChart title="Latency" series={series} range={range} scale={scale} limit={0} />);
+    expect(screen.getByText('limit 0 ms, off the scale')).toBeTruthy();
+    expect(readout()).toBe('10:02p99 0 ms');
+    const labels = [...document.querySelectorAll('svg g > text')].map((n) => n.textContent);
+    expect(labels).toEqual(['1 ms', '100 ms', '10 s']);
+    const paths = [...document.querySelectorAll('[data-series="p99"] path')];
+    expect(paths.map((n) => n.getAttribute('d')?.split(',')[1])).toEqual(['81.0h0', '154.0h0']);
   });
 });

@@ -27,6 +27,31 @@ export const Example = () => (
   </Block>
 );
 
+const wait = (base: number, phase: number) =>
+  Array.from({ length: 289 }, (_, i) => ({
+    t: range.from + i * STEP,
+    v: i > 150 && i < 175 ? null : base * (1 + 0.3 * Math.sin(i / 18 + phase)),
+  }));
+const latency: TimeSeries[] = [
+  { name: 'P50', points: wait(3, 0) },
+  { name: 'P90', points: wait(14, 1) },
+  { name: 'P99', points: wait(70, 2) },
+];
+const duration = (ms: number) =>
+  ms < 1000 ? `${String(Math.round(ms))} ms` : `${String(Math.round(ms / 100) / 10)} s`;
+
+export const States = () => (
+  <Block caption="A log scale for values that span decades. Here each step is 100 times. Zero sits on the floor and a missing sample breaks the line.">
+    <TimeChart
+      title="P50, P90 and P99"
+      series={latency}
+      range={range}
+      scale={{ log: true, max: 10_000, format: duration }}
+      className="max-w-2xl"
+    />
+  </Block>
+);
+
 export const Variants = () => {
   const [cursor, setCursor] = useState<number | null>(null);
   const shared = { range, cursor, onCursorChange: setCursor };

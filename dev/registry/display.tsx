@@ -66,7 +66,7 @@ export const DISPLAY: CategoryEntry = {
       slug: 'time-chart',
       name: 'TimeChart',
       description:
-        'Series over time in plain SVG: a fixed value axis, a limit line, gaps, and a cursor that charts can share.',
+        'Series over time in plain SVG: a linear or log value axis, a limit line, gaps, and a cursor that charts can share.',
       exports: ['TimeChart'],
       parts: ['useControlled'],
       demos: sections(TimeChart),
