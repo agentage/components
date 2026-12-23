@@ -17,9 +17,11 @@ const DECADES = 4;
 const at = (ms: number) => (Math.min(DECADES, Math.max(0, Math.log10(ms || 1))) / DECADES) * 100;
 
 const text = (ms: number) =>
-  ms < 999.5
-    ? `${String(Math.round(ms))} ms`
-    : `${(ms / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 })} s`;
+  ms < 1
+    ? '<1 ms'
+    : ms < 999.5
+      ? `${String(Math.round(ms))} ms`
+      : `${(ms / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 })} s`;
 
 const known = (v: number | null | undefined): v is number =>
   typeof v === 'number' && Number.isFinite(v) && v >= 0;

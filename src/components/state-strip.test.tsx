@@ -15,6 +15,11 @@ describe('StateStrip', () => {
     expect(screen.getByRole('img', { name })).toBeTruthy();
   });
 
+  it('counts one period in the singular', () => {
+    render(<StateStrip states={['ok']} />);
+    expect(screen.getByRole('img', { name: 'State: 1 ok of 1 period' })).toBeTruthy();
+  });
+
   it('keeps one muted cell and the same height with no periods', () => {
     render(<StateStrip states={[]} />);
     expect(screen.getByRole('img', { name: 'State: no data yet' })).toBeTruthy();

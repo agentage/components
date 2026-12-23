@@ -23,17 +23,22 @@ const summary = (states: StripState[]) => {
     const n = states.filter((s) => s === key).length;
     return n ? `${String(n)} ${CELL[key].text}` : null;
   });
-  return `${counts.filter(Boolean).join(', ')} of ${String(states.length)} periods`;
+  return `${counts.filter(Boolean).join(', ')} of ${String(states.length)} ${states.length === 1 ? 'period' : 'periods'}`;
 };
 
 /** A row of small cells, one for each period, coloured by its state. */
 export const StateStrip = React.forwardRef<HTMLDivElement, StateStripProps>(
-  ({ states, label = 'State', className, ...props }, ref) => (
+  ({ states, label = 'State', className, style, ...props }, ref) => (
     <div
       ref={ref}
       role="img"
       aria-label={`${label}: ${summary(states)}`}
-      className={cn('flex h-[26px] min-w-0 gap-px', className)}
+      className={cn('flex h-[26px] min-w-0', className)}
+      // A gap needs cells of 2 px beside it; in a narrower strip the gaps would hide cells.
+      style={{
+        columnGap: `clamp(0px, calc(100% - ${String(states.length * 3)}px), 1px)`,
+        ...style,
+      }}
       data-slot="state-strip"
       {...props}
     >
