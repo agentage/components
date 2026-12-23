@@ -130,6 +130,12 @@ const logAxis = ({ max, min = 1 }: TimeScale, values: number[]) => {
   return { floor, top, pos, ticks };
 };
 
+const logFormat = (top: number) => {
+  const notation = top >= 100_000 ? 'compact' : 'standard';
+  const nf = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3, notation });
+  return (v: number) => nf.format(v);
+};
+
 /** The value axis: where a value sits from 0 (bottom) to 1, the grid lines and the value text. */
 export const axisOf = (scale: TimeScale, values: number[]) => {
   const linear = () => {
@@ -138,11 +144,7 @@ export const axisOf = (scale: TimeScale, values: number[]) => {
     return { floor: 0, top, pos: (v: number) => clamp(v / top), ticks };
   };
   const axis = scale.log ? logAxis(scale, values) : linear();
-  const nf = new Intl.NumberFormat('en-US', {
-    maximumSignificantDigits: 3,
-    notation: axis.top >= 100_000 ? 'compact' : 'standard',
-  });
-  const plain = scale.log ? (v: number) => nf.format(v) : valueFormat(axis.top);
+  const plain = scale.log ? logFormat(axis.top) : valueFormat(axis.top);
   const tick = scale.format ?? plain;
   const unit = scale.unit ?? '%';
   const text = scale.format ?? ((v: number) => `${plain(v)} ${unit}`);

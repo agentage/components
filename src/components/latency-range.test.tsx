@@ -28,6 +28,13 @@ describe('LatencyRange', () => {
     expect(slot('latency-range-dot')?.className).toContain('bg-warning');
   });
 
+  it('writes a value below 1 ms as such', () => {
+    render(<LatencyRange p50={0} p90={0.4} p99={1} />);
+    expect(slot('latency-range-label')?.textContent).toBe('P90 <1 ms');
+    const name = 'Latency: P50 <1 ms, P90 <1 ms, P99 1 ms';
+    expect(screen.getByRole('img', { name })).toBeTruthy();
+  });
+
   it('draws no dot without P90', () => {
     render(<LatencyRange p50={10} p99={100} />);
     expect(pos()).toEqual([25, 25, undefined]);
