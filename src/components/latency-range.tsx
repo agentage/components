@@ -69,10 +69,10 @@ export const LatencyRange = React.forwardRef<HTMLDivElement, LatencyRangeProps>(
           {known(p90) && (
             <span
               className={cn(
-                'absolute -top-0.5 -ml-[5px] size-2.5 rounded-full ring-2 ring-background',
+                'absolute -top-0.5 size-2.5 rounded-full ring-2 ring-background',
                 tone === 'warning' ? 'bg-warning' : 'bg-primary'
               )}
-              style={{ left: `${String(at(p90))}%` }}
+              style={{ left: `${String(at(p90))}%`, translate: `-${String(at(p90))}% 0` }}
               data-slot="latency-range-dot"
             />
           )}
