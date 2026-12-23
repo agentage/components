@@ -2462,7 +2462,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description:
-        'Value text, visible and in `aria-valuetext`; defaults to the rounded percentage.',
+        'Value text, visible and in `aria-valuetext`; percentage by default, per count with `segments`.',
     },
     {
       name: 'label',
@@ -2483,8 +2483,9 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       name: 'max',
       type: 'number | undefined',
       required: false,
-      defaultValue: '100',
-      description: '',
+      defaultValue: null,
+      description:
+        'Full scale, 100 by default. With `segments`: the total, the rest of the bar stays empty.',
     },
     {
       name: 'meter',
@@ -2500,7 +2501,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description:
-        'Part of whole: one proportional bar per segment with 2 px gaps, in place of value and max.',
+        'Part of whole: one proportional bar per segment with 2 px gaps, in place of value.',
     },
     {
       name: 'showValue',

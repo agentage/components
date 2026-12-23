@@ -47,6 +47,22 @@ const SegVariants = () => (
         ]}
       />
     </Block>
+    <Block
+      caption="With max the rest of the bar stays empty; formatValue writes the legend values."
+      className="max-w-[520px]"
+    >
+      <Progress
+        max={300}
+        formatValue={(v) => `$${v.toFixed(2)}`}
+        legend
+        segments={[
+          { key: 'models', label: 'Models', count: 0.1 + 0.2 + 118, tone: 'primary' },
+          { key: 'ci', label: 'CI', count: 42.5, tone: 'info' },
+          { key: 'human', label: 'Human time', count: 60, tone: 'warning' },
+          { key: 'late', label: 'Late penalty', count: 12, tone: 'destructive' },
+        ]}
+      />
+    </Block>
   </div>
 );
 

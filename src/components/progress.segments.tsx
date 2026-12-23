@@ -37,6 +37,10 @@ export interface ProgressSegmentsProps extends React.HTMLAttributes<HTMLDivEleme
   legend?: boolean;
   /** Accessible summary; "Backlog 1, Todo 2, ..." by default. */
   label?: string;
+  /** Total the bar stands for: a sum below it leaves the rest empty, a sum above it fills the bar. */
+  max?: number;
+  /** Count text in the legend and the summary; `max` is the sum of the counts when not set. */
+  formatValue?: (value: number, max: number) => string;
 }
 
 /**
@@ -44,8 +48,16 @@ export interface ProgressSegmentsProps extends React.HTMLAttributes<HTMLDivEleme
  * animated when counts change. Zero segments keep their node at zero width.
  */
 export const ProgressSegments = React.forwardRef<HTMLDivElement, ProgressSegmentsProps>(
-  ({ segments, legend = false, label, className, ...props }, ref) => {
-    const summary = label ?? segments.map((s) => `${s.label} ${String(s.count)}`).join(', ');
+  ({ segments, legend = false, label, max, formatValue, className, ...props }, ref) => {
+    const sum = segments.reduce((total, s) => total + s.count, 0);
+    const limit = max !== undefined && max > 0 ? max : undefined;
+    const format = (count: number) =>
+      formatValue ? formatValue(count, limit ?? sum) : String(count);
+    const values = segments.map((s) => `${s.label} ${format(s.count)}`).join(', ');
+    const summary = label ?? values;
+    // Flex-grow below 1 in total underfills the row, so small totals are scaled up.
+    const small = sum > 0 && sum < 1 ? 1 / sum : 1;
+    const scale = limit === undefined ? small : 100 / Math.max(limit, sum);
     let seen = false;
     return (
       <div
@@ -54,7 +66,19 @@ export const ProgressSegments = React.forwardRef<HTMLDivElement, ProgressSegment
         data-slot="segmented-bar"
         {...props}
       >
-        <div role="img" aria-label={summary} className="flex h-2 overflow-hidden rounded-[4px]">
+        <div
+          {...(limit === undefined
+            ? { role: 'img' }
+            : {
+                role: 'meter',
+                'aria-valuemin': 0,
+                'aria-valuenow': Math.min(limit, Math.max(0, sum)),
+                'aria-valuemax': limit,
+                'aria-valuetext': values,
+              })}
+          aria-label={summary}
+          className="flex h-2 overflow-hidden rounded-[4px]"
+        >
           {segments.map((s) => {
             const gap = seen && s.count > 0;
             if (s.count > 0) seen = true;
@@ -65,12 +89,26 @@ export const ProgressSegments = React.forwardRef<HTMLDivElement, ProgressSegment
                   'h-full basis-0 transition-[flex-grow,margin] duration-normal ease-out motion-reduce:transition-none',
                   segmentVariants({ tone: s.tone })
                 )}
-                style={{ flexGrow: s.count, marginLeft: gap ? 2 : 0, backgroundColor: s.color }}
+                style={{
+                  flexGrow: s.count * scale,
+                  marginLeft: gap ? 2 : 0,
+                  backgroundColor: s.color,
+                }}
                 data-key={s.key}
                 data-count={s.count}
               />
             );
           })}
+          {limit !== undefined && (
+            <span
+              className="h-full basis-0 bg-muted transition-[flex-grow,margin] duration-normal ease-out motion-reduce:transition-none"
+              style={{
+                flexGrow: Math.max(0, limit - sum) * scale,
+                marginLeft: sum > 0 && sum < limit ? 2 : 0,
+              }}
+              data-slot="segmented-rest"
+            />
+          )}
         </div>
         {legend && (
           <ul
@@ -86,7 +124,7 @@ export const ProgressSegments = React.forwardRef<HTMLDivElement, ProgressSegment
                   />
                 )}
                 <span>
-                  {s.label} {s.count}
+                  {s.label} {format(s.count)}
                 </span>
               </li>
             ))}
