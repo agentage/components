@@ -30,13 +30,14 @@ export const progressVariants = cva('h-full rounded-full transition-all duration
 export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Omit for unknown progress: no `aria-valuenow` and an animated full-width bar. */
   value?: number;
+  /** Full scale, 100 by default. With `segments`: the total, the rest of the bar stays empty. */
   max?: number;
   variant?: 'default' | 'success' | 'warning' | 'destructive' | 'info';
   /** Name of the bar: the default `aria-label`, and the visible text with `showValue`. */
   label?: string;
   /** Shows the value: beside the bar ("2 of 7 done, 29%"), or on the right of the meter label row. */
   showValue?: boolean;
-  /** Value text, visible and in `aria-valuetext`; defaults to the rounded percentage. */
+  /** Value text, visible and in `aria-valuetext`; percentage by default, per count with `segments`. */
   formatValue?: (value: number, max: number) => string;
   /** Quota meter: `role="meter"`, a label row over the bar, warning past 80 % and destructive past 95 % with a glyph. */
   meter?: boolean;
@@ -53,7 +54,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
   (
     {
       value: valueProp,
-      max = 100,
+      max: maxProp,
       variant = 'default',
       label,
       showValue = false,
@@ -69,12 +70,15 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
     ref
   ) => {
     const labelId = `${React.useId()}-progress-label`;
+    const max = maxProp ?? 100;
     if (segments)
       return (
         <ProgressSegments
           ref={ref}
           segments={segments}
           legend={legend}
+          max={maxProp}
+          formatValue={formatValue}
           label={ariaLabel ?? label}
           className={className}
           {...props}
