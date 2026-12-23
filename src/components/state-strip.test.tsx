@@ -1,0 +1,30 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { StateStrip, type StripState } from './state-strip';
+
+const cells = () => [...document.querySelectorAll<HTMLElement>('[data-state]')];
+
+describe('StateStrip', () => {
+  it('draws one cell for each period and counts the states in its name', () => {
+    const states: StripState[] = ['ok', 'ok', 'degraded', 'down', 'none'];
+    render(<StateStrip states={states} label="State in 7 days" />);
+    expect(cells().map((c) => c.dataset.state)).toEqual(states);
+    const colours = ['bg-success/55', 'bg-success/55', 'bg-warning', 'bg-destructive', 'bg-border'];
+    expect(colours.map((c, i) => cells()[i]!.classList.contains(c))).not.toContain(false);
+    const name = 'State in 7 days: 2 ok, 1 degraded, 1 down, 1 without data of 5 periods';
+    expect(screen.getByRole('img', { name })).toBeTruthy();
+  });
+
+  it('keeps one muted cell and the same height with no periods', () => {
+    render(<StateStrip states={[]} />);
+    expect(screen.getByRole('img', { name: 'State: no data yet' })).toBeTruthy();
+    expect(cells().map((c) => c.dataset.state)).toEqual(['none']);
+    expect(document.querySelector('[data-slot="state-strip"]')?.className).toContain('h-[26px]');
+  });
+
+  it('says there is no data when every period is empty', () => {
+    render(<StateStrip states={['none', 'none']} />);
+    expect(screen.getByRole('img', { name: 'State: no data yet' })).toBeTruthy();
+    expect(cells()).toHaveLength(2);
+  });
+});

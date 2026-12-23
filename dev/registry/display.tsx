@@ -15,6 +15,7 @@ import * as ProgressRing from '../demos/progress-ring';
 import * as RelativeTime from '../demos/relative-time';
 import * as Sparkline from '../demos/sparkline';
 import * as StatCard from '../demos/stat-card';
+import * as StateStrip from '../demos/state-strip';
 import * as StatusBar from '../demos/status-bar';
 import * as StepList from '../demos/step-list';
 import * as TimeChart from '../demos/time-chart';
@@ -78,6 +79,14 @@ export const DISPLAY: CategoryEntry = {
       exports: ['LatencyRange'],
       parts: [],
       demos: sections(LatencyRange),
+    },
+    {
+      slug: 'state-strip',
+      name: 'StateStrip',
+      description: 'One small cell for each period: ok, degraded, down or no data.',
+      exports: ['StateStrip'],
+      parts: [],
+      demos: sections(StateStrip),
     },
     {
       slug: 'description-list',

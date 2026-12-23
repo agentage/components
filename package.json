@@ -364,6 +364,10 @@
       "types": "./dist/components/stat-card.d.ts",
       "import": "./dist/components/stat-card.js"
     },
+    "./state-strip": {
+      "types": "./dist/components/state-strip.d.ts",
+      "import": "./dist/components/state-strip.js"
+    },
     "./status-bar": {
       "types": "./dist/components/status-bar.d.ts",
       "import": "./dist/components/status-bar.js"

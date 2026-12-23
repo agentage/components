@@ -295,6 +295,8 @@ export { TimeChart } from './time-chart';
 export type { TimeChartProps, TimePoint, TimeRange, TimeScale, TimeSeries } from './time-chart';
 export { StatCard } from './stat-card';
 export type { StatCardProps, StatCardSentiment, StatCardTone, StatCardTrend } from './stat-card';
+export { StateStrip } from './state-strip';
+export type { StateStripProps, StripState } from './state-strip';
 export { StatusBar } from './status-bar';
 export type { StatusBarCell, StatusBarProps, StatusBarTone } from './status-bar';
 export { Step, StepList } from './step-list';
