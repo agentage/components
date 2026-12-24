@@ -5,57 +5,17 @@ import { useDragReorder, type DragGroup, type DragMove } from '../lib/use-drag-r
 import { useCellStack } from '../lib/use-cell-stack';
 import { useFlip } from '../lib/use-flip';
 import { useKeepFocus } from '../lib/use-keep-focus';
-import { cn } from '../lib/utils';
 import { BoardColumnHead } from './data-view.board-head';
+import { BoardCards } from './data-view.board-cards';
+import { laneRows, placeCards } from './data-view.board-place';
+import type { BoardMove, BoardViewProps } from './data-view.board.types';
 
-export interface BoardGroup {
-  key: string;
-  label: React.ReactNode;
-  icon?: React.ReactNode;
-}
+export type { BoardGroup, BoardMove, BoardViewProps } from './data-view.board.types';
 
-export interface BoardViewProps<T> {
-  rows: T[];
-  getRowId: (row: T) => string;
-  renderCard: (row: T) => React.ReactNode;
-  /** Columns in order, empty ones included. */
-  columns: BoardGroup[];
-  /** The column key of a row; a list shows the card in each of those columns. */
-  columnOf: (row: T) => string | string[];
-  /** Swimlanes in order; one lane without a header when absent. */
-  lanes?: BoardGroup[];
-  /** The lane key of a row; a list shows the card in each of those lanes. */
-  laneOf?: (row: T) => string | string[];
-  collapsed: string[];
-  onCollapsedChange: (keys: string[]) => void;
-  /** Empty columns stay open; otherwise they collapse to a strip. */
-  showEmpty?: boolean;
-  /** `fromGroup` and `fromRow` tell which copy moved when a row sits in several cells. */
-  onMove?: (move: BoardMove) => void;
-  onAdd?: (columnKey: string) => void;
-}
-
-export interface BoardMove extends DragMove {
-  /** Set only when the row is in several cells: the column and lane of the moved copy. */
-  fromGroup?: string;
-  fromRow?: string;
-}
-
-interface Placed<T> {
-  /** The row id for the first cell of a row; id, column and lane for each further cell. */
-  pid: string;
-  row: T;
-  col: string;
-  lane: string;
-}
-
-const SEP = '\u001f';
 const COL = 280;
 const STRIP = 40;
 const GAP = 8;
 const INSET = 6;
-const EST = 98;
-const NO_LANE: BoardGroup = { key: '', label: '' };
 const HINT = 'Alt with an arrow key moves the card.';
 
 /**
@@ -69,26 +29,7 @@ export const BoardView = <T,>(p: BoardViewProps<T>) => {
   const hintId = `${React.useId()}-hint`;
   // Empty columns fold by default; opening one is local, so a drop into it never folds it.
   const [opened, setOpened] = React.useState<string[]>([]);
-  const lanes = p.lanes && p.laneOf ? p.lanes : [NO_LANE];
-  const laneOf = p.lanes && p.laneOf ? p.laneOf : () => '';
-  const cells = new Map<string, Placed<T>[]>();
-  const byPid = new Map<string, Placed<T>>();
-  const copies = new Map<string, number>();
-  for (const row of p.rows) {
-    const id = p.getRowId(row);
-    let first = true;
-    for (const col of [p.columnOf(row)].flat())
-      for (const lane of [laneOf(row)].flat()) {
-        const pid = first ? id : [id, col, lane].join(SEP);
-        const entry: Placed<T> = { pid, row, col, lane };
-        first = false;
-        copies.set(id, (copies.get(id) ?? 0) + 1);
-        byPid.set(pid, entry);
-        const k = `${col}${SEP}${lane}`;
-        cells.set(k, [...(cells.get(k) ?? []), entry]);
-      }
-  }
-  const at = (c: string, l: string) => cells.get(`${c}${SEP}${l}`) ?? [];
+  const { lanes, byPid, copies, at } = placeCards(p);
   const count = (c: string) => lanes.reduce((n, l) => n + at(c, l.key).length, 0);
   const folds = (c: string) => !p.showEmpty && count(c) === 0;
   const shut = (c: string) => (folds(c) ? !opened.includes(c) : p.collapsed.includes(c));
@@ -124,16 +65,7 @@ export const BoardView = <T,>(p: BoardViewProps<T>) => {
   const shape = p.columns.map((c) => (shut(c.key) ? '0' : '1')).join('');
   useFlip(root, '[data-drag-id]', 'data-drag-id', 180, `${order}#${shape}`);
 
-  // Row 1 holds the headers; each lane takes an optional head row and one card row.
-  const placed = lanes.reduce<{ lane: BoardGroup; head: number | null; start: number }[]>(
-    (out, l) => {
-      const prev = out[out.length - 1];
-      const next = prev ? prev.start + 1 : 2;
-      const head = l === NO_LANE ? null : next;
-      return [...out, { lane: l, head, start: head === null ? next : next + 1 }];
-    },
-    []
-  );
+  const placed = laneRows(lanes);
   const flip = (list: string[], c: string) =>
     list.includes(c) ? list.filter((x) => x !== c) : [...list, c];
   const toggle = (c: string) =>
@@ -191,41 +123,17 @@ export const BoardView = <T,>(p: BoardViewProps<T>) => {
             ))}
           </React.Fragment>
         ))}
-        {/* DOM order is lane, column, position, so Tab follows the board, not the data. */}
-        {placed
-          .flatMap(({ lane: l }) => p.columns.flatMap((c) => at(c.key, l.key)))
-          .map((item) => {
-            const { pid, row, col: c, lane: l } = item;
-            const ci = p.columns.findIndex((x) => x.key === c);
-            const lane = placed.find((x) => x.lane.key === l);
-            const peers = at(c, l);
-            const index = peers.indexOf(item);
-            if (ci < 0 || !lane) return null;
-            const named = typeof lane.lane.label === 'string' && lane.lane.label;
-            const where =
-              named && (copies.get(p.getRowId(row)) ?? 0) > 1
-                ? `${label(c)}, ${lane.lane.label}`
-                : label(c);
-            return (
-              <div
-                key={pid}
-                {...drag.itemProps(pid)}
-                role="group"
-                aria-label={`${where}, ${String(index + 1)} of ${String(peers.length)}`}
-                aria-describedby={p.onMove ? hintId : undefined}
-                className={cn(
-                  'relative z-10 mx-1.5 mb-1.5 min-w-0 self-start data-[dragging]:opacity-40',
-                  shut(c) && 'hidden'
-                )}
-                // A first guess for the server render; useCellStack sets the measured margin.
-                style={{ gridColumn: ci + 1, gridRow: lane.start, marginTop: INSET + index * EST }}
-                data-stack-cell={JSON.stringify([c, l])}
-                data-slot="board-card"
-              >
-                {p.renderCard(row)}
-              </div>
-            );
-          })}
+        <BoardCards
+          board={p}
+          placed={placed}
+          inset={INSET}
+          shut={shut}
+          label={label}
+          itemProps={drag.itemProps}
+          hintId={hintId}
+          at={at}
+          copies={copies}
+        />
         {p.onMove && (
           <span id={hintId} hidden>
             {HINT}
