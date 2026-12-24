@@ -56,7 +56,8 @@ flowchart LR
 
 ## Checks
 
-`npm run verify` fails when the exports map differs from the barrel (`exports:check`) and when the packed
-tarball does not resolve (`pack:smoke`). No check compares `dev/generated` with the sources:
-`npm run build:showcase` writes it again before it builds. CI also runs the accessibility and screenshot
-tests in `e2e/`.
+`npm run verify` fails when the exports map differs from the barrel (`exports:check`), when a generated
+catalog file differs from what its generator writes (`props:check` for `dev/generated/props.ts`,
+`patterns:check` for `dev/generated/pattern-sources.ts`; `npm run props:generate` rewrites them) and when
+the packed tarball does not resolve (`pack:smoke`). `npm run build:showcase` writes `dev/generated` again
+before it builds. CI also runs the accessibility and screenshot tests in `e2e/`.

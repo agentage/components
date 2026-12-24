@@ -184,7 +184,7 @@ Ships ESM only, with a `.d.ts` beside every module.
 ```bash
 npm install
 npm run dev       # component showcase (Vite) on :5174
-npm run verify    # type-check + lint + format + exports:check + test + build
+npm run verify    # type-check + lint + format + exports:check + props:check + patterns:check + test + build
 npm run test:e2e  # Playwright: axe WCAG A/AA scan + screenshot baselines
 ```
 
@@ -195,7 +195,8 @@ npm run test:e2e  # Playwright: axe WCAG A/AA scan + screenshot baselines
 - `dev/` - the catalog pages (the `./catalog` export).
 
 Run `npm run exports:generate` after adding or renaming a component; `exports:check` fails
-`verify` when the exports map drifts.
+`verify` when the exports map drifts. Run `npm run props:generate` after changing a public prop or a
+pattern demo; `props:check` and `patterns:check` fail `verify` when a file in `dev/generated` is old.
 
 Regenerate Playwright screenshot baselines inside the CI image, never on the host - font metrics
 must match:
