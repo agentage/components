@@ -98,7 +98,7 @@ export const Panel = () => (
 );
 ```
 
-Full walkthrough: [ds.agentage.io/install](https://ds.agentage.io/install).
+Full walkthrough: [components.agentage.io/components/install](https://components.agentage.io/components/install).
 
 ## What's in it
 
@@ -106,16 +106,16 @@ Full walkthrough: [ds.agentage.io/install](https://ds.agentage.io/install).
 the source. The **Core** set (Button, Card, Input, Select, List, DataView, Dialog, Toast and more)
 sits at the top of the docs sidebar.
 
-| Category                                                          | What's there                                                                                                                                                                         |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Foundations](https://ds.agentage.io/components/foundations) (10) | Button, IconButton, Badge, Chip, Avatar, Kbd, Skeleton and Spinner, StatusGlyph and PriorityGlyph, Prose, CopyButton                                                                 |
-| [Forms](https://ds.agentage.io/components/forms) (13)             | Input and Textarea, SearchField, SettingsLayout, SecretInput, Select, TreeSelect, DatePicker, Checkbox and Switch, RadioGroup, ToggleGroup, FormField and Label, Section, InlineEdit |
-| [Navigation](https://ds.agentage.io/components/navigation) (11)   | NavList and NavItem, TreeView, NavRow and NavTree, Sidebar, Tabs, TabStrip, Breadcrumb, SectionIndex, Outline, Page, PageHeader                                                      |
-| [Lists and data](https://ds.agentage.io/components/lists) (6)     | List (with GroupHeader), Table and Pagination, DataView, ListToolbar, LogView, DataTree                                                                                              |
-| [Display](https://ds.agentage.io/components/display) (12)         | Card, StatCard, Sparkline, DescriptionList, Progress, StatusBar, RelativeTime, CodeBlock, ContentBlocks, EmptyState, Accordion and Collapsible, StepList and CheckList               |
-| [Overlays](https://ds.agentage.io/components/overlays) (7)        | Dialog, Sheet, Popover, Tooltip, DropdownMenu, Command palette, Resizable panels                                                                                                     |
-| [Feedback](https://ds.agentage.io/components/feedback) (4)        | Alert, Toast, DirtyBar, ActionBar                                                                                                                                                    |
-| [Patterns](https://ds.agentage.io/components/patterns) (11)       | List page, card grid, catalog with views, board, master and detail, detail view, history, settings form, logs explorer, file browser, monitoring                                     |
+| Category                                                                  | What's there                                                                                                                                                                         |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Foundations](https://components.agentage.io/components/foundations) (10) | Button, IconButton, Badge, Chip, Avatar, Kbd, Skeleton and Spinner, StatusGlyph and PriorityGlyph, Prose, CopyButton                                                                 |
+| [Forms](https://components.agentage.io/components/forms) (13)             | Input and Textarea, SearchField, SettingsLayout, SecretInput, Select, TreeSelect, DatePicker, Checkbox and Switch, RadioGroup, ToggleGroup, FormField and Label, Section, InlineEdit |
+| [Navigation](https://components.agentage.io/components/navigation) (11)   | NavList and NavItem, TreeView, NavRow and NavTree, Sidebar, Tabs, TabStrip, Breadcrumb, SectionIndex, Outline, Page, PageHeader                                                      |
+| [Lists and data](https://components.agentage.io/components/lists) (6)     | List (with GroupHeader), Table and Pagination, DataView, ListToolbar, LogView, DataTree                                                                                              |
+| [Display](https://components.agentage.io/components/display) (12)         | Card, StatCard, Sparkline, DescriptionList, Progress, StatusBar, RelativeTime, CodeBlock, ContentBlocks, EmptyState, Accordion and Collapsible, StepList and CheckList               |
+| [Overlays](https://components.agentage.io/components/overlays) (7)        | Dialog, Sheet, Popover, Tooltip, DropdownMenu, Command palette, Resizable panels                                                                                                     |
+| [Feedback](https://components.agentage.io/components/feedback) (4)        | Alert, Toast, DirtyBar, ActionBar                                                                                                                                                    |
+| [Patterns](https://components.agentage.io/components/patterns) (11)       | List page, card grid, catalog with views, board, master and detail, detail view, history, settings form, logs explorer, file browser, monitoring                                     |
 
 Beside the pages, composable parts (`CardHeader`, `TableRow`, `CommandItem` and friends) are
 exported too. Only the modules the barrel re-exports have a subpath in the
@@ -159,7 +159,7 @@ document.documentElement.setAttribute('data-theme', 'light'); // dark | light | 
 ```
 
 `system` follows `prefers-color-scheme`. Override any semantic token in your own CSS to rebrand
-without forking - see [ds.agentage.io/theming](https://ds.agentage.io/theming).
+without forking - see [the theming page](https://components.agentage.io/components/install/theming).
 
 ## Requirements
 
@@ -185,7 +185,7 @@ npm run test:e2e  # Playwright: axe WCAG A/AA scan + screenshot baselines
   line 1 to anything using state, effects, refs, context, portals, DOM APIs or event handlers.
 - `src/styles` - the OKLCH token and base-style CSS.
 - `src/lib` - `cn` and helpers.
-- `dev/` - the showcase deployed to ds.agentage.io.
+- `dev/` - the catalog pages (the `./catalog` export).
 
 Run `npm run exports:generate` after adding or renaming a component; `exports:check` fails
 `verify` when the exports map drifts.
