@@ -16,8 +16,7 @@ const importedNames = (source: string): string[] =>
       .map((part) => part.split(/\s+as\s+/)[0] ?? part)
   );
 
-const homeRank = (r: ResolvedComponent): number =>
-  ['patterns', 'review'].includes(r.category.slug) ? 1 : 0;
+const homeRank = (r: ResolvedComponent): number => (r.category.slug === 'patterns' ? 1 : 0);
 
 const pageFor = (name: string): ResolvedComponent | undefined =>
   ALL_COMPONENTS.filter(({ component }) => component.exports.includes(name)).sort(

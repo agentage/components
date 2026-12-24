@@ -9,7 +9,6 @@ import { LISTS } from './registry/lists';
 import { NAVIGATION } from './registry/navigation';
 import { OVERLAYS } from './registry/overlays';
 import { PATTERNS } from './registry/patterns';
-import { REVIEW } from './registry/review';
 
 export interface DemoEntry {
   /** Section heading: Example, Variants, Sizes, States or Composition. */
@@ -54,7 +53,6 @@ export const CATEGORIES: CategoryEntry[] = [
   FEEDBACK,
   CHAT,
   PATTERNS,
-  REVIEW,
 ];
 
 /** The slug of the Patterns category, a section of its own beside Components. */
