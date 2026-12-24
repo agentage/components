@@ -24,19 +24,21 @@ fix a missing or wrong component here with a pull request, not with a local copy
 4. The new package is smaller than 0.20.2: there are no deprecated names and no aliases. Replace
    removed components as below.
 
-| 0.20.2                                                                                    | Use now                                                                                                                         |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `Modal`, `AlertDialog`, `ConfirmByTyping`, `DangerZone`                                   | `Dialog` (`onConfirm`, `tone="destructive"`, `confirmText`), in a `Card`                                                        |
-| `InspectorPanel`                                                                          | `<Sheet mode="docked">`                                                                                                         |
-| `Combobox`, the Radix `Select` parts                                                      | `Select` with `options` (`searchable` for the search box)                                                                       |
-| `DataTable`, `EntityCard`                                                                 | `DataView` (or `Table` parts); the Item card composition on the Card page                                                       |
-| `EntityList`                                                                              | `List`                                                                                                                          |
-| `StatCard` `period`, `comparison`, `chart`, `facts` and co.                               | `hint`, `trend`, and children: `Sparkline`, `DescriptionList variant="inline"`, `Progress`, `StatusBar`; `CardMeta` in `footer` |
-| `IconContainer`                                                                           | `<Avatar shape="square" icon tone>`                                                                                             |
-| Chart cards (Gauge, Donut, Score, Funnel, Heatmap and co.)                                | `StatCard` with `Sparkline` or `MiniBars`                                                                                       |
-| `FilterBar`, `NavLink`, `PageLayout`, `StatusDot`, `UsageMeter`                           | `ListToolbar`, `NavRow`, `PageHeader`, `StatusGlyph`, `Progress meter`                                                          |
-| `HoverCard`, `ContextMenu`, `Slider`, `QuotaBanner`, `ScrollArea`, `Separator`, `Heading` | `Popover`, `DropdownMenu`, `Input type="number"`, `Alert` with `Progress`, native overflow, a 1 px div, plain headings          |
-| `Footer`, `TopBar`, `DocSidebar`, `MarkdownRenderer`, the `./charts` and `./site` entries | removed (docs-site chrome); `CopyButton` stays                                                                                  |
+| 0.20.2                                                                                    | Use now                                                                                                                |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `Modal`, `AlertDialog`, `ConfirmByTyping`, `DangerZone`                                   | `Dialog` (`onConfirm`, `tone="destructive"`, `confirmText`), in a `Card`                                               |
+| `InspectorPanel`                                                                          | `<Sheet mode="docked">`                                                                                                |
+| `Combobox`, the Radix `Select` parts                                                      | `Select` with `options` (`searchable` for the search box)                                                              |
+| `DataTable`, `EntityCard`                                                                 | `DataView` (or `Table` parts); the Item card composition on the Card page                                              |
+| `EntityList`                                                                              | `List`                                                                                                                 |
+| `StatCard` `period`, `comparison`, `chart`, `facts` and co.                               | See the note below the table                                                                                           |
+| `IconContainer`                                                                           | `<Avatar shape="square" icon tone>`                                                                                    |
+| Chart cards (Gauge, Donut, Score, Funnel, Heatmap and co.)                                | `StatCard` with `Sparkline` or `MiniBars`                                                                              |
+| `FilterBar`, `NavLink`, `PageLayout`, `StatusDot`, `UsageMeter`                           | `ListToolbar`, `NavRow`, `PageHeader`, `StatusGlyph`, `Progress meter`                                                 |
+| `HoverCard`, `ContextMenu`, `Slider`, `QuotaBanner`, `ScrollArea`, `Separator`, `Heading` | `Popover`, `DropdownMenu`, `Input type="number"`, `Alert` with `Progress`, native overflow, a 1 px div, plain headings |
+| `Footer`, `TopBar`, `DocSidebar`, `MarkdownRenderer`, the `./charts` and `./site` entries | removed (docs-site chrome); `CopyButton` stays                                                                         |
+
+For the removed `StatCard` props, use `hint`, `trend`, and children: `Sparkline`, `DescriptionList variant="inline"`, `Progress`, `StatusBar`, and `CardMeta` in `footer`.
 
 ## What is this?
 
@@ -48,6 +50,8 @@ component**, so tree-shaking works, and every interactive component already carr
 so it drops into a Next.js App Router server tree without wrappers or `dynamic()` tricks. Colors
 are defined in [OKLCH](https://oklch.com), so the light and dark themes are perceptually matched
 rather than hand-tuned, and contrast holds up under WCAG AA.
+
+How the parts fit: [docs/architecture.md](docs/architecture.md).
 
 ## Get started
 
@@ -123,9 +127,12 @@ exported too. Only the modules the barrel re-exports have a subpath in the
 
 ## Catalog export
 
-`@agentage/components/catalog` ships the docs pages (the catalog at components.agentage.io) for an app that hosts them. It exports `Routed` (the page of the current route), `RouteContext` with its `RouteValue` (`path`, `navigate`, `hrefOf`, optional `inShell`), `CATEGORIES` (categories with `label`, `slug` and `components[] {name, slug}`), `COMPONENT_CATEGORIES` (`CATEGORIES` without Patterns), `PATTERNS_SLUG` and `isPatternCategory(category)` (name the Patterns category, so a host can show it as its own section), `redirectedPath(path)` (maps an old path such as `/components/overlays/modal` to the page that holds it now), `HeaderLinks` (npm and GitHub links; `install` adds the command box), `ToastProvider` and the types `CategoryEntry` and `ComponentEntry`.
+`@agentage/components/catalog` ships the docs pages (the catalog at components.agentage.io) for an app that hosts them. It exports `Routed` (the page of the current route), `RouteContext` with its `RouteValue` (`path`, `navigate`, `hrefOf`, optional `inShell`), `CATEGORIES` (categories with `label`, `slug` and `components[] {name, slug}`),
+`COMPONENT_CATEGORIES` (`CATEGORIES` without Patterns), `PATTERNS_SLUG` and `isPatternCategory(category)` (name the Patterns category, so a host can show it as its own section), `redirectedPath(path)` (maps an old path such as `/components/overlays/modal` to the page that holds it now), `HeaderLinks` (npm and GitHub links;
+`install` adds the command box), `ToastProvider` and the types `CategoryEntry` and `ComponentEntry`.
 
-Wrap `Routed` in a `RouteContext.Provider` and a `ToastProvider`. The pages reuse the library's own modules, so one theme and one set of contexts serve both. No extra CSS: the pages use Tailwind classes and the tokens of `theme.css`, so scan `dist/**/*.js` as in step 3 (the catalog sits in `dist/catalog`). Expect about 190 KB more in the tarball, mostly the generated prop tables and pattern sources.
+Wrap `Routed` in a `RouteContext.Provider` and a `ToastProvider`. The pages reuse the library's own modules, so one theme and one set of contexts serve both. No extra CSS: the pages use Tailwind classes and the tokens of `theme.css`, so scan `dist/**/*.js` as in step 3 (the catalog sits in `dist/catalog`).
+Expect about 190 KB more in the tarball, mostly the generated prop tables and pattern sources.
 
 ## Server components
 
