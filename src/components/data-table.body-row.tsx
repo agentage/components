@@ -1,0 +1,144 @@
+'use client';
+
+import { hideBelowClass } from './data-table.hide';
+import type * as React from 'react';
+import type { SortableValue } from '../lib/table-sort';
+import { cn } from '../lib/utils';
+import { type DataTableDensity, isDense } from './data-table.group';
+import { RowActivator } from './data-table.parts';
+import { Disclosure } from './disclosure';
+import { SelectBox, type SelectionState } from './data-table.selection';
+import { RowMenu } from './data-table.menu';
+import {
+  dataTableCellInnerVariants,
+  dataTableCellVariants,
+  dataTableRowVariants,
+} from './data-table.variants';
+import { TableCell, TableRow } from './table';
+import type { DataTableColumn } from './data-table';
+
+export interface BodyOptions<T> {
+  columns: DataTableColumn<T>[];
+  density: DataTableDensity;
+  rowLines: 1 | 2;
+  rowKey?: (row: T, index: number) => string;
+  rowHref?: (row: T) => string | undefined;
+  onRowClick?: (row: T) => void;
+  rowActions?: (row: T) => React.ReactNode;
+  rowMenu?: (row: T) => React.ReactNode;
+  rowMenuLabel?: (row: T) => string;
+  isRowSelected?: (row: T) => boolean;
+  selection?: SelectionState;
+  /** Accessible name of a row, for its select checkbox. */
+  rowLabel?: (row: T) => string;
+}
+
+const fieldValue = <T,>(row: T, key: string): SortableValue =>
+  (row as Record<string, SortableValue>)[key];
+
+const renderValue = (value: SortableValue): React.ReactNode =>
+  value === null || value === undefined ? null : String(value);
+
+// Controls in other cells sit above the stretched row activator.
+const LIFT =
+  '[&_:is(a,button,input,select,textarea,[role=switch],[tabindex])]:relative [&_:is(a,button,input,select,textarea,[role=switch],[tabindex])]:z-10';
+
+interface RowProps<T> extends BodyOptions<T> {
+  row: T;
+  rowId: string;
+  shut: boolean;
+}
+
+export const BodyRow = <T,>({ row, rowId, shut, ...o }: RowProps<T>): React.JSX.Element => {
+  const dense = isDense(o.density);
+  const href = o.rowHref?.(row);
+  const sel = o.selection;
+  const single = sel?.mode === 'single';
+  const picked = sel?.selected.includes(rowId) ?? false;
+  const open = o.onRowClick;
+  const onClick =
+    open || single
+      ? () => {
+          if (single) sel?.setCurrent(rowId);
+          open?.(row);
+        }
+      : undefined;
+  const interactive = href !== undefined || onClick !== undefined;
+  // A column hidden by a container query would take the row's only link with it.
+  const activatorColumn = o.columns.find((c) => c.hideBelow === undefined) ?? o.columns[0];
+  const cellClass = (column?: DataTableColumn<T>) =>
+    cn(
+      dataTableCellVariants({
+        density: o.density,
+        align: column?.align,
+        nowrap: column?.nowrap,
+      }),
+      // A shut row folds to its animated content; the 36 px cell height would keep a blank row.
+      shut &&
+        'h-0 py-0 group-data-[look=comfortable]/table:h-0 group-data-[look=comfortable]/table:py-0',
+      column?.grow && 'w-full max-w-0',
+      hideBelowClass(column?.hideBelow),
+      column?.className
+    );
+  const inner = (align?: 'left' | 'center' | 'right') =>
+    dense ? dataTableCellInnerVariants({ lines: o.rowLines, align }) : undefined;
+
+  return (
+    <TableRow
+      className={dataTableRowVariants({ dense, interactive, shut, current: single && picked })}
+      data-slot="data-table-row"
+      data-state={
+        o.isRowSelected?.(row) || (sel?.mode === 'multi' && picked) ? 'selected' : undefined
+      }
+      aria-current={single && picked ? 'true' : undefined}
+      inert={shut}
+    >
+      {sel?.mode === 'multi' && (
+        <TableCell className={cellClass()} data-slot="data-table-select-cell">
+          <Disclosure open={!shut} fade className={inner()}>
+            <SelectBox
+              checked={picked}
+              label={`Select ${o.rowLabel?.(row) ?? 'row'}`}
+              onToggle={(range) => sel.toggle(rowId, range)}
+            />
+          </Disclosure>
+        </TableCell>
+      )}
+      {o.columns.map((column) => {
+        const content = column.cell ? column.cell(row) : renderValue(fieldValue(row, column.key));
+        const activator = column === activatorColumn && interactive;
+        return (
+          <TableCell
+            key={column.key}
+            className={cn(cellClass(column), !activator && interactive && LIFT)}
+            data-col={column.key}
+            data-slot="data-table-cell"
+          >
+            <Disclosure open={!shut} fade shrink={column.grow} className={inner(column.align)}>
+              {activator ? (
+                <RowActivator href={href} onClick={onClick}>
+                  {content}
+                </RowActivator>
+              ) : (
+                content
+              )}
+            </Disclosure>
+          </TableCell>
+        );
+      })}
+      {(o.rowActions || o.rowMenu) && (
+        <TableCell
+          className={cn(cellClass(), 'relative z-10 text-right')}
+          data-slot="data-table-actions"
+        >
+          <Disclosure open={!shut} fade className={inner('right')}>
+            {o.rowActions?.(row)}
+            {o.rowMenu && (
+              <RowMenu label={o.rowMenuLabel?.(row) ?? 'Row actions'}>{o.rowMenu(row)}</RowMenu>
+            )}
+          </Disclosure>
+        </TableCell>
+      )}
+    </TableRow>
+  );
+};
