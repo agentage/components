@@ -1,4 +1,4 @@
-// The release reads only this folder: site.hash pins the docs site inputs, so their change releases.
+// verify checks site.hash: it pins the docs site inputs, so a change there changes this folder.
 // --write updates it; without a flag it fails when dev/ or src/ at the repo root changed since.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
