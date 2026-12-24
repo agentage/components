@@ -32,4 +32,18 @@ describe('StateStrip', () => {
     expect(screen.getByRole('img', { name: 'State: no data yet' })).toBeTruthy();
     expect(cells()).toHaveLength(2);
   });
+
+  it.each([
+    [84, '252px'],
+    [4, '12px'],
+  ])('hides the gaps below the width that %i cells need', (count, width) => {
+    render(<StateStrip states={Array<StripState>(count).fill('ok')} />);
+    expect(screen.getByRole('img').style.columnGap).toContain(width);
+  });
+
+  it('draws the one cell of an empty list muted', () => {
+    render(<StateStrip states={[]} />);
+    expect(cells()).toHaveLength(1);
+    expect(cells()[0]!.classList.contains('bg-border')).toBe(true);
+  });
 });
