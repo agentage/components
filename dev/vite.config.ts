@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/postcss';
 import { defineConfig } from 'vite';
 
 // Serves the component showcase (npm run dev) and builds it as a static SPA
-// (npm run build:showcase) for deployment to ds.agentage.io.
+// (npm run build:showcase) for the e2e tests.
 export default defineConfig({
   plugins: [react()],
   css: {
