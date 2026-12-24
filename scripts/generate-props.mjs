@@ -182,14 +182,18 @@ ${Object.keys(subpaths)
 const where = relative(root, outFile);
 
 // `props:generate` runs Prettier on the written file, so the check compares with that formatted result.
+// A path after `--check` names the file to compare with instead; the test passes a copy of it.
 if (process.argv.includes('--check')) {
+  const given = process.argv[process.argv.indexOf('--check') + 1];
+  const target = given && !given.startsWith('--') ? resolve(root, given) : outFile;
   const options = { ...(await resolveConfig(outFile)), filepath: outFile };
   const formatted = await format(next, options);
-  const committed = existsSync(outFile) ? readFileSync(outFile, 'utf8') : '';
+  const committed = existsSync(target) ? readFileSync(target, 'utf8') : '';
+  const shown = relative(root, target);
   if (formatted === committed) {
-    console.log(`${where} up to date (${String(names.length)} prop tables)`);
+    console.log(`${shown} up to date (${String(names.length)} prop tables)`);
   } else {
-    console.error(`${where} is stale - run: npm run props:generate`);
+    console.error(`${shown} is stale - run: npm run props:generate`);
     process.exitCode = 1;
   }
 } else {
