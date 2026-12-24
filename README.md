@@ -36,7 +36,7 @@ fix a missing or wrong component here with a pull request, not with a local copy
 | Chart cards (Gauge, Donut, Score, Funnel, Heatmap and co.)                                | `StatCard` with `Sparkline` or `MiniBars`                                                                              |
 | `FilterBar`, `NavLink`, `PageLayout`, `StatusDot`, `UsageMeter`                           | `ListToolbar`, `NavRow`, `PageHeader`, `StatusGlyph`, `Progress meter`                                                 |
 | `HoverCard`, `ContextMenu`, `Slider`, `QuotaBanner`, `ScrollArea`, `Separator`, `Heading` | `Popover`, `DropdownMenu`, `Input type="number"`, `Alert` with `Progress`, native overflow, a 1 px div, plain headings |
-| `Footer`, `TopBar`, `DocSidebar`, `MarkdownRenderer`, the `./charts` and `./site` entries | removed (docs-site chrome); `CopyButton` stays |
+| `Footer`, `TopBar`, `DocSidebar`, `MarkdownRenderer`, the `./charts` and `./site` entries | removed (docs-site chrome); `CopyButton` stays                                                                         |
 
 For the removed `StatCard` props, use `hint`, `trend`, and children: `Sparkline`, `DescriptionList variant="inline"`, `Progress`, `StatusBar`, and `CardMeta` in `footer`.
 
