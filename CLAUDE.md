@@ -53,9 +53,6 @@ The diagram of the parts: [docs/architecture.md](docs/architecture.md).
 
 - The live site https://components.agentage.io is the extension `components` of the repo `agentage/web`. That repo owns the id and releases it. It takes the pages from `@agentage/components/catalog`.
 - This repo releases no extension. It releases only the npm package (`release.yml`).
-- `extensions/components/` is a leftover packaging of the `dev/` site: only `extension-ci.yml` and Dependabot use it. Its README has the commands.
-- `extension-ci.yml` still checks `site.hash`. After a change in `dev/` or `src/`, run `npm run site:hash` in `extensions/components` and commit the file.
-- A change only in `extensions/` takes a `chore(extension):` title, because `prepare-release.yml` counts other subjects as a library bump.
 - `deploy.yml` builds and smoke tests the showcase image on each push to master. Its deploy job runs only when `vars.DEPLOY_ENABLED` is `true`, which is not set.
 - A container healthcheck must probe `127.0.0.1`, not `localhost`: nginx binds IPv4 only.
 
