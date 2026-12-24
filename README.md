@@ -98,7 +98,7 @@ export const Panel = () => (
 );
 ```
 
-Full walkthrough: [components.agentage.io/components/install](https://components.agentage.io/components/install).
+Full walkthrough: [components.agentage.io/install](https://components.agentage.io/install).
 
 ## What's in it
 
@@ -159,7 +159,7 @@ document.documentElement.setAttribute('data-theme', 'light'); // dark | light | 
 ```
 
 `system` follows `prefers-color-scheme`. Override any semantic token in your own CSS to rebrand
-without forking - see [the theming page](https://components.agentage.io/components/install/theming).
+without forking - see [the theming page](https://components.agentage.io/theming).
 
 ## Requirements
 
