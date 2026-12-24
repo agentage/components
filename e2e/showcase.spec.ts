@@ -12,7 +12,6 @@ const CATEGORIES = [
   'feedback',
   'chat',
   'patterns',
-  'review',
 ] as const;
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];

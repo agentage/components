@@ -5,8 +5,6 @@ import { Heading } from '../components/heading';
 import { Link } from '../lib/router';
 import { COMPONENT_CATEGORIES, CORE_COMPONENTS, type CategoryEntry } from '../registry';
 
-const SEPARATE = ['review'];
-const MAIN = COMPONENT_CATEGORIES.filter((c) => !SEPARATE.includes(c.slug));
 const pages = (n: number): string => `${String(n)} page${n === 1 ? '' : 's'}`;
 
 const SectionHead = ({ category }: { category: CategoryEntry }) => (
@@ -38,7 +36,7 @@ export const CatalogIndex = () => {
     <div className="space-y-8">
       <Heading
         as="h1"
-        description={`${pages(MAIN.reduce((n, c) => n + c.components.length, 0))} in ${String(MAIN.length)} categories, grouped by what they are for. Core lists the ${String(CORE_COMPONENTS.length)} pages most screens are built from; the review pages come last.`}
+        description={`${pages(COMPONENT_CATEGORIES.reduce((n, c) => n + c.components.length, 0))} in ${String(COMPONENT_CATEGORIES.length)} categories, grouped by what they are for. Core lists the ${String(CORE_COMPONENTS.length)} pages most screens are built from.`}
       >
         Components
       </Heading>
