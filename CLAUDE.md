@@ -2,20 +2,20 @@
 
 Single source of truth for Agentage Components (OKLCH tokens + React components), repo `agentage/components`, package `@agentage/components`. The old repo `agentage/design-system` and the package `@agentage/design-system` stay frozen at 0.20.2 (the agentage.io `site/` still uses it). Standalone repo since 2026-07. Consumers migrate to the published npm package.
 
-All UI of agentage next (extensions, app hosts, the shell, prototypes) is built from this package; the catalog is https://components.agentage.io (built from master, so it can be ahead of npm). A consumer that finds a missing or wrong component fixes it here with a PR, not with a local copy; this file holds the scale, the props limit and the names they follow.
+All UI of agentage next (extensions, app hosts, the shell, prototypes) is built from this package; the catalog is https://components.agentage.io (it shows the npm version that `agentage/web` pins, so master can be ahead of it). A consumer that finds a missing or wrong component fixes it here with a PR, not with a local copy; this file holds the scale, the props limit and the names they follow.
 
 ## Layout
 
 - `src/components` - React components. The public surface is `src/components/index.ts` (one block per docs category), re-exported by `src/index.ts`; parts files (`x.parts.tsx`, `x.variants.ts`, internal components such as `DataTable`, `EntityCard`, `ContentBlock`) are not in the barrel and get no subpath. Interactive ones carry `'use client'` as line 1.
 - `src/styles` - OKLCH CSS: `primitives.css` (raw scales) → `tokens.css` (semantic, plus the `--syntax-*` code colours) → `syntax.css` (highlight.js classes on those tokens) → `base.css` (resets), composed by `theme.css`.
 - `src/lib` - `cn` + helpers.
-- `dev/` - the docs site (`npm run dev`, :5174), deployed to ds.agentage.io. Not published, not linted, but type-checked (`tsconfig.dev.json`). Structure: `app.tsx` shell (header + sidebar + routed outlet) · `lib/router.tsx` hand-rolled History-API router (no react-router; nginx and `vite preview` both fall back to `index.html`) · `registry.tsx` the catalog every page, the sidebar and ⌘K read from, assembled from one `registry/<category>.tsx` per category · `demos/<slug>.tsx` one demo file per page, exporting `Example` plus any of `Variants`, `Sizes`, `States`, `Composition` (rendered in that order by `registry/sections.ts`; patterns live in `demos/patterns/`) · `pages/` component/category/home/install/theming · `components/` docs-only widgets and docs-site chrome (`doc-sidebar`, `markdown`, `heading`; not in the package) · `registry/sections.ts` `more()` puts a second component on the same page · `generated/props.ts` (do not hand-edit).
+- `dev/` - the catalog source (`npm run dev`, :5174); the `./catalog` export ships it. Not linted, but type-checked (`tsconfig.dev.json`). Structure: `app.tsx` shell (header + sidebar + routed outlet) · `lib/router.tsx` hand-rolled History-API router (no react-router; nginx and `vite preview` both fall back to `index.html`) · `registry.tsx` the catalog every page, the sidebar and ⌘K read from, assembled from one `registry/<category>.tsx` per category · `demos/<slug>.tsx` one demo file per page, exporting `Example` plus any of `Variants`, `Sizes`, `States`, `Composition` (rendered in that order by `registry/sections.ts`; patterns live in `demos/patterns/`) · `pages/` component/category/home/install/theming · `components/` docs-only widgets and docs-site chrome (`doc-sidebar`, `markdown`, `heading`; not in the package) · `registry/sections.ts` `more()` puts a second component on the same page · `generated/props.ts` (do not hand-edit).
 - Routes: `/`, `/install`, `/theming`, `/components`, `/components/:category`, `/components/:category/:component`. Adding a component = add a `demos/` file + one entry in its `registry/<category>.tsx`; the sidebar, the index page, ⌘K and the e2e a11y sweep all pick it up automatically.
 
 ## Build / verify
 
 - `npm run build` - `tsc --noEmit` + Vite lib build. Output is **one file per source module** (`rollupOptions.output.preserveModules`), each with its own `.d.ts` beside it (vite-plugin-dts, no `rollupTypes`). Runtime `dependencies` are external so their own client boundaries survive.
-- `npm run build:showcase` - `props:generate` + Vite static build of the `dev/` docs site → `dist-showcase/` (deployed to ds.agentage.io).
+- `npm run build:showcase` - `props:generate` + Vite static build of the `dev/` docs site → `dist-showcase/` (the e2e tests run against it).
 - `npm run props:generate` - regenerates `dev/generated/props.ts` (prop tables + export→subpath map) from the component sources via the TypeScript checker. Run it after changing any public props type; `build:showcase` runs it anyway, so a stale file can never deploy. (react-docgen-typescript was tried and mis-resolved 15 of 68 components in files that export several components next to cva variants.)
 - `npm run verify` - type-check (src + dev + e2e) + lint + format:check + exports:check + test:coverage + build + `pack:smoke` (CI runs this on PR + push). Coverage floor is 70% lines/functions/branches/statements over `src/`.
 - `npm run pack:smoke` - after `build`: packs the tarball, extracts it into a temp consumer, checks every subpath (runtime exports vs `.d.ts` value exports, type-check under NodeNext and bundler, CSS entries, tarball contents). Every `src` module is a build entry (a non-entry module would lose exports the barrel does not re-export) and `vite.config.ts` rewrites `.d.ts` imports to `.js`. Needs no network (react comes from the repo `node_modules`).
@@ -34,18 +34,15 @@ All UI of agentage next (extensions, app hosts, the shell, prototypes) is built 
 
 - npm, public, `--provenance`, OIDC trusted publishing (no `NPM_TOKEN`): `prepare-release.yml` opens the `chore(release): X.Y.Z` PR with `PAT_TOKEN` and arms auto-merge; `release.yml` publishes on that merge (or `workflow_dispatch`) and pushes the `vX.Y.Z` tag. `prepare-release.yml` skips while the current version has no tag.
 
-## Deploy (showcase → ds.agentage.io)
+## Catalog site
 
-- LIVE at https://ds.agentage.io since 2026-08-06. The `dev/` showcase deploys as its own Swarm stack (was `agentage-ds`) behind Traefik on the main prod box. The rename moves it to the stack `agentage-components` (routers `components-*`, image `ghcr.io/agentage/components/showcase`, host dir `/opt/agentage/components`). Dockerfile builds the static SPA → nginx-unprivileged; `docker-compose.yml` carries the Traefik labels; `.github/workflows/deploy.yml` builds → smokes → deploys on push to master.
-- Production-only (the platform-wide dev env was removed 2026-07-30). Gated on `vars.DEPLOY_ENABLED == 'true'` + the `production` environment (`vars.SITE_FQDN`, `SSH_PRIVATE_KEY` / `SSH_HOST` / `SSH_USER`).
-- Container healthcheck must probe `127.0.0.1`, not `localhost` - nginx binds IPv4 only; busybox wget picks `::1`.
-- Post-deploy verification lives in `scripts/verify-deploy.sh` (estate standard, same shape as auth/dashboard): it asserts `https://${SITE_FQDN}/health` reports **this** commit before checking that the page renders. A content grep alone is fail-open - on a failed rollout Swarm keeps the old task serving and the grep still matches.
-
-## Extension (docs site → components.agentage.io)
-
-- `extensions/components/` is the agentage extension `components` (private package, one `pages` part); its README has the build, the SPA routes and the release. Its own `package.json` and lock; the root `verify`, exports map and library release do not read it.
-- `.github/workflows/extension-ci.yml` and `extension-release.yml` (a merge releases `components@YYYY.MDD.N` and `ghcr.io/agentage/components-pages`; `release.yml` stays the npm publish).
-- After a change in `dev/` or `src/`, run `npm run site:hash` in `extensions/components` and commit `site.hash`, or the extension CI is red: the cli releases only on a change inside that folder. A change only in `extensions/` takes a `chore(extension):` title: `prepare-release.yml` counts every subject except `docs`, `ci` and `chore` (but it counts `chore(deps)`) as a library bump.
+- The live site https://components.agentage.io is the extension `components` of the repo `agentage/web`. That repo owns the id and releases it. It takes the pages from `@agentage/components/catalog`.
+- This repo releases no extension. It releases only the npm package (`release.yml`).
+- `extensions/components/` is a leftover packaging of the `dev/` site: only `extension-ci.yml` and Dependabot use it. Its README has the commands.
+- `extension-ci.yml` still checks `site.hash`. After a change in `dev/` or `src/`, run `npm run site:hash` in `extensions/components` and commit the file.
+- A change only in `extensions/` takes a `chore(extension):` title, because `prepare-release.yml` counts other subjects as a library bump.
+- `deploy.yml` builds and smoke tests the showcase image on each push to master. Its deploy job runs only when `vars.DEPLOY_ENABLED` is `true`, which is not set.
+- A container healthcheck must probe `127.0.0.1`, not `localhost`: nginx binds IPv4 only.
 
 ## Conventions
 
