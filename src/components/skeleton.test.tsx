@@ -21,9 +21,9 @@ describe('Skeleton', () => {
 describe('skeletonVariants', () => {
   it('renders the exact class string for every variant', () => {
     const expected = {
-      text: 'animate-pulse bg-muted h-4 w-full rounded-md',
-      circular: 'animate-pulse bg-muted rounded-full',
-      rectangular: 'animate-pulse bg-muted rounded-md',
+      text: 'animate-pulse bg-foreground/10 h-4 w-full rounded-md',
+      circular: 'animate-pulse bg-foreground/10 rounded-full',
+      rectangular: 'animate-pulse bg-foreground/10 rounded-md',
     } as const;
 
     for (const [variant, className] of Object.entries(expected)) {
@@ -38,7 +38,7 @@ describe('skeletonVariants', () => {
   it('merges className last', () => {
     const { container } = render(<Skeleton variant="text" className="h-8" />);
     expect(container.querySelector('[data-slot="skeleton"]')?.className).toBe(
-      'animate-pulse bg-muted w-full rounded-md h-8'
+      'animate-pulse bg-foreground/10 w-full rounded-md h-8'
     );
   });
 });

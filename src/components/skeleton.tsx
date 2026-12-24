@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../lib/utils';
 
-export const skeletonVariants = cva('animate-pulse bg-muted', {
+export const skeletonVariants = cva('animate-pulse bg-foreground/10', {
   variants: {
     variant: {
       text: 'h-4 w-full rounded-md',
