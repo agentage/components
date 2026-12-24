@@ -13,7 +13,7 @@ The diagram of the parts: [docs/architecture.md](docs/architecture.md).
 - `src/lib` - `cn` + helpers.
 - `dev/` - the catalog source (`npm run dev`, :5174); the `./catalog` export ships it. Not linted, but type-checked (`tsconfig.dev.json`). Its parts:
   - `app.tsx` shell (header + sidebar + routed outlet).
-  - `lib/router.tsx` hand-rolled History-API router (no react-router; nginx and `vite preview` both fall back to `index.html`).
+  - `lib/router.tsx` hand-rolled History-API router (no react-router; `vite preview` falls back to `index.html`).
   - `registry.tsx` the catalog every page, the sidebar and ⌘K read from, assembled from one `registry/<category>.tsx` per category.
   - `demos/<slug>.tsx` one demo file per page, exporting `Example` plus any of `Variants`, `Sizes`, `States`, `Composition` (rendered in that order by `registry/sections.ts`; patterns live in `demos/patterns/`).
   - `pages/` component/category/home/install/theming.
@@ -26,7 +26,7 @@ The diagram of the parts: [docs/architecture.md](docs/architecture.md).
 
 - `npm run build` - `tsc --noEmit` and the Vite lib build. Output is **one file per source module** (`rollupOptions.output.preserveModules`), each with its own `.d.ts` beside it (vite-plugin-dts, no `rollupTypes`). Runtime `dependencies` are external so their own client boundaries survive.
 - `npm run build:showcase` - `props:generate` and the Vite static build of the `dev/` docs site into `dist-showcase/` (the e2e tests run against it).
-- `npm run props:generate` - regenerates `dev/generated/props.ts` (prop tables + export→subpath map) from the component sources via the TypeScript checker. Run it after changing any public props type; `build:showcase` runs it anyway, so a stale file can never deploy.
+- `npm run props:generate` - regenerates `dev/generated/props.ts` (prop tables + export→subpath map) from the component sources via the TypeScript checker. Run it after changing any public props type; `build:showcase` runs it anyway, so the built site never has a stale file.
   (react-docgen-typescript was tried and mis-resolved 15 of 68 components in files that export several components next to cva variants.)
 - `npm run verify` - type-check (src + dev + e2e) + lint + format:check + exports:check + test:coverage + build + `pack:smoke` (CI runs this on PR + push). Coverage floor is 70% lines/functions/branches/statements over `src/`.
 - `npm run pack:smoke` - after `build`: packs the tarball, extracts it into a temp consumer, checks every subpath (runtime exports vs `.d.ts` value exports, type-check under NodeNext and bundler, CSS entries, tarball contents). Every `src` module is a build entry (a non-entry module would lose exports the barrel does not re-export) and `vite.config.ts` rewrites `.d.ts` imports to `.js`.
@@ -53,8 +53,6 @@ The diagram of the parts: [docs/architecture.md](docs/architecture.md).
 
 - The live site https://components.agentage.io is the extension `components` of the repo `agentage/web`. That repo owns the id and releases it. It takes the pages from `@agentage/components/catalog`.
 - This repo releases no extension. It releases only the npm package (`release.yml`).
-- `deploy.yml` builds and smoke tests the showcase image on each push to master. Its deploy job runs only when `vars.DEPLOY_ENABLED` is `true`, which is not set.
-- A container healthcheck must probe `127.0.0.1`, not `localhost`: nginx binds IPv4 only.
 
 ## Conventions
 

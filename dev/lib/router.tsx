@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { redirectedPath } from './redirects';
 
 /**
- * ~40-line History-API router. nginx and `vite preview` both fall back to
+ * ~40-line History-API router. `vite preview` falls back to
  * index.html, so clean paths deep-link and reload without a dependency.
  */
 export interface RouteValue {

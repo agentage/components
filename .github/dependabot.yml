@@ -28,15 +28,3 @@ updates:
       all-actions:
         patterns:
           - '*'
-
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: daily
-      time: '01:07'
-      timezone: Etc/UTC
-    open-pull-requests-limit: 5
-    groups:
-      all-docker:
-        patterns:
-          - '*'
