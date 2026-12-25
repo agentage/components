@@ -42,6 +42,9 @@ export const States = () => {
           footer={running ? 'Working' : 'Stopped'}
         />
       </Block>
+      <Block caption="Disabled: the field and Send are off, and Enter does not send.">
+        <PromptInput disabled defaultValue={PROMPT} footer="No model is set up" />
+      </Block>
     </div>
   );
 };
