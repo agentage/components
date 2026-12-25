@@ -115,6 +115,7 @@ export const DataView = <T,>(props: DataViewProps<T>): React.JSX.Element => {
           view={view}
           shown={result.rows.length}
           total={rows.length}
+          itemNoun={props.itemNoun}
           selected={picked}
           onClearSelection={() => v.setSelection([])}
           bulkActions={actions.bulk}

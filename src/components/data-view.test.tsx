@@ -255,3 +255,24 @@ describe('DataView search over a secondary line', () => {
     expect(find(columns, 'invoices')).toEqual([]);
   });
 });
+
+describe('DataView result count', () => {
+  const status = () => document.querySelector('[data-slot="data-view-status"]')?.textContent;
+  const count = () => document.querySelector('[data-slot="data-view-count"]')?.textContent;
+
+  it('uses the singular for one row', () => {
+    view({ rows: ROWS.slice(0, 1) });
+    expect(count()).toBe('1 item');
+    expect(status()).toBe('Showing 1 item');
+  });
+
+  it('takes the noun pair from itemNoun', () => {
+    const itemNoun = { one: 'run', other: 'runs' };
+    const { unmount } = view({ itemNoun });
+    expect(count()).toBe('4 runs');
+    expect(status()).toBe('Showing 4 runs');
+    unmount();
+    view({ itemNoun, rows: ROWS.slice(0, 1) });
+    expect(count()).toBe('1 run');
+  });
+});

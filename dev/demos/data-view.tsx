@@ -302,7 +302,7 @@ const GroupedBlock = () => (
 
 const TagLanes = () => (
   <Block
-    caption="A column value may be a list: a task with two tags sits in both tag lanes, and the Filter menu counts it once in each tag."
+    caption="A column value may be a list: a task with two tags sits in both tag lanes, and the Filter menu counts it once in each tag. itemNoun names the rows in the count."
     className={FRAME}
   >
     <DataView
@@ -311,6 +311,7 @@ const TagLanes = () => (
       rows={TASKS}
       columns={TASK_COLUMNS}
       getRowId={(t) => t.id}
+      itemNoun={{ one: 'task', other: 'tasks' }}
       views={['board']}
       defaultState={{ groupBy: 'status', rowsBy: 'tags' }}
       empty={empty}

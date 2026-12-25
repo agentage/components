@@ -949,6 +949,14 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
         'Group rows of the table: `sm` 32 px on the card (default), `md` 44 px for two short lines on a tinted band.',
     },
     {
+      name: 'itemNoun',
+      type: '{ one: string; other: string; } | undefined',
+      required: false,
+      defaultValue: null,
+      description:
+        "The noun of the result count, for example `{ one: 'run', other: 'runs' }`; default item, items.",
+    },
+    {
       name: 'onStateChange',
       type: '((state: DataViewState) => void) | undefined',
       required: false,

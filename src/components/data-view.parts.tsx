@@ -5,6 +5,7 @@ import { cn } from '../lib/utils';
 import type { DataViewColumn } from './data-view.config';
 import { cellText, labelOf, valueOf } from './data-view.config';
 import { EntityCard } from './entity-card';
+import type { DataViewProps } from './data-view.types';
 
 export interface CardContext<T> {
   row: T;
@@ -48,13 +49,26 @@ export const CardsView = <T,>({ rows, getRowId, renderCard }: CardsViewProps<T>)
   </div>
 );
 
-export const ResultCount = ({ shown, total }: { shown: number; total: number }) => (
+export type ItemNoun = NonNullable<DataViewProps<unknown>['itemNoun']>;
+
+export const countLabel = (n: number, noun: ItemNoun = { one: 'item', other: 'items' }) =>
+  `${String(n)} ${n === 1 ? noun.one : noun.other}`;
+
+export const ResultCount = ({
+  shown,
+  total,
+  noun,
+}: {
+  shown: number;
+  total: number;
+  noun?: ItemNoun;
+}) => (
   <span
     className={cn(
       'min-w-[4.5rem] text-right text-xs tabular-nums text-muted-foreground group-data-[fit-labels]/list-toolbar:hidden'
     )}
     data-slot="data-view-count"
   >
-    {shown === total ? `${String(total)} items` : `${String(shown)} of ${String(total)}`}
+    {shown === total ? countLabel(total, noun) : `${String(shown)} of ${String(total)}`}
   </span>
 );
