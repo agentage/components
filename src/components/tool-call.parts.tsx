@@ -57,7 +57,7 @@ export const ToolRow = ({
       <span className="grid size-3.5 flex-none place-items-center">{glyph}</span>
       {children}
       {duration !== undefined && (
-        <span className="w-11 flex-none text-right text-xs tabular-nums text-muted-foreground">
+        <span className="min-w-14 flex-none whitespace-nowrap text-right text-xs tabular-nums text-muted-foreground">
           {duration}
         </span>
       )}

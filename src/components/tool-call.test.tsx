@@ -110,3 +110,13 @@ describe('ToolGroup', () => {
     expect(row.getAttribute('aria-expanded')).toBe('true');
   });
 });
+
+describe('ToolCall duration', () => {
+  it('stays on one line in a slot that grows past its minimum', () => {
+    render(<ToolCall name="repos.compare" status="succeeded" duration="409 ms" />);
+    const slot = screen.getByText('409 ms');
+    for (const name of ['whitespace-nowrap', 'min-w-14', 'text-right', 'tabular-nums']) {
+      expect(slot.classList.contains(name)).toBe(true);
+    }
+  });
+});
