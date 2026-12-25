@@ -13,6 +13,7 @@ import {
   type DataViewColumn,
 } from './data-view.config';
 import { countLabel, ResultCount, type ItemNoun } from './data-view.parts';
+import type { DataViewCustomView, DataViewKind } from './data-view.types';
 import {
   ActiveFilters,
   DisplayMenu,
@@ -23,13 +24,16 @@ import {
   ToolbarToggle,
   ViewSwitch,
   type ListFilterGroup,
+  type ViewSwitchOption,
 } from './list-toolbar';
 
-const VIEW_OPTIONS = {
-  table: { value: 'table', label: 'List view' },
-  cards: { value: 'cards', label: 'Cards view' },
-  board: { value: 'board', label: 'Board view' },
-};
+const VIEW_LABELS = { table: 'List view', cards: 'Cards view', board: 'Board view' };
+
+type AnyView<T> = DataViewKind | DataViewCustomView<T>;
+const viewOption = <T,>(v: AnyView<T>): ViewSwitchOption =>
+  typeof v === 'string'
+    ? { value: v, label: VIEW_LABELS[v] }
+    : { value: v.value, label: v.label, icon: v.icon };
 
 export interface BulkBarProps {
   count: number;
@@ -81,8 +85,10 @@ export interface DataViewToolbarProps<T> {
   columns: DataViewColumn<T>[];
   filters: ListFilterGroup[];
   toggles: { key: string; label: string }[];
-  views: string[];
+  views: AnyView<T>[];
   view: string;
+  /** Controls of the active custom view. */
+  viewControls?: React.ReactNode;
   shown: number;
   total: number;
   itemNoun?: ItemNoun;
@@ -155,12 +161,9 @@ export const DataViewToolbar = <T,>({
             {t.label}
           </ToolbarToggle>
         ))}
+        {p.viewControls}
         {p.views.length > 1 && (
-          <ViewSwitch
-            value={p.view}
-            onValueChange={c.setView}
-            options={p.views.map((v) => VIEW_OPTIONS[v as keyof typeof VIEW_OPTIONS])}
-          />
+          <ViewSwitch value={p.view} onValueChange={c.setView} options={p.views.map(viewOption)} />
         )}
         <DisplayMenu
           sortOptions={options((col) => col.sortable)}

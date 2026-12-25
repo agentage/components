@@ -996,10 +996,11 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
     },
     {
       name: 'views',
-      type: 'DataViewKind[] | undefined',
+      type: '(DataViewKind | DataViewCustomView<T>)[] | undefined',
       required: false,
       defaultValue: 'TABLE_ONLY',
-      description: "Default `['table']`; more than one adds a view switch.",
+      description:
+        "Default `['table']`; more than one adds a view switch. An object adds a view of your own.",
     },
   ],
   DatePicker: [
@@ -4603,6 +4604,7 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   DataView: './data-view',
   DataViewActions: '.',
   DataViewColumn: '.',
+  DataViewCustomView: '.',
   DataViewDefault: '.',
   DataViewKind: '.',
   DataViewProps: '.',
