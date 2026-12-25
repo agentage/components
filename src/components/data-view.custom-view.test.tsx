@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DataView, type DataViewColumn, type DataViewCustomView } from './data-view';
+import { SHOW_EMPTY } from './data-view.config';
 
 interface Entry {
   id: string;
@@ -66,6 +67,9 @@ describe('DataView custom view', () => {
 
   it('shows empty when no row matches, else its own empty drawing', () => {
     const { rerender } = render(ui({ rows: [], views: [MAP], empty: 'Nothing here' }));
+    expect(screen.getByText('Nothing here')).toBeTruthy();
+    const grouped = { groupBy: 'title', flags: { [SHOW_EMPTY]: true } };
+    rerender(ui({ rows: [], views: [MAP], empty: 'Nothing here', state: grouped }));
     expect(screen.getByText('Nothing here')).toBeTruthy();
     rerender(ui({ rows: [], views: [MAP] }));
     expect(screen.getByTestId('map').textContent).toBe('');

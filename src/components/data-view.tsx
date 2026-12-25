@@ -130,7 +130,7 @@ export const DataView = <T,>(props: DataViewProps<T>): React.JSX.Element => {
         />
       )}
       <div className="min-h-0 flex-1 overflow-auto" data-slot="data-view-body">
-        {result.rows.length === 0 && !(showEmpty && groupCol) && view !== 'table' ? (
+        {result.rows.length === 0 && (custom || !(showEmpty && groupCol)) && view !== 'table' ? (
           (props.empty ?? draw([]))
         ) : custom ? (
           draw(result.rows)
