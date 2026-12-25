@@ -48,6 +48,26 @@ describe('PromptInput', () => {
     expect(screen.getByText('Working')).toBeTruthy();
   });
 
+  it('turns off the field and Send while disabled, and never sends', () => {
+    const onSubmit = vi.fn();
+    render(<PromptInput disabled defaultValue="draft" onSubmit={onSubmit} />);
+    const box = screen.getByRole('textbox') as HTMLTextAreaElement;
+    const button = screen.getByRole('button', { name: 'Send' }) as HTMLButtonElement;
+    expect(box.disabled).toBe(true);
+    expect(button.disabled).toBe(true);
+    fireEvent.keyDown(box, { key: 'Enter' });
+    fireEvent.submit(box.closest('form') as HTMLFormElement);
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(box.value).toBe('draft');
+  });
+
+  it('keeps Stop usable while disabled and running', () => {
+    const onStop = vi.fn();
+    render(<PromptInput disabled status="running" onStop={onStop} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    expect(onStop).toHaveBeenCalledOnce();
+  });
+
   it('reports edits and leaves a controlled value to the owner', () => {
     const onValueChange = vi.fn();
     const onSubmit = vi.fn();

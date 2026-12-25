@@ -18,6 +18,8 @@ export interface PromptInputProps extends Omit<
   status?: 'ready' | 'running';
   /** Called by the Stop button while `status` is `running`. */
   onStop?: () => void;
+  /** Turns off the text field and Send; Stop stays usable, `attach` is the caller's to disable. */
+  disabled?: boolean;
   placeholder?: string;
   /** Accessible name of the text field. Default "Message". */
   label?: string;
@@ -40,6 +42,7 @@ export const PromptInput = React.forwardRef<HTMLFormElement, PromptInputProps>(
       onSubmit,
       status = 'ready',
       onStop,
+      disabled = false,
       placeholder,
       label = 'Message',
       attach,
@@ -51,7 +54,7 @@ export const PromptInput = React.forwardRef<HTMLFormElement, PromptInputProps>(
   ) => {
     const [value, setValue] = useControlled(valueProp, defaultValue, onValueChange);
     const running = status === 'running';
-    const canSend = !running && value.trim() !== '';
+    const canSend = !disabled && !running && value.trim() !== '';
 
     const send = (): void => {
       if (!canSend) return;
@@ -71,10 +74,12 @@ export const PromptInput = React.forwardRef<HTMLFormElement, PromptInputProps>(
         ref={ref}
         className={cn(
           'flex flex-col rounded-card border border-border bg-background focus-within:border-muted-foreground',
+          disabled && 'focus-within:border-border',
           className
         )}
         data-slot="prompt-input"
         data-status={status}
+        data-disabled={disabled || undefined}
         onSubmit={(e) => {
           e.preventDefault();
           send();
@@ -85,10 +90,11 @@ export const PromptInput = React.forwardRef<HTMLFormElement, PromptInputProps>(
           aria-label={label}
           placeholder={placeholder}
           value={value}
+          disabled={disabled}
           rows={1}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={onKeyDown}
-          className="block max-h-[calc(8lh+8px)] min-h-[calc(1lh+8px)] w-full resize-none overflow-auto border-0 bg-transparent px-2.5 pt-2 text-ui leading-normal text-foreground outline-none [field-sizing:content] placeholder:text-muted-foreground"
+          className="block max-h-[calc(8lh+8px)] min-h-[calc(1lh+8px)] w-full resize-none overflow-auto border-0 bg-transparent px-2.5 pt-2 text-ui leading-normal text-foreground outline-none [field-sizing:content] placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
           data-slot="prompt-input-textarea"
         />
         <div className="flex h-9 items-center gap-1.5 px-1" data-slot="prompt-input-footer">

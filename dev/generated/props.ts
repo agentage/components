@@ -2646,6 +2646,14 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: '',
     },
     {
+      name: 'disabled',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: 'false',
+      description:
+        "Turns off the text field and Send; Stop stays usable, `attach` is the caller's to disable.",
+    },
+    {
       name: 'footer',
       type: 'ReactNode',
       required: false,
