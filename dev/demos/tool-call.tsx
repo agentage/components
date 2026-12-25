@@ -40,7 +40,7 @@ export const States = () => (
       name="repos.get_pull"
       summary="Not found"
       status="failed"
-      duration="0.8 s"
+      duration="409 ms"
       input={{ number: 418 }}
       output="404: pull request #418 was closed without a merge"
       defaultOpen
