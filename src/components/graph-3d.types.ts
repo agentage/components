@@ -21,6 +21,7 @@ export interface Graph3DDisplay {
   nodeSize?: number;
   /** Default 0.6. */
   linkThickness?: number;
+  /** Shows the direction of each link. Default false. */
   arrows?: boolean;
   /** Default true; off for a user who asks for reduced motion. */
   autoRotate?: boolean;

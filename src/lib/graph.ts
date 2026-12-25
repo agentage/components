@@ -63,7 +63,7 @@ export const neighborhood = (
   }
   return {
     nodes: nodes.filter((n) => kept.has(n.id)),
-    links: links.filter((l) => kept.has(l.source) && kept.has(l.target)),
+    links: cleanLinks(nodes, links).filter((l) => kept.has(l.source) && kept.has(l.target)),
   };
 };
 

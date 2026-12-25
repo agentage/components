@@ -20,6 +20,7 @@ describe('graph helpers', () => {
     expect(ids()).toEqual(['a', 'b', 'c']);
     expect(ids(2)).toEqual(['a', 'b', 'c', 'd']);
     expect(ids(3)).toEqual(['a', 'b', 'c', 'd', 'e']);
+    expect(neighborhood(nodes, links, 'a').links).toEqual(['ab', 'ac'].map(link));
     expect(neighborhood(nodes, links, 'd').links).toEqual(['cd', 'de'].map(link));
     expect(ids(1, 'alone')).toEqual(['alone']);
     expect(ids(1, 'missing')).toEqual([]);
