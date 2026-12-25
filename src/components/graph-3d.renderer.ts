@@ -30,8 +30,13 @@ class ForceRenderer implements GraphRenderer {
   private index = indexGraph([], []);
   private sims = new Map<string, SimNode>();
   private hovered: string | null = null;
+  /** The camera shows the current data. */
   private framed = false;
+  /** Shows the whole graph, also with a selected node. */
+  private whole = false;
   private settled = false;
+  /** The new data has its first places. */
+  private placed = false;
 
   constructor(
     private readonly mount: HTMLElement,
@@ -64,7 +69,10 @@ class ForceRenderer implements GraphRenderer {
       .onNodeClick((n, event) => click(n.id, event))
       .onLinkClick((_, event) => click(null, event))
       .onBackgroundClick((event) => click(null, event))
-      .onEngineTick(() => !this.framed && this.frame(false))
+      .onEngineTick(() => {
+        this.placed = true;
+        if (!this.framed) this.frame(false);
+      })
       .onEngineStop(() => this.settle());
   }
 
@@ -90,18 +98,21 @@ class ForceRenderer implements GraphRenderer {
     if (!changed([...oldNodes.keys()], ids) && !changed(oldLinks, this.index.links)) return;
     const copies = this.index.links.map((l) => ({ ...l }));
     this.startLayout();
+    this.placed = false;
     this.graph.graphData({ nodes: [...this.sims.values()], links: copies });
   }
 
   /** Keeps the object of a known id, so a filter does not start the layout from zero. */
   private simOf(id: string): SimNode {
     const node = this.index.nodes.get(id)!;
-    return Object.assign(this.sims.get(id) ?? { id, node, radius: 1 }, { node });
+    const cluster = this.index.clusters.get(id) ?? 1;
+    return Object.assign(this.sims.get(id) ?? { id, radius: 1 }, { node, cluster });
   }
 
   setView(view: GraphView): void {
     const { selected, display } = this.view;
     this.view = view;
+    if (view.selected !== selected) this.whole = false;
     this.style();
     if (changed(display.forces, view.display.forces)) {
       this.startLayout();
@@ -152,28 +163,33 @@ class ForceRenderer implements GraphRenderer {
     return [...(this.index.near.get(id) ?? [])].map((other) => this.sims.get(other)!);
   }
 
-  /** A node without links lies far out, so it does not count when others have links. */
-  private framedNodes(): SimNode[] {
-    const shown = [...this.sims.values()].filter((s) => !isHidden(this.view, s.node));
-    const linked = shown.filter((s) => this.index.near.get(s.id)?.size);
-    return linked.length ? linked : shown;
+  private shownNodes(): SimNode[] {
+    return [...this.sims.values()].filter((s) => !isHidden(this.view, s.node));
   }
 
   /** The selected node, else the whole graph. */
   private frame(animate: boolean): void {
     this.framed = true;
-    const selected = this.selected();
-    if (!selected) return this.camera.fit(this.framedNodes(), animate);
-    this.camera.measure(this.framedNodes());
+    this.camera.touched = false;
+    const selected = this.whole ? undefined : this.selected();
+    if (!selected) return this.camera.fit(this.shownNodes(), animate);
+    this.camera.measure(this.shownNodes());
     this.camera.flyTo(selected, this.near(selected.id), animate);
   }
 
   resize(width: number, height: number): void {
     this.camera.size = { width, height };
     this.graph.width(width).height(height);
+    if (this.framed && !this.camera.touched) this.frame(true);
   }
 
-  fit = (): void => this.camera.fit(this.framedNodes(), true);
+  /** At once, or on the first tick of new data, and again when a running layout ends. */
+  fit(): void {
+    this.whole = true;
+    this.framed = false;
+    if (this.placed) this.frame(true);
+  }
+
   zoom = (factor: number): void => this.camera.zoom(factor);
   rotate = (left: number, up: number): void => this.camera.rotate(left, up);
 

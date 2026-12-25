@@ -6,10 +6,10 @@ import { pointOf, type SimNode } from './graph-3d.objects';
 const FLIGHT_MS = 700;
 const MIN_REACH = 40;
 
-/** The radius around `center` that holds the nodes, except the few that lie far out. */
-const reach = (nodes: SimNode[], center: Vector3): number => {
-  const far = nodes.map((n) => pointOf(n).distanceTo(center)).sort((a, b) => a - b);
-  return Math.max(MIN_REACH, (far[Math.floor((far.length - 1) * 0.95)] ?? 0) * 1.1);
+/** The radius around `center` that holds the given part of the nodes. */
+const reach = (nodes: SimNode[], center: Vector3, part = 1): number => {
+  const far = nodes.map((n) => pointOf(n).distanceTo(center) + n.radius).sort((a, b) => a - b);
+  return Math.max(MIN_REACH, (far[Math.floor((far.length - 1) * part)] ?? 0) * 1.05);
 };
 
 /** Moves the camera over the graph and keeps the fog behind it. */
@@ -18,7 +18,7 @@ export class GraphCamera {
   size = { width: 1, height: 1 };
   /** No flight: the camera jumps. */
   still = false;
-  /** The user moved the camera, so the layout must not move it again. */
+  /** The user moved the camera, so a layout or a new size must not move it. */
   touched = false;
   private center = new Vector3();
   private radius = 1;
@@ -52,7 +52,7 @@ export class GraphCamera {
   /** Close enough to show the node with most of its neighbours. */
   flyTo(node: SimNode, near: SimNode[], animate: boolean): void {
     const at = pointOf(node);
-    this.lookAt(at, Math.min(reach(near, at), this.radius), animate);
+    this.lookAt(at, Math.min(reach(near, at, 0.95), this.radius), animate);
   }
 
   measure(nodes: SimNode[]): void {

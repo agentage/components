@@ -9,13 +9,31 @@ export interface GraphIndex {
   nodes: Map<string, GraphNode>;
   links: GraphLink[];
   near: Map<string, Set<string>>;
+  /** For each id, how many nodes its links join, itself included. */
+  clusters: Map<string, number>;
 }
 
-export const indexGraph = (nodes: GraphNode[], links: GraphLink[]): GraphIndex => ({
-  nodes: new Map(nodes.map((n) => [n.id, n])),
-  links: cleanLinks(nodes, links),
-  near: neighborMap(nodes, links),
-});
+const clusterSizes = (near: GraphIndex['near']): Map<string, number> => {
+  const sizes = new Map<string, number>();
+  for (const start of near.keys()) {
+    if (sizes.has(start)) continue;
+    const found = new Set([start]);
+    // A set also visits the ids added while it is read.
+    for (const id of found) near.get(id)?.forEach((other) => found.add(other));
+    found.forEach((id) => sizes.set(id, found.size));
+  }
+  return sizes;
+};
+
+export const indexGraph = (nodes: GraphNode[], links: GraphLink[]): GraphIndex => {
+  const near = neighborMap(nodes, links);
+  return {
+    nodes: new Map(nodes.map((n) => [n.id, n])),
+    links: cleanLinks(nodes, links),
+    near,
+    clusters: clusterSizes(near),
+  };
+};
 
 export const nodeWeight = (index: GraphIndex, node: GraphNode): number =>
   node.size ?? (1 + (index.near.get(node.id)?.size ?? 0)) * (node.kind === 'tag' ? TAG_FACTOR : 1);

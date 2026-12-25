@@ -11,11 +11,31 @@ export interface SimLink {
 }
 export type Graph = ForceGraph3DInstance<SimNode, SimLink>;
 
-type Force = Partial<Record<'strength' | 'distance' | 'distanceMax', (value: number) => unknown>>;
+type Force = Partial<
+  Record<
+    'strength' | 'distance' | 'distanceMax',
+    (value: number | ((node: SimNode) => number)) => unknown
+  >
+>;
 
 const REPEL_SCALE = 5;
-// Past this range nodes do not repel, else a node without links flies far out.
 const REPEL_RANGE = 300;
+// With the full repel, many nodes without links make a sparse cloud larger than the linked part.
+const ALONE_REPEL = 0.2;
+
+/** Pulls each group of linked nodes to the center, the largest the least: no link holds it there. */
+const gather = (strength: number) => {
+  let sims: SimNode[] = [];
+  const force = (alpha: number): void => {
+    for (const sim of sims) {
+      const pull = strength * alpha * (1 - sim.cluster / sims.length);
+      sim.vx = (sim.vx ?? 0) - (sim.x ?? 0) * pull;
+      sim.vy = (sim.vy ?? 0) - (sim.y ?? 0) * pull;
+      sim.vz = (sim.vz ?? 0) - (sim.z ?? 0) * pull;
+    }
+  };
+  return Object.assign(force, { initialize: (nodes: SimNode[]) => void (sims = nodes) });
+};
 
 export const createGraph = (mount: HTMLElement): Graph =>
   (new ForceGraph3D(mount, { controlType: 'orbit' }) as unknown as Graph)
@@ -33,11 +53,13 @@ export const createGraph = (mount: HTMLElement): Graph =>
 
 export const applyForces = (graph: Graph, forces: Graph3DForces): void => {
   const force = (name: string) => graph.d3Force(name) as unknown as Force | undefined;
-  force('charge')?.strength?.(-forces.repel * REPEL_SCALE);
+  const repel = -forces.repel * REPEL_SCALE;
+  force('charge')?.strength?.((sim) => (sim.cluster > 1 ? repel : repel * ALONE_REPEL));
   force('charge')?.distanceMax?.(REPEL_RANGE);
   force('link')?.distance?.(forces.distance);
   force('link')?.strength?.(forces.link);
   force('center')?.strength?.(forces.center);
+  graph.d3Force('gather', gather(forces.center));
 };
 
 export const endId = (end: string | SimNode): string => (typeof end === 'string' ? end : end.id);
