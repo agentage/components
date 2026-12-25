@@ -1,6 +1,6 @@
 'use client';
 
-import type * as React from 'react';
+import * as React from 'react';
 import type { Components, ExtraProps } from 'react-markdown';
 import { cn } from '../lib/utils';
 import { CodeBlock, InlineCode } from './code-block';
@@ -109,4 +109,29 @@ export const MARKDOWN_COMPONENTS: Components = {
   tr: ({ node: _n, ...p }) => <TableRow className="hover:bg-transparent" {...p} />,
   th: Cell(TableHead, 'static bg-card font-semibold'),
   td: Cell(TableCell, 'whitespace-nowrap'),
+};
+
+const InLink = React.createContext(false);
+const Anchor = MARKDOWN_COMPONENTS.a as React.FC<React.ComponentProps<'a'> & ExtraProps>;
+
+/** `images="link"`: an image is never an `img`, so nothing loads from its URL. */
+export const LINK_IMAGE_COMPONENTS: Components = {
+  ...MARKDOWN_COMPONENTS,
+  a: (props) => (
+    <InLink.Provider value>
+      <Anchor {...props} />
+    </InLink.Provider>
+  ),
+  img: function ImageLink({ src, alt, title }) {
+    const inLink = React.useContext(InLink);
+    const url = typeof src === 'string' ? src : '';
+    const text = alt || url;
+    // A link cannot nest, and a dropped URL (such as `data:`) has nothing to open.
+    if (inLink || !url) return <>{text}</>;
+    return (
+      <Anchor href={url} title={title}>
+        {text}
+      </Anchor>
+    );
+  },
 };

@@ -57,10 +57,18 @@ export const States = () => {
 };
 
 export const Composition = () => (
-  <Block
-    caption="Raw HTML in the text shows as text; it is never rendered."
-    className="max-w-[460px]"
-  >
-    <Markdown>{'A tag in the answer: <script>alert(1)</script> stays text.'}</Markdown>
-  </Block>
+  <>
+    <Block
+      caption="Raw HTML in the text shows as text; it is never rendered."
+      className="max-w-[460px]"
+    >
+      <Markdown>{'A tag in the answer: <script>alert(1)</script> stays text.'}</Markdown>
+    </Block>
+    <Block
+      caption='images="link" shows each image as a link and loads nothing, for text from a model or a note.'
+      className="max-w-[460px]"
+    >
+      <Markdown images="link">{'![Release chart](https://example.test/chart.png)'}</Markdown>
+    </Block>
+  </>
 );
