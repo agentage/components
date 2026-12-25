@@ -38,3 +38,28 @@ export const Variants = () => (
     </Frame>
   </Block>
 );
+
+export const States = () => (
+  <>
+    <Block caption="fill: the page does not scroll; the child takes the rest of the height and scrolls by itself.">
+      <Frame>
+        <Page heading="Log" actions={<Button variant="outline">Refresh</Button>} fill>
+          <section
+            aria-label="Log lines"
+            tabIndex={0}
+            className="min-h-0 flex-1 overflow-auto rounded-[10px] border border-border bg-card p-3"
+          >
+            <Body />
+          </section>
+        </Page>
+      </Frame>
+    </Block>
+    <Block caption="Actions without a heading: one right-aligned row above the content.">
+      <Frame>
+        <Page actions={<Button variant="outline">Add</Button>} tabIndex={0}>
+          <Body />
+        </Page>
+      </Frame>
+    </Block>
+  </>
+);

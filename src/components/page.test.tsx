@@ -32,6 +32,43 @@ describe('Page', () => {
     expect(root.tabIndex).toBe(0);
   });
 
+  it('puts actions without a heading in a row above the children', () => {
+    const { container } = render(
+      <Page actions={<button type="button">Add</button>}>
+        <p>body</p>
+      </Page>
+    );
+    const row = container.querySelector('[data-slot="page-actions"]') as HTMLElement;
+    for (const c of ['justify-end', 'gap-2', 'mb-3']) expect(row.className).toContain(c);
+    expect(row.contains(screen.getByRole('button', { name: 'Add' }))).toBe(true);
+    expect(row.nextElementSibling?.textContent).toBe('body');
+    expect(screen.queryByRole('heading')).toBeNull();
+  });
+
+  it('ignores actions with a node heading', () => {
+    render(<Page heading={<header>Custom</header>} actions={<button type="button">Add</button>} />);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('fills the height without its own scroll', () => {
+    const { container } = render(
+      <Page fill heading={<header>Custom</header>}>
+        body
+      </Page>
+    );
+    const root = container.firstElementChild as HTMLElement;
+    for (const c of ['flex', 'flex-col', 'overflow-hidden', 'pb-[18px]']) {
+      expect(root.classList.contains(c)).toBe(true);
+    }
+    expect(root.className).not.toContain('overflow-auto');
+    expect(root.className).not.toContain('pb-12');
+    const inner = root.firstElementChild as HTMLElement;
+    for (const c of ['flex', 'min-h-0', 'flex-1', 'flex-col']) {
+      expect(inner.classList.contains(c)).toBe(true);
+    }
+    expect(screen.getByText('Custom').parentElement?.className).toBe('shrink-0');
+  });
+
   it('renders on the server', () => {
     expect(renderToString(<Page heading="T">x</Page>)).toContain('<h1');
   });

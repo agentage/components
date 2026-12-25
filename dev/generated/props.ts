@@ -2451,7 +2451,16 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: 'ReactNode',
       required: false,
       defaultValue: null,
-      description: 'Controls at the right of a string heading.',
+      description:
+        'Controls at the right of a string heading, or in a right-aligned row of their own when there is no heading. Ignored with a node heading, which holds its own controls.',
+    },
+    {
+      name: 'fill',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: 'false',
+      description:
+        'The page fills its height and does not scroll: a child with `flex-1 min-h-0` takes the rest and owns the scroll, so the bottom padding is 18 px, not 48 px.',
     },
     {
       name: 'heading',
