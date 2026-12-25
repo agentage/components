@@ -1,7 +1,15 @@
 'use client';
 import { useState } from 'react';
-import { Badge, Button, DataView, DropdownMenuItem, type DataViewColumn } from '../../src';
+import {
+  Badge,
+  Button,
+  DataView,
+  DropdownMenuItem,
+  ToolbarToggle,
+  type DataViewColumn,
+} from '../../src';
 import { Block } from '../components/demo';
+import { UiIcon } from '../lib/ui-icons';
 
 interface Doc {
   id: string;
@@ -277,10 +285,60 @@ const HOST_COLUMNS: DataViewColumn<Doc>[] = COLUMNS.map((c) => {
 
 export const Composition = () => (
   <>
+    <CustomView />
     <GroupedBlock />
     <TagLanes />
   </>
 );
+
+const byDue = (rows: Doc[]) => [...rows].sort((a, b) => a.due.localeCompare(b.due));
+
+const Timeline = ({ rows, ids }: { rows: Doc[]; ids: boolean }) => (
+  <ol className="m-4 border-l border-border">
+    {byDue(rows).map((d) => (
+      <li key={d.id} className="flex items-center gap-3 px-4 py-1.5 text-ui">
+        <time className="text-muted-foreground tabular-nums">{d.due}</time>
+        {ids && <span className="font-mono text-xs text-muted-foreground">{d.id}</span>}
+        {d.title}
+      </li>
+    ))}
+  </ol>
+);
+
+const CustomView = () => {
+  const [ids, setIds] = useState(false);
+  return (
+    <Block
+      caption="An object in views adds a view of your own. Its icon joins the view switch, render gets the rows after search, filters and sort, and its toolbar shows only while the view is active."
+      className={FRAME}
+    >
+      <DataView
+        aria-label="Documents on a timeline"
+        className="h-[360px]"
+        rows={DOCS}
+        columns={COLUMNS}
+        getRowId={(d) => d.id}
+        views={[
+          'table',
+          'cards',
+          {
+            value: 'timeline',
+            label: 'Timeline view',
+            icon: <UiIcon name="clock" />,
+            toolbar: (
+              <ToolbarToggle pressed={ids} onPressedChange={setIds}>
+                IDs
+              </ToolbarToggle>
+            ),
+            render: ({ rows }) => <Timeline rows={rows} ids={ids} />,
+          },
+        ]}
+        defaultState={{ view: 'timeline' }}
+        empty={empty}
+      />
+    </Block>
+  );
+};
 
 const GroupedBlock = () => (
   <Block

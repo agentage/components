@@ -138,6 +138,7 @@ export type {
   DataViewActions,
   DataViewColumn,
   DataViewDefault,
+  DataViewCustomView,
   DataViewKind,
   DataViewProps,
   DataViewState,

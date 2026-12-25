@@ -17,7 +17,7 @@ import {
   valueOf,
   type DataViewColumn,
 } from './data-view.config';
-import type { DataViewKind, DataViewProps } from './data-view.types';
+import type { DataViewCustomView, DataViewKind, DataViewProps } from './data-view.types';
 import { useDataViewState } from './data-view.hooks';
 import { BoardView } from './data-view.board';
 import { BoardCard } from './data-view.board-card';
@@ -28,6 +28,7 @@ export type { DataViewColumn, DataViewValue, DataViewValues } from './data-view.
 export type { BoardMove } from './data-view.board';
 export type {
   DataViewActions,
+  DataViewCustomView,
   DataViewDefault,
   DataViewKind,
   DataViewProps,
@@ -51,7 +52,8 @@ const labelFor = <T,>(columns: DataViewColumn<T>[]) => {
  */
 export const DataView = <T,>(props: DataViewProps<T>): React.JSX.Element => {
   const { rows, columns, getRowId, views = TABLE_ONLY, actions = {} } = props;
-  const v = useDataViewState({ ...props, views });
+  const viewKeys = views.map((item) => (typeof item === 'string' ? item : item.value));
+  const v = useDataViewState({ ...props, views: viewKeys });
   const { c, state } = v;
   const config = React.useMemo(() => buildConfig(columns), [columns]);
   const result = React.useMemo(() => applyListControls(rows, state, config), [rows, state, config]);
@@ -68,7 +70,11 @@ export const DataView = <T,>(props: DataViewProps<T>): React.JSX.Element => {
   );
   const groupCol = columns.find((col) => col.key === state.groupBy);
   const showEmpty = state.flags[SHOW_EMPTY] ?? false;
-  const view = views.includes(state.view as DataViewKind) ? state.view : views[0];
+  const view = viewKeys.includes(state.view) ? state.view : (viewKeys[0] ?? 'table');
+  const custom = views.find(
+    (item): item is DataViewCustomView<T> => typeof item !== 'string' && item.value === view
+  );
+  const draw = (shownRows: T[]) => custom?.render({ rows: shownRows, state: { ...state, view } });
   const multi = actions.bulk !== undefined;
   const selection = multi ? 'multi' : actions.open ? 'single' : undefined;
   // Bulk actions act on what the user can see: selected rows hidden by a search stay out.
@@ -113,6 +119,7 @@ export const DataView = <T,>(props: DataViewProps<T>): React.JSX.Element => {
           toggles={toggles}
           views={views}
           view={view}
+          viewControls={custom?.toolbar}
           shown={result.rows.length}
           total={rows.length}
           itemNoun={props.itemNoun}
@@ -124,7 +131,9 @@ export const DataView = <T,>(props: DataViewProps<T>): React.JSX.Element => {
       )}
       <div className="min-h-0 flex-1 overflow-auto" data-slot="data-view-body">
         {result.rows.length === 0 && !(showEmpty && groupCol) && view !== 'table' ? (
-          props.empty
+          (props.empty ?? draw([]))
+        ) : custom ? (
+          draw(result.rows)
         ) : view === 'cards' ? (
           <CardsView rows={result.rows} getRowId={getRowId} renderCard={renderCard} />
         ) : view === 'board' ? (

@@ -5,6 +5,19 @@ import type { DataViewColumn } from './data-view.config';
 
 export type DataViewKind = 'table' | 'cards' | 'board';
 
+/** A view of your own beside the built-in ones, for example a map or a graph. */
+export interface DataViewCustomView<T> {
+  /** The value of `state.view`; not `table`, `cards` or `board`. */
+  value: string;
+  /** The name and the hover title of the icon in the view switch. */
+  label: string;
+  icon: React.ReactNode;
+  /** Gets the rows after search, filters and sort. It fills the body, which scrolls. */
+  render: (ctx: { rows: T[]; state: DataViewState }) => React.ReactNode;
+  /** Controls in the toolbar while this view is active. */
+  toolbar?: React.ReactNode;
+}
+
 /** Everything a user can change in a DataView, as one object. */
 export interface DataViewState extends ListControlsState {
   /** Selected row ids (`multi`), or the current row (`single`). */
@@ -37,8 +50,8 @@ export interface DataViewProps<T> {
   /** Columns carry the filter, sort, group, search and visibility options. */
   columns: DataViewColumn<T>[];
   getRowId: (row: T) => string;
-  /** Default `['table']`; more than one adds a view switch. */
-  views?: DataViewKind[];
+  /** Default `['table']`; more than one adds a view switch. An object adds a view of your own. */
+  views?: (DataViewKind | DataViewCustomView<T>)[];
   /** Controlled keys of the state; keys left out stay internal. */
   state?: Partial<DataViewState>;
   /** Reports the whole state after every change. */
