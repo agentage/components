@@ -180,6 +180,10 @@
       "types": "./dist/lib/graph.d.ts",
       "import": "./dist/lib/graph.js"
     },
+    "./graph-3d": {
+      "types": "./dist/components/graph-3d.d.ts",
+      "import": "./dist/components/graph-3d.js"
+    },
     "./group-header": {
       "types": "./dist/components/group-header.d.ts",
       "import": "./dist/components/group-header.js"

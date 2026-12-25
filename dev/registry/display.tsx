@@ -9,6 +9,7 @@ import * as Collapsible from '../demos/collapsible';
 import * as ContentBlocks from '../demos/content-blocks';
 import * as DescriptionList from '../demos/description-list';
 import * as EmptyState from '../demos/empty-state';
+import * as Graph3D from '../demos/graph-3d';
 import * as LatencyRange from '../demos/latency-range';
 import * as Progress from '../demos/progress';
 import * as ProgressRing from '../demos/progress-ring';
@@ -71,6 +72,15 @@ export const DISPLAY: CategoryEntry = {
       exports: ['TimeChart'],
       parts: ['useControlled'],
       demos: sections(TimeChart),
+    },
+    {
+      slug: 'graph-3d',
+      name: 'Graph3D',
+      description:
+        'Linked nodes as a 3D force graph: colour groups, hub labels, selection with a camera flight, and helpers for a local graph.',
+      exports: ['Graph3D', 'degreeMap', 'neighborhood', 'topHubs'],
+      parts: ['Skeleton', 'useControlled'],
+      demos: sections(Graph3D),
     },
     {
       slug: 'latency-range',
