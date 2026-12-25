@@ -208,7 +208,7 @@ docker run --rm --ipc=host -v "$PWD":/work -w /work -u "$(id -u):$(id -g)" -e HO
 
 ## Release
 
-`prepare-release.yml` (dispatched, or run by hand) opens a `chore(release): X.Y.Z` PR and arms
+`prepare-release.yml` (daily, or run by hand) opens a `chore(release): X.Y.Z` PR and arms
 auto-merge; on the merge `release.yml` runs `verify`, publishes with
 `npm publish --access public --provenance` through npm trusted publishing (OIDC, no token) and tags
 `vX.Y.Z`.
