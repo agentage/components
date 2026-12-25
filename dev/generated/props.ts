@@ -2088,6 +2088,14 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
   ],
   Markdown: [
     {
+      name: 'images',
+      type: '"link" | "render" | undefined',
+      required: false,
+      defaultValue: "'render'",
+      description:
+        'render (default): images load. link: each image is a link with its alt text (or URL); nothing loads.',
+    },
+    {
       name: 'size',
       type: '"sm" | "md" | undefined',
       required: false,

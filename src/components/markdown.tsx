@@ -4,7 +4,7 @@ import * as React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { cn } from '../lib/utils';
-import { MARKDOWN_COMPONENTS } from './markdown.parts';
+import { LINK_IMAGE_COMPONENTS, MARKDOWN_COMPONENTS } from './markdown.parts';
 
 const REMARK = [remarkGfm];
 
@@ -13,6 +13,8 @@ export interface MarkdownProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   children: string;
   /** sm (default): a chat answer at 13 px, 14 px headings; md: a note page at 13.5 px, 18 and 15 px headings, dense tables. */
   size?: 'sm' | 'md';
+  /** render (default): images load. link: each image is a link with its alt text (or URL); nothing loads. */
+  images?: 'render' | 'link';
 }
 
 const NOTE = cn(
@@ -26,7 +28,7 @@ const NOTE = cn(
  * its language. Safe to re-render with a growing string while it streams.
  */
 export const Markdown = React.forwardRef<HTMLDivElement, MarkdownProps>(
-  ({ children, size = 'sm', className, ...props }, ref) => (
+  ({ children, size = 'sm', images = 'render', className, ...props }, ref) => (
     <div
       ref={ref}
       className={cn(
@@ -37,7 +39,10 @@ export const Markdown = React.forwardRef<HTMLDivElement, MarkdownProps>(
       data-slot="markdown"
       {...props}
     >
-      <ReactMarkdown remarkPlugins={REMARK} components={MARKDOWN_COMPONENTS}>
+      <ReactMarkdown
+        remarkPlugins={REMARK}
+        components={images === 'link' ? LINK_IMAGE_COMPONENTS : MARKDOWN_COMPONENTS}
+      >
         {children}
       </ReactMarkdown>
     </div>

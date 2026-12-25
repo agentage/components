@@ -84,3 +84,39 @@ describe('Markdown size', () => {
     expect(root.className).not.toContain('text-ui');
   });
 });
+
+describe('Markdown images', () => {
+  const DOC = [
+    '![a chart](https://example.test/a.png)',
+    '![](https://example.test/b.png)',
+    '![by ref][r]',
+    '[![badge](https://example.test/c.png)](https://example.test/page)',
+    '| T |\n| - |\n| ![cell](https://example.test/d.png) |',
+    '[r]: https://example.test/e.png',
+  ].join('\n\n');
+
+  it('renders images by default', () => {
+    const { container } = render(<Markdown>{DOC}</Markdown>);
+    expect(container.querySelectorAll('img')).toHaveLength(5);
+  });
+
+  it('images="link" shows links and never creates an img', () => {
+    const { container } = render(<Markdown images="link">{DOC}</Markdown>);
+    expect(container.querySelector('img')).toBeNull();
+    const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
+    expect(href('a chart')).toBe('https://example.test/a.png');
+    expect(href('https://example.test/b.png')).toBe('https://example.test/b.png');
+    expect(href('by ref')).toBe('https://example.test/e.png');
+    expect(href('cell')).toBe('https://example.test/d.png');
+    expect(href('badge')).toBe('https://example.test/page');
+    expect(container.querySelector('a a')).toBeNull();
+  });
+
+  it('images="link" shows only the alt text for a dropped url', () => {
+    const { container } = render(
+      <Markdown images="link">{'![inline](data:image/png;base64,AAAA)'}</Markdown>
+    );
+    expect(container.querySelector('img, a')).toBeNull();
+    expect(container.textContent).toBe('inline');
+  });
+});
