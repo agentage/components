@@ -176,6 +176,10 @@
       "types": "./dist/components/form-field.d.ts",
       "import": "./dist/components/form-field.js"
     },
+    "./graph": {
+      "types": "./dist/lib/graph.d.ts",
+      "import": "./dist/lib/graph.js"
+    },
     "./group-header": {
       "types": "./dist/components/group-header.d.ts",
       "import": "./dist/components/group-header.js"
