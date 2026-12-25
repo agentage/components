@@ -52,6 +52,8 @@ export interface DataViewProps<T> {
   groupSize?: 'sm' | 'md';
   /** `false` hides the toolbar and its count, for a page with its own header and filters; default `true`. */
   showToolbar?: boolean;
+  /** The noun of the result count, for example `{ one: 'run', other: 'runs' }`; default item, items. */
+  itemNoun?: { one: string; other: string };
   /** Shown when no row matches. */
   empty?: React.ReactNode;
   'aria-label'?: string;

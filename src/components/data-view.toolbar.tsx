@@ -12,7 +12,7 @@ import {
   toggleFlag,
   type DataViewColumn,
 } from './data-view.config';
-import { ResultCount } from './data-view.parts';
+import { countLabel, ResultCount, type ItemNoun } from './data-view.parts';
 import {
   ActiveFilters,
   DisplayMenu,
@@ -85,6 +85,7 @@ export interface DataViewToolbarProps<T> {
   view: string;
   shown: number;
   total: number;
+  itemNoun?: ItemNoun;
   selected: T[];
   onClearSelection: () => void;
   bulkActions?: (rows: T[]) => React.ReactNode;
@@ -109,8 +110,8 @@ export const DataViewToolbar = <T,>({
     p.selected.length > 0
       ? `${String(p.selected.length)} rows selected`
       : p.shown === p.total
-        ? `Showing ${String(p.total)} items`
-        : `Showing ${String(p.shown)} of ${String(p.total)} items`
+        ? `Showing ${countLabel(p.total, p.itemNoun)}`
+        : `Showing ${String(p.shown)} of ${countLabel(p.total, p.itemNoun)}`
   );
   const options = (pick: (col: DataViewColumn<T>) => boolean | undefined) =>
     columns.filter(pick).map((col) => ({ value: col.key, label: labelOf(col) }));
@@ -143,7 +144,7 @@ export const DataViewToolbar = <T,>({
             {p.bulkActions?.(p.selected)}
           </BulkBar>
         ) : (
-          <ResultCount shown={p.shown} total={p.total} />
+          <ResultCount shown={p.shown} total={p.total} noun={p.itemNoun} />
         )}
         {p.toggles.map((t) => (
           <ToolbarToggle
