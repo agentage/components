@@ -106,7 +106,7 @@ Full walkthrough: [components.agentage.io/install](https://components.agentage.i
 
 ## What's in it
 
-63 documented component pages in seven categories plus 11 patterns, each with props generated from
+64 documented component pages in seven categories plus 11 patterns, each with props generated from
 the source. The **Core** set (Button, Card, Input, Select, List, DataView, Dialog, Toast and more)
 sits at the top of the docs sidebar.
 
@@ -116,7 +116,7 @@ sits at the top of the docs sidebar.
 | [Forms](https://components.agentage.io/components/forms) (13)             | Input and Textarea, SearchField, SettingsLayout, SecretInput, Select, TreeSelect, DatePicker, Checkbox and Switch, RadioGroup, ToggleGroup, FormField and Label, Section, InlineEdit |
 | [Navigation](https://components.agentage.io/components/navigation) (11)   | NavList and NavItem, TreeView, NavRow and NavTree, Sidebar, Tabs, TabStrip, Breadcrumb, SectionIndex, Outline, Page, PageHeader                                                      |
 | [Lists and data](https://components.agentage.io/components/lists) (6)     | List (with GroupHeader), Table and Pagination, DataView, ListToolbar, LogView, DataTree                                                                                              |
-| [Display](https://components.agentage.io/components/display) (12)         | Card, StatCard, Sparkline, DescriptionList, Progress, StatusBar, RelativeTime, CodeBlock, ContentBlocks, EmptyState, Accordion and Collapsible, StepList and CheckList               |
+| [Display](https://components.agentage.io/components/display) (13)         | Card, StatCard, Sparkline, Graph3D, DescriptionList, Progress, StatusBar, RelativeTime, CodeBlock, ContentBlocks, EmptyState, Accordion and Collapsible, StepList and CheckList      |
 | [Overlays](https://components.agentage.io/components/overlays) (7)        | Dialog, Sheet, Popover, Tooltip, DropdownMenu, Command palette, Resizable panels                                                                                                     |
 | [Feedback](https://components.agentage.io/components/feedback) (4)        | Alert, Toast, DirtyBar, ActionBar                                                                                                                                                    |
 | [Patterns](https://components.agentage.io/components/patterns) (11)       | List page, card grid, catalog with views, board, master and detail, detail view, history, settings form, logs explorer, file browser, monitoring                                     |

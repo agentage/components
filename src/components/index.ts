@@ -290,6 +290,14 @@ export type { RelativeTimeProps, RelativeTimeValue } from './relative-time';
 export { formatRelativeTime } from '../lib/relative-time-format';
 export { LatencyRange } from './latency-range';
 export type { LatencyRangeProps } from './latency-range';
+export { Graph3D } from './graph-3d';
+export type {
+  Graph3DApi,
+  Graph3DDisplay,
+  Graph3DForces,
+  Graph3DGroup,
+  Graph3DProps,
+} from './graph-3d';
 export { degreeMap, neighborhood, topHubs } from '../lib/graph';
 export type { GraphData, GraphLink, GraphNode, GraphNodeKind } from '../lib/graph';
 export { MiniBars, Sparkline } from './sparkline';
