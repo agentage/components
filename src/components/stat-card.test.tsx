@@ -179,3 +179,17 @@ describe('StatCard states', () => {
     expect(badge().closest('[data-slot="card-meta"]')).toBeNull();
   });
 });
+
+describe('StatCard quiet border and value height', () => {
+  it('tints only the value with quietBorder', () => {
+    render(<StatCard title="Need attention" value={2} tone="destructive" quietBorder />);
+    expect(card().querySelector('[data-tone]')?.className).toContain('text-destructive');
+    expect(card().className).not.toContain('border-destructive');
+    expect(card().className).toContain('border-border');
+  });
+
+  it('holds the value line while there is no value', () => {
+    render(<StatCard title="Tools on" value={undefined} state="loading" />);
+    expect(card().querySelector('.invisible .min-h-7')).not.toBeNull();
+  });
+});

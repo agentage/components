@@ -247,3 +247,29 @@ describe('Tabs ids and forms', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 });
+
+describe('TabsList wrap', () => {
+  const list = (variant: 'pill' | 'line', wrap?: boolean) => {
+    const { unmount } = render(
+      <Tabs defaultValue="one" variant={variant}>
+        <TabsList wrap={wrap}>
+          <TabsTrigger value="one">One</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    );
+    const cls = screen.getByRole('tablist').className.split(' ');
+    unmount();
+    return cls;
+  };
+
+  it.each([
+    ['pill', 'h-8.5', 'min-h-8.5'],
+    ['line', 'h-9.5', 'min-h-9.5'],
+  ] as const)('lets the %s list grow to more lines only with wrap', (variant, fixed, min) => {
+    expect(list(variant)).toContain(fixed);
+    expect(list(variant)).not.toContain('flex-wrap');
+    const wrapped = list(variant, true);
+    expect(wrapped).toEqual(expect.arrayContaining(['h-auto', 'flex-wrap', 'max-w-full', min]));
+    expect(wrapped).not.toContain(fixed);
+  });
+});

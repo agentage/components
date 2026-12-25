@@ -581,6 +581,14 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
   CodeBlock: [
     { name: 'code', type: 'string', required: true, defaultValue: null, description: '' },
     {
+      name: 'height',
+      type: 'number | undefined',
+      required: false,
+      defaultValue: null,
+      description:
+        'Fixed height of the code area in px, so new content scrolls and the page does not move.',
+    },
+    {
       name: 'language',
       type: 'string | undefined',
       required: false,
@@ -3547,6 +3555,14 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: 'Leading header glyph, for example a StatusGlyph or a 24 px icon tile.',
     },
     {
+      name: 'quietBorder',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: null,
+      description:
+        'Keep the card border neutral under a `tone`, so only the value takes the colour.',
+    },
+    {
       name: 'state',
       type: 'CardState | undefined',
       required: false,
@@ -3853,6 +3869,15 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: 'Keep resized widths in localStorage under this name.',
     },
   ],
+  TableCell: [
+    {
+      name: 'wrap',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: 'false',
+      description: 'For text on more than one line: it wraps and keeps space from the row rules.',
+    },
+  ],
   TableHead: [
     {
       name: 'columnKey',
@@ -3916,6 +3941,15 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
   ],
   TabsContent: [
     { name: 'value', type: 'string', required: true, defaultValue: null, description: '' },
+  ],
+  TabsList: [
+    {
+      name: 'wrap',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: 'false',
+      description: 'Break the triggers onto more lines when the list is wider than its container.',
+    },
   ],
   TabsTrigger: [
     { name: 'value', type: 'string', required: true, defaultValue: null, description: '' },

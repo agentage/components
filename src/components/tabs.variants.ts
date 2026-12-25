@@ -15,8 +15,14 @@ export const tabsListVariants = cva('w-fit self-start', {
       /** 34 px bordered tray of 28 px pills. */
       pill: PILL_LIST,
     },
+    wrap: { true: 'h-auto max-w-full flex-wrap', false: '' },
   },
-  defaultVariants: { variant: 'pill' },
+  compoundVariants: [
+    // The row gap clears the active bar, which hangs 6 px under its trigger.
+    { variant: 'line', wrap: true, class: 'min-h-9.5 gap-y-2.5 py-[4.5px]' },
+    { variant: 'pill', wrap: true, class: 'min-h-8.5' },
+  ],
+  defaultVariants: { variant: 'pill', wrap: false },
 });
 
 const TRIGGER =

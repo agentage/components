@@ -181,3 +181,27 @@ describe('Table size', () => {
     expect(cls).toContain('[&_:is(td,th)]:text-xs');
   });
 });
+
+describe('TableCell wrap', () => {
+  const cell = (wrap?: boolean) => {
+    const { unmount } = render(
+      <Table size="sm">
+        <TableBody>
+          <TableRow>
+            <TableCell wrap={wrap}>A long description</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    );
+    const cls = screen.getByRole('cell').className.split(' ');
+    unmount();
+    return cls;
+  };
+
+  it('pads and wraps the text only with wrap', () => {
+    expect(cell()).toContain('py-0');
+    expect(cell()).not.toContain('whitespace-normal');
+    expect(cell(true)).toEqual(expect.arrayContaining(['py-1.5', 'whitespace-normal']));
+    expect(cell(true)).not.toContain('py-0');
+  });
+});

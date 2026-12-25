@@ -81,6 +81,9 @@ export const States = () => (
     <Block caption="Wrap breaks long lines inside the block; the copy button still copies the original text.">
       <CodeBlock wrap language="bash" code={LONG_COMMAND} />
     </Block>
+    <Block caption="height fixes the code area, so content that arrives later does not move the page.">
+      <CodeBlock wrap height={72} language="bash" code={LONG_COMMAND} />
+    </Block>
     <Block caption="Long lines scroll inside the block, and the block stops at 320 px with an inner scroll.">
       <CodeBlock language="text" code={`${LONG}\n${'a long line that keeps going '.repeat(8)}`} />
     </Block>

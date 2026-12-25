@@ -54,6 +54,21 @@ export const Variants = () => {
           </TabsList>
         </Tabs>
       </Block>
+      <Block caption="TabsList wrap breaks the triggers onto more lines in a narrow container.">
+        <div className="max-w-56 space-y-3">
+          {(['pill', 'line'] as const).map((variant) => (
+            <Tabs key={variant} defaultValue="Overview" variant={variant}>
+              <TabsList wrap aria-label={`Wrapping ${variant} tabs`}>
+                {['Overview', 'Settings', 'History', 'Members'].map((name) => (
+                  <TabsTrigger key={name} value={name}>
+                    {name}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          ))}
+        </div>
+      </Block>
     </div>
   );
 };
