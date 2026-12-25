@@ -30,6 +30,8 @@ export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   fallback?: CardFallback;
   /** Colour meaning of the value: tints the number and the card border; none keeps them neutral. */
   tone?: StatCardTone;
+  /** Keep the card border neutral under a `tone`, so only the value takes the colour. */
+  quietBorder?: boolean;
   /** A bottom row above a 1 px rule; put a `CardMeta` in it for source and last update. */
   footer?: React.ReactNode;
 }

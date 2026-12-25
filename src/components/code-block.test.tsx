@@ -165,3 +165,16 @@ describe('CodeBlock runtime highlighting', () => {
     expect(pre?.getAttribute('tabindex')).toBe('0');
   });
 });
+
+describe('CodeBlock height', () => {
+  it('fixes the height of the code area and keeps it scrollable', () => {
+    const { container, rerender } = render(<CodeBlock code="x" height={112} />);
+    const pre = (): HTMLElement => container.querySelector('pre') as HTMLElement;
+    expect(pre().style.height).toBe('112px');
+    expect(pre().style.maxHeight).toBe('112px');
+    expect(pre().className).toContain('overflow-auto');
+    expect(pre().getAttribute('tabindex')).toBe('0');
+    rerender(<CodeBlock code="x" />);
+    expect(pre().style.height).toBe('');
+  });
+});

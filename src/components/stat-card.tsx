@@ -41,6 +41,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
       fallback,
       footer,
       tone,
+      quietBorder,
       className,
       onClick,
       children,
@@ -66,8 +67,9 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
         <div className="space-y-1">
           <div
             id={`${uid}-value`}
+            // min-h: an empty value (loading) still holds its line.
             className={cn(
-              'text-xl leading-7 font-semibold tabular-nums text-foreground',
+              'min-h-7 text-xl leading-7 font-semibold tabular-nums text-foreground',
               tone && STAT_TONE[tone].value
             )}
             data-tone={tone}
@@ -93,7 +95,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
         ref={ref}
         className={cn(
           STAT_CARD,
-          tone && STAT_TONE[tone].card,
+          tone && !quietBorder && STAT_TONE[tone].card,
           pressable && STAT_CARD_PRESSABLE,
           className
         )}

@@ -118,23 +118,38 @@ export const Composition = () => (
 );
 
 export const Variants = () => (
-  <Block caption="resizable adds a drag handle to each head cell with a columnKey. Drag it, or focus it and use Left and Right (Shift for bigger steps); double-click or Enter resets. storageKey keeps widths in localStorage.">
-    <Table resizable storageKey="docs-table-demo" className="table-fixed">
-      <TableHeader>
-        <TableRow>
-          <TableHead columnKey="name" defaultWidth={200} minWidth={96}>
-            Name
-          </TableHead>
-          <TableHead columnKey="owner" defaultWidth={160}>
-            Owner
-          </TableHead>
-          <TableHead columnKey="state" defaultWidth={120}>
-            State
-          </TableHead>
-          <TableHead className="text-right">Size</TableHead>
-        </TableRow>
-      </TableHeader>
-      <Rows />
-    </Table>
-  </Block>
+  <div className="space-y-5">
+    <Block caption="wrap on a TableCell lets long text take more lines, with space from the row rules.">
+      <Table aria-label="Wrapped text" className="max-w-md">
+        <TableBody>
+          <TableRow>
+            <TableCell className="font-medium">search</TableCell>
+            <TableCell wrap className="text-muted-foreground">
+              Finds documents by a word or a phrase in the title and the body, newest first. Use it
+              before a read when the path is not known.
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </Block>
+    <Block caption="resizable adds a drag handle to each head cell with a columnKey. Drag it, or focus it and use Left and Right (Shift for bigger steps); double-click or Enter resets. storageKey keeps widths in localStorage.">
+      <Table resizable storageKey="docs-table-demo" className="table-fixed">
+        <TableHeader>
+          <TableRow>
+            <TableHead columnKey="name" defaultWidth={200} minWidth={96}>
+              Name
+            </TableHead>
+            <TableHead columnKey="owner" defaultWidth={160}>
+              Owner
+            </TableHead>
+            <TableHead columnKey="state" defaultWidth={120}>
+              State
+            </TableHead>
+            <TableHead className="text-right">Size</TableHead>
+          </TableRow>
+        </TableHeader>
+        <Rows />
+      </Table>
+    </Block>
+  </div>
 );

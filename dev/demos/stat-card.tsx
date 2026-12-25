@@ -77,6 +77,11 @@ export const Variants = () => (
         <StatCard title="Need attention" value={2} hint="users, cloud" tone="destructive" />
       </div>
     </Block>
+    <Block caption="quietBorder keeps the border neutral: only the number takes the tone.">
+      <div className={GRID}>
+        <StatCard title="Need attention" value={2} tone="destructive" quietBorder />
+      </div>
+    </Block>
     <Block caption="With a chart: a Sparkline or MiniBars as a child, full width under the value.">
       <div className={GRID}>
         <StatCard title="Requests" value="48.2k">

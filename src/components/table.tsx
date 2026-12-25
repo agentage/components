@@ -10,11 +10,12 @@ import {
   useTableResize,
 } from './table.resize';
 
+export { TableCell } from './table.cell';
+export type { TableCellProps } from './table.cell';
+
 // 32 px header (12 px regular muted), 36 px rows at 13 px.
 const TABLE_HEAD_BASE =
   'h-8 bg-background px-3 text-left align-middle text-xs font-normal text-muted-foreground whitespace-nowrap [&:has([role=checkbox])]:pr-0';
-
-const TABLE_CELL_BASE = 'h-9 px-3 py-0 align-middle [&:has([role=checkbox])]:pr-0';
 
 const TABLE_ROW_BASE = cn(
   'border-b border-border transition-colors duration-fast hover:bg-accent data-[state=selected]:bg-accent',
@@ -171,14 +172,6 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
   }
 );
 TableHead.displayName = 'TableHead';
-
-export const TableCell = React.forwardRef<
-  HTMLTableCellElement,
-  React.TdHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
-  <td ref={ref} className={cn(TABLE_CELL_BASE, className)} data-slot="table-cell" {...props} />
-));
-TableCell.displayName = 'TableCell';
 
 export const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,

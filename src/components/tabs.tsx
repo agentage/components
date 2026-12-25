@@ -71,16 +71,18 @@ export const Tabs = ({
 
 export interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
+  /** Break the triggers onto more lines when the list is wider than its container. */
+  wrap?: boolean;
 }
 
 export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, children, wrap = false, ...props }, ref) => {
     const { variant } = React.useContext(TabsContext);
 
     return (
       <div
         ref={ref}
-        className={cn(tabsListVariants({ variant }), className)}
+        className={cn(tabsListVariants({ variant, wrap }), className)}
         role="tablist"
         data-slot="tabs-list"
         {...props}
