@@ -9,19 +9,7 @@ import {
   TableResizeContext,
   useTableResize,
 } from './table.resize';
-
-export { TableCell } from './table.cell';
-export type { TableCellProps } from './table.cell';
-
-// 32 px header (12 px regular muted), 36 px rows at 13 px.
-const TABLE_HEAD_BASE =
-  'h-8 bg-background px-3 text-left align-middle text-xs font-normal text-muted-foreground whitespace-nowrap [&:has([role=checkbox])]:pr-0';
-
-const TABLE_ROW_BASE = cn(
-  'border-b border-border transition-colors duration-fast hover:bg-accent data-[state=selected]:bg-accent',
-  'hover:on-accent',
-  'data-[state=selected]:on-accent'
-);
+import { TABLE_CELL_BASE, TABLE_HEAD_BASE, TABLE_ROW_BASE } from './table.variants';
 
 export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
   /** Show a drag handle on each head cell that has a `columnKey`. */
@@ -172,6 +160,23 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
   }
 );
 TableHead.displayName = 'TableHead';
+
+export interface TableCellProps extends React.TdHTMLAttributes<HTMLTableCellElement> {
+  /** For text on more than one line: it wraps and keeps space from the row rules. */
+  wrap?: boolean;
+}
+
+export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
+  ({ className, wrap = false, ...props }, ref) => (
+    <td
+      ref={ref}
+      className={cn(TABLE_CELL_BASE, wrap && 'py-1.5 whitespace-normal break-words', className)}
+      data-slot="table-cell"
+      {...props}
+    />
+  )
+);
+TableCell.displayName = 'TableCell';
 
 export const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,

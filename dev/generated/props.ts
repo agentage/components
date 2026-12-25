@@ -4855,7 +4855,7 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   Table: './table',
   TableBody: './table',
   TableCaption: './table',
-  TableCell: '.',
+  TableCell: './table',
   TableFooter: './table',
   TableHead: './table',
   TableHeadProps: './table',
