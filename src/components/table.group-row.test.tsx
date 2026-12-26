@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { Table, TableBody, TableGroupRow } from './table';
 
 describe('TableGroupRow', () => {
-  it('is a column group header with label, count and note across the columns', () => {
+  it('is a row group header with label, count and note across the columns', () => {
     render(
       <Table>
         <TableBody>
@@ -11,9 +11,9 @@ describe('TableGroupRow', () => {
         </TableBody>
       </Table>
     );
-    const head = screen.getByRole('columnheader');
+    const head = screen.getByRole('rowheader');
     expect(head.getAttribute('colspan')).toBe('4');
-    expect(head.getAttribute('scope')).toBe('colgroup');
+    expect(head.getAttribute('scope')).toBe('rowgroup');
     expect(head.textContent).toBe('Own MCPs2run by agentage');
     expect(screen.queryByRole('button')).toBeNull();
   });

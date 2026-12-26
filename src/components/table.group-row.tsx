@@ -27,7 +27,7 @@ export const TableGroupRow = React.forwardRef<HTMLTableRowElement, TableGroupRow
       {...props}
     >
       {/* max-w-0 lets a long note truncate; px-0! beats the cell inset of a dense Table. */}
-      <th scope="colgroup" colSpan={colSpan} className="max-w-0 p-0 px-0! text-left">
+      <th scope="rowgroup" colSpan={colSpan} className="max-w-0 p-0 px-0! text-left">
         <GroupHeader label={label} count={count} summary={summary} className="border-b-0" />
       </th>
     </tr>
