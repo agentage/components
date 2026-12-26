@@ -86,6 +86,7 @@ export const BodyRow = <T,>({ row, rowId, shut, ...o }: RowProps<T>): React.JSX.
         interactive && 'cursor-pointer'
       )}
       onClick={interactive ? openRowOnClick : undefined}
+      onAuxClick={interactive ? openRowOnClick : undefined}
       data-slot="data-table-row"
       data-state={
         o.isRowSelected?.(row) || (sel?.mode === 'multi' && picked) ? 'selected' : undefined

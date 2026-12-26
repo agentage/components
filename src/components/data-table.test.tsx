@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DataTable, type DataTableColumn } from './data-table';
+import { DataTableRows } from './data-table.body';
 import { DropdownMenuItem } from './dropdown-menu';
 
 interface Machine {
@@ -172,6 +173,7 @@ describe('DataTable', () => {
 
 describe('DataTable row click', () => {
   afterEach(() => window.getSelection()?.removeAllRanges());
+  afterEach(() => vi.restoreAllMocks());
 
   const row = (name: string): HTMLTableRowElement =>
     screen.getByRole('button', { name }).closest('tr') as HTMLTableRowElement;
@@ -260,5 +262,74 @@ describe('DataTable row click', () => {
     const activator = screen.getByRole('button', { name: 'Alpha' });
     expect(activator.className).not.toContain('after:');
     expect(activator.closest('td')).toBe(row('Alpha').querySelector('td'));
+  });
+
+  it('focuses the activator, so Down continues from the clicked row', () => {
+    render(<DataTable columns={COLUMNS} rows={DATA} onRowClick={() => {}} />);
+    fireEvent.click(text(cell('Alpha', 1)));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Alpha' }));
+    fireEvent.keyDown(document.activeElement as Element, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'beta' }));
+  });
+
+  it('still opens once from a click with a modifier key on a button row', () => {
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    const onRowClick = vi.fn();
+    render(<DataTable columns={COLUMNS} rows={DATA} onRowClick={onRowClick} />);
+    fireEvent.click(text(cell('Alpha', 1)), { ctrlKey: true });
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+    expect(open).not.toHaveBeenCalled();
+  });
+});
+
+describe('DataTable link row', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  // `DataTable` has no `rowHref` prop; the rows of a table with link rows are rendered directly.
+  const renderLinks = (onRowClick?: (row: Machine) => void) =>
+    render(
+      <table>
+        <tbody>
+          <DataTableRows
+            columns={COLUMNS}
+            rows={DATA}
+            density="dense"
+            rowLines={1}
+            rowHref={(m) => `/machines/${m.name}`}
+            onRowClick={onRowClick}
+            groups={null}
+            collapsed={[]}
+            onToggleGroup={() => {}}
+            columnCount={COLUMNS.length}
+          />
+        </tbody>
+      </table>
+    );
+  const link = (): HTMLAnchorElement =>
+    screen.getByRole('link', { name: 'Alpha' }) as HTMLAnchorElement;
+  const row = (): HTMLTableRowElement => link().closest('tr') as HTMLTableRowElement;
+  // The second cell holds plain text; a click on it reaches the row, not the link.
+  const members = (): HTMLTableCellElement => row().querySelectorAll('td')[1];
+
+  it('opens in a new tab from a modified click or a middle click on another cell', () => {
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    renderLinks();
+    fireEvent.click(members(), { ctrlKey: true });
+    fireEvent.click(members(), { metaKey: true });
+    fireEvent.click(members(), { shiftKey: true });
+    fireEvent.click(members(), { altKey: true });
+    const middle = new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 });
+    fireEvent(members(), middle);
+    expect(open).toHaveBeenCalledTimes(5);
+    expect(open).toHaveBeenCalledWith(link().href, '_blank', 'noopener');
+  });
+
+  it('opens in place from a plain click on another cell', () => {
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    const onRowClick = vi.fn();
+    renderLinks(onRowClick);
+    fireEvent.click(members());
+    expect(open).not.toHaveBeenCalled();
+    expect(onRowClick).toHaveBeenCalledTimes(1);
   });
 });

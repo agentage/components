@@ -89,10 +89,19 @@ const INNER_CONTROL =
   'a,button,input,select,textarea,label,[role=switch],[tabindex],[data-slot="data-table-actions"]';
 
 /**
+ * The gestures `click()` cannot carry: a modifier key or the middle button, which open a link in
+ * a new tab.
+ */
+const opensInNewTab = (event: React.MouseEvent<HTMLTableRowElement>): boolean =>
+  event.button === 1 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+
+/**
  * Opens a row from a click anywhere on it. A control inside the row keeps its own click, a menu
  * in a portal sends its React events to the row (its target lies outside the row), and a click
  * that ends a text selection of the row does not open. The click made here comes back with the
- * activator as its target, a control inside the row, so it stops there.
+ * activator as its target, a control inside the row, so it stops there. The activator takes the
+ * focus as it would from a click on itself, so Up and Down continue from the clicked row. A link
+ * row goes to a new tab from a modified click or a middle click, which `click()` cannot carry.
  */
 export const openRowOnClick = (event: React.MouseEvent<HTMLTableRowElement>): void => {
   if (event.defaultPrevented) return;
@@ -104,7 +113,16 @@ export const openRowOnClick = (event: React.MouseEvent<HTMLTableRowElement>): vo
   const selection = window.getSelection();
   const anchor = selection?.anchorNode;
   if (selection && !selection.isCollapsed && anchor && row.contains(anchor)) return;
-  row.querySelector<HTMLElement>('[data-slot="data-table-activator"]')?.click();
+  const activator = row.querySelector<HTMLElement>('[data-slot="data-table-activator"]');
+  if (!activator) return;
+  if (activator instanceof HTMLAnchorElement && opensInNewTab(event)) {
+    window.open(activator.href, '_blank', 'noopener');
+    return;
+  }
+  // A middle or right click never opens the row in place.
+  if (event.button !== 0) return;
+  activator.focus({ preventScroll: true });
+  activator.click();
 };
 
 export interface RowActivatorProps {
