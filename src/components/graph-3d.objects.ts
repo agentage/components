@@ -14,14 +14,19 @@ import type { GraphNode } from '../lib/graph';
 import { placeLabels } from './graph-3d.scene';
 import type { GraphPalette } from './graph-3d.types';
 
-/** A node of the simulation; the layout engine writes x, y and z. */
+/** A node of the simulation; the layout engine writes the place and the speed. */
 export interface SimNode {
   id: string;
   node: GraphNode;
   radius: number;
+  /** How many nodes its links join, itself included: 1 is a node without links. */
+  cluster: number;
   x?: number;
   y?: number;
   z?: number;
+  vx?: number;
+  vy?: number;
+  vz?: number;
 }
 
 export const pointOf = ({ x = 0, y = 0, z = 0 }: SimNode): Vector3 => new Vector3(x, y, z);

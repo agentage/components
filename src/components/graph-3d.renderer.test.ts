@@ -20,6 +20,8 @@ type Call = (...args: never[]) => unknown;
 /** Setters chain and keep their value in `set`; the parts the renderer reads are real. */
 const fakeGraph = () => {
   const set: Record<string, unknown> = {};
+  const forces: Record<string, unknown> = {};
+  const charge = { strength: vi.fn(), distance: vi.fn() };
   const engine = Object.assign(new Group(), { resetCountdown: vi.fn(), tickFrame: vi.fn() });
   const scene = new Scene().add(engine);
   const controls = Object.assign(new EventDispatcher<Record<string, object>>(), {
@@ -36,7 +38,7 @@ const fakeGraph = () => {
     camera: () => camera,
     cameraPosition: vi.fn(),
     renderer: () => ({ forceContextLoss: vi.fn() }),
-    d3Force: () => ({ strength: vi.fn(), distance: vi.fn() }),
+    d3Force: (name: string, own?: unknown) => (own ? (forces[name] = own) : charge),
     _destructor: vi.fn(),
   };
   const graph: object = new Proxy(own, {
@@ -45,7 +47,7 @@ const fakeGraph = () => {
       ((...args: unknown[]) => (args.length ? ((set[name] = args[0]), graph) : set[name])),
   });
   const call = (name: string, ...args: unknown[]) => (set[name] as Call)(...(args as never[]));
-  return { ...own, graph, set, call, engine, scene, controls };
+  return { ...own, graph, set, call, engine, scene, controls, forces, charge };
 };
 
 const view = (more: Partial<GraphView> = {}): GraphView => ({
@@ -121,6 +123,53 @@ describe('graph renderer', () => {
     fake.controls.dispatchEvent({ type: 'start' });
     fake.call('onEngineStop');
     expect(fake.cameraPosition).toHaveBeenCalledTimes(1);
+  });
+
+  it('fits nodes without links too, and again when the size changes', () => {
+    const renderer = start();
+    renderer.setData([...nodes, { id: 'far', label: 'Far' }], links);
+    simsOf().forEach((sim, i) => Object.assign(sim, { x: i === 3 ? 900 : 0, y: 0, z: 0 }));
+    const distance = () => {
+      const [from, to] = fake.cameraPosition.mock.lastCall as [Vector3, Vector3];
+      return from.distanceTo(to);
+    };
+    fake.call('onEngineTick');
+    const wide = distance();
+    expect(wide).toBeGreaterThan(675 / Math.sin((25 * Math.PI) / 180));
+    renderer.resize(200, 400);
+    expect(distance()).toBeGreaterThan(wide);
+    fake.controls.dispatchEvent({ type: 'start' });
+    renderer.resize(800, 400);
+    expect(fake.cameraPosition).toHaveBeenCalledTimes(2);
+  });
+
+  it('fits new data on its first tick and at its end, also with a selection', () => {
+    const renderer = start(view({ selected: 'a' }));
+    fake.call('onEngineTick');
+    fake.controls.dispatchEvent({ type: 'start' });
+    renderer.setData(nodes.slice(0, 2), links);
+    renderer.fit();
+    expect(fake.cameraPosition).toHaveBeenCalledTimes(1);
+    simsOf().forEach((sim, i) => Object.assign(sim, { x: i * 100, y: 0, z: 0 }));
+    fake.call('onEngineTick');
+    fake.call('onEngineStop');
+    expect(fake.cameraPosition).toHaveBeenCalledTimes(3);
+    expect(fake.cameraPosition.mock.lastCall?.[1]).toMatchObject({ x: 50 });
+  });
+
+  it('pulls loose nodes to the center and repels them less', () => {
+    start().setData([...nodes, { id: 'alone', label: 'Alone' }], links);
+    const sims = simsOf() as { id: string; x: number; vx?: number }[];
+    const strength = fake.charge.strength.mock.calls
+      .map(([value]) => value as unknown)
+      .find((value) => typeof value === 'function') as (sim: object) => number;
+    expect([strength(sims[0]!), strength(sims[3]!)]).toEqual([-50, -10]);
+    const gather = fake.forces.gather as ((alpha: number) => void) & { initialize: Call };
+    gather.initialize(...([sims] as never[]));
+    sims.forEach((sim) => Object.assign(sim, { x: 100 }));
+    gather(1);
+    expect(sims[0]!.vx).toBeCloseTo(-2.5);
+    expect(sims[3]!.vx).toBeCloseTo(-7.5);
   });
 
   it('flies to a new selection, and jumps when motion is reduced', () => {

@@ -12,7 +12,7 @@ import { Skeleton } from './skeleton';
 export type { Graph3DDisplay, Graph3DForces, Graph3DGroup } from './graph-3d.types';
 
 export interface Graph3DApi {
-  /** Shows the whole graph. */
+  /** Shows the whole graph, and again when a running layout ends: call it after a change of `nodes`. */
   fit: () => void;
   zoomIn: () => void;
   zoomOut: () => void;
