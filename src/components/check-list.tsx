@@ -5,7 +5,14 @@ import { cn } from '../lib/utils';
 import { Disclosure, DisclosureChevron } from './disclosure';
 import { StatusGlyph } from './status-glyph';
 
-import { CheckboxRow, glyphOf, summaryOf, type CheckStatus } from './check-list.parts';
+import {
+  CheckboxRow,
+  glyphOf,
+  statusOf,
+  StepMark,
+  summaryOf,
+  type CheckStatus,
+} from './check-list.parts';
 import { normalizeRowStatus } from './status-glyph.status';
 
 export type { CheckStatus } from './check-list.parts';
@@ -69,6 +76,8 @@ CheckList.displayName = 'CheckList';
 export interface CheckItemProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, 'value'> {
   label: React.ReactNode;
   status?: CheckStatus;
+  /** Number of a step in a list of steps: it shows until `status` is `ok` (default `pending`). */
+  step?: number;
   /** Right-aligned muted text: "fixed", "2 min 04 s", "41 of 41". */
   value?: React.ReactNode;
   /** With `onCheckedChange` the row is a 28 px checkbox row instead of a status row. */
@@ -84,7 +93,8 @@ export const CheckItem = React.forwardRef<HTMLLIElement, CheckItemProps>(
   (
     {
       label,
-      status = 'ok',
+      status: statusProp,
+      step,
       value,
       checked,
       onCheckedChange,
@@ -95,6 +105,7 @@ export const CheckItem = React.forwardRef<HTMLLIElement, CheckItemProps>(
     },
     ref
   ) => {
+    const status = statusOf(statusProp, step);
     const [open, setOpen] = React.useState(false);
     const id = React.useId();
     const hasDetail = children !== undefined && children !== null && children !== false;
@@ -117,7 +128,11 @@ export const CheckItem = React.forwardRef<HTMLLIElement, CheckItemProps>(
       );
     const head = (
       <>
-        <StatusGlyph {...glyphOf(status)} />
+        {step === undefined ? (
+          <StatusGlyph {...glyphOf(status)} />
+        ) : (
+          <StepMark step={step} status={status} />
+        )}
         <span
           className={cn('min-w-0 flex-1 truncate', status === 'skipped' && 'text-muted-foreground')}
         >
@@ -137,6 +152,9 @@ export const CheckItem = React.forwardRef<HTMLLIElement, CheckItemProps>(
         className={cn('min-w-0', className)}
         data-slot="check-item"
         data-status={normalizeRowStatus(status)}
+        aria-current={
+          step !== undefined && normalizeRowStatus(status) === 'running' ? 'step' : undefined
+        }
         {...props}
       >
         {hasDetail ? (
@@ -160,7 +178,10 @@ export const CheckItem = React.forwardRef<HTMLLIElement, CheckItemProps>(
           <Disclosure
             id={id}
             open={open}
-            className="px-3 pb-2.5 pl-[36px] text-xs text-muted-foreground wrap-anywhere"
+            className={cn(
+              'px-3 pb-2.5 text-xs text-muted-foreground wrap-anywhere',
+              step === undefined ? 'pl-[36px]' : 'pl-[38px]'
+            )}
           >
             {children}
           </Disclosure>

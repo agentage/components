@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { cn } from '../lib/utils';
 import { Checkbox } from './checkbox';
-import type { StatusGlyphProps } from './status-glyph';
+import { StatusGlyph, type StatusGlyphProps } from './status-glyph';
 import {
   checkSummary,
   normalizeRowStatus,
@@ -28,7 +28,51 @@ export const glyphOf = (status: CheckStatus): StatusGlyphProps => {
   return { ...ROW_STATUS_GLYPH[s], label: LABEL[s] };
 };
 
-type ItemShape = { status?: CheckStatus; checked?: boolean; onCheckedChange?: unknown };
+const STEP_LABEL: Record<RowStatus, string> = {
+  ok: 'done',
+  error: 'failed',
+  pending: 'not done',
+  running: 'current',
+  skipped: 'skipped',
+};
+
+const STEP_NUMBER: Record<'pending' | 'running' | 'skipped', string> = {
+  pending: 'border-muted-foreground text-muted-foreground',
+  running: 'border-primary bg-primary text-primary-foreground',
+  skipped: 'border-dashed border-muted-foreground text-muted-foreground',
+};
+
+/** A step's mark in one 16 px box: its number, or the glyph once it is done or failed. */
+export const StepMark = ({ step, status }: { step: number; status: CheckStatus }) => {
+  const s = normalizeRowStatus(status);
+  const label = `Step ${String(step)}, ${STEP_LABEL[s]}`;
+  if (s === 'ok' || s === 'error')
+    return <StatusGlyph {...ROW_STATUS_GLYPH[s]} size="md" label={label} />;
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      className={cn(
+        'grid size-4 shrink-0 place-items-center rounded-full border text-2xs font-semibold leading-none tabular-nums',
+        STEP_NUMBER[s]
+      )}
+      data-slot="check-item-step"
+    >
+      {step}
+    </span>
+  );
+};
+
+/** A numbered step is not done until its status says so. */
+export const statusOf = (status?: CheckStatus, step?: number): CheckStatus =>
+  status ?? (step === undefined ? 'ok' : 'pending');
+
+type ItemShape = {
+  status?: CheckStatus;
+  step?: number;
+  checked?: boolean;
+  onCheckedChange?: unknown;
+};
 
 const itemsOf = (children: React.ReactNode): ItemShape[] =>
   React.Children.toArray(children)
@@ -40,7 +84,7 @@ export const summaryOf = (children: React.ReactNode): string => {
   const items = itemsOf(children);
   if (items.some((i) => i.onCheckedChange !== undefined))
     return `${String(items.filter((i) => i.checked).length)} of ${String(items.length)}`;
-  return checkSummary(items.map((i) => i.status ?? 'ok'));
+  return checkSummary(items.map((i) => statusOf(i.status, i.step)));
 };
 
 export interface CheckboxRowProps {

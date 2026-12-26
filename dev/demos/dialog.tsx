@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Button,
   Card,
@@ -46,7 +46,34 @@ export const Example = () => {
   );
 };
 
-export const Variants = () => {
+const SecretDialog = () => {
+  const [open, setOpen] = useState(false);
+  const done = useRef<HTMLButtonElement>(null);
+  return (
+    <Block caption="dismissible={false} turns off Escape, the backdrop and the close button, so only your own button closes it. initialFocus sets the element that takes the focus.">
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Show token
+      </Button>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        dismissible={false}
+        initialFocus={done}
+        title="Copy your token"
+        description="You see this token only now."
+      >
+        Copy the token, then click Done to close this window.
+        <DialogFooter>
+          <Button ref={done} onClick={() => setOpen(false)}>
+            Done
+          </Button>
+        </DialogFooter>
+      </Dialog>
+    </Block>
+  );
+};
+
+const Confirms = () => {
   const [kind, setKind] = useState<'default' | 'destructive' | null>(null);
   return (
     <Block caption="With onConfirm it is a confirm dialog: Cancel and Confirm, focus on the safe action. The tone colours the confirm button.">
@@ -72,6 +99,13 @@ export const Variants = () => {
     </Block>
   );
 };
+
+export const Variants = () => (
+  <div className="space-y-5">
+    <Confirms />
+    <SecretDialog />
+  </div>
+);
 
 export const Sizes = () => {
   const [size, setSize] = useState<'sm' | 'md' | 'lg' | null>(null);

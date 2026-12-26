@@ -11,6 +11,9 @@ import {
 } from './table.resize';
 import { TABLE_CELL_BASE, TABLE_HEAD_BASE, TABLE_ROW_BASE } from './table.variants';
 
+export { TableGroupRow } from './table.group-row';
+export type { TableGroupRowProps } from './table.group-row';
+
 export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
   /** Show a drag handle on each head cell that has a `columnKey`. */
   resizable?: boolean;

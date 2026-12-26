@@ -5,6 +5,7 @@ import {
   TableBody,
   TableCaption,
   TableCell,
+  TableGroupRow,
   TableHead,
   TableHeader,
   TableRow,
@@ -107,14 +108,47 @@ export const States = () => (
   </div>
 );
 
+const GROUPS = [
+  { label: 'Own MCPs', note: 'built and run by agentage', names: ['Memory', 'Market'] },
+  { label: 'Connectors', note: 'outside services with your key', names: ['Firecrawl'] },
+];
+
 export const Composition = () => (
-  <Block caption="TableCaption describes the table for screen readers.">
-    <Table>
-      <TableCaption>Files shared with the team.</TableCaption>
-      <Head />
-      <Rows />
-    </Table>
-  </Block>
+  <div className="space-y-5">
+    <Block caption="TableCaption describes the table for screen readers.">
+      <Table>
+        <TableCaption>Files shared with the team.</TableCaption>
+        <Head />
+        <Rows />
+      </Table>
+    </Block>
+    <Block caption="TableGroupRow heads a group of rows: a label, a count and a note at the end.">
+      <Table aria-label="Sources">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Source</TableHead>
+            <TableHead className="text-right">State</TableHead>
+          </TableRow>
+        </TableHeader>
+        {GROUPS.map((group) => (
+          <TableBody key={group.label}>
+            <TableGroupRow
+              colSpan={2}
+              label={group.label}
+              count={group.names.length}
+              summary={group.note}
+            />
+            {group.names.map((name) => (
+              <TableRow key={name}>
+                <TableCell>{name}</TableCell>
+                <TableCell className="text-right text-muted-foreground">On</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        ))}
+      </Table>
+    </Block>
+  </div>
 );
 
 export const Variants = () => (

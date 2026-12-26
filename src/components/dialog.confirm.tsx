@@ -28,6 +28,8 @@ export const ConfirmDialog = ({
   tone = 'default',
   confirmText,
   pending = false,
+  dismissible = true,
+  initialFocus,
   children,
   className,
   ...props
@@ -60,13 +62,14 @@ export const ConfirmDialog = ({
       setBusy(false);
     }
   };
-  const { mounted, layer } = useDialogShell(dialogRef, open, close);
+  const { mounted, layer } = useDialogShell(dialogRef, open, dismissible ? close : undefined);
 
   // Fires after the trap's initial focus so the safe action stays the landing point.
   useEffect(() => {
-    if (open && mounted)
-      dialogRef.current?.querySelector<HTMLButtonElement>('[data-cancel]')?.focus();
-  }, [open, mounted]);
+    if (!open || !mounted) return;
+    const cancel = dialogRef.current?.querySelector<HTMLButtonElement>('[data-cancel]');
+    (initialFocus?.current ?? cancel)?.focus();
+  }, [open, mounted, initialFocus]);
 
   if (!open || !mounted) return null;
 
@@ -77,7 +80,7 @@ export const ConfirmDialog = ({
           className="fixed inset-0 z-[var(--z-overlay,50)] flex items-center justify-center p-4"
           data-slot="dialog"
         >
-          <DialogBackdrop layer={layer} onClick={close} />
+          <DialogBackdrop layer={layer} onClick={dismissible ? close : undefined} />
           <div
             ref={dialogRef}
             role="alertdialog"
@@ -94,7 +97,9 @@ export const ConfirmDialog = ({
               descriptionId={descId}
               description={description}
               close={
-                <DialogClose label="Close dialog" className="cursor-pointer" onClick={close} />
+                dismissible && (
+                  <DialogClose label="Close dialog" className="cursor-pointer" onClick={close} />
+                )
               }
             />
             {(children != null || confirmText != null) && (
