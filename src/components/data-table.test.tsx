@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DataTable, type DataTableColumn } from './data-table';
+import { DropdownMenuItem } from './dropdown-menu';
 
 interface Machine {
   name: string;
@@ -166,5 +167,98 @@ describe('DataTable', () => {
     const ref = { current: null } as React.RefObject<HTMLTableElement | null>;
     render(<DataTable columns={COLUMNS} rows={DATA} ref={ref} />);
     expect(ref.current?.tagName).toBe('TABLE');
+  });
+});
+
+describe('DataTable row click', () => {
+  afterEach(() => window.getSelection()?.removeAllRanges());
+
+  const row = (name: string): HTMLTableRowElement =>
+    screen.getByRole('button', { name }).closest('tr') as HTMLTableRowElement;
+  const cell = (name: string, index: number): HTMLTableCellElement =>
+    row(name).querySelectorAll('td')[index];
+  // The deepest element of a cell is the box that holds its text.
+  const text = (node: Element): Element => {
+    let el = node;
+    while (el.firstElementChild) el = el.firstElementChild;
+    return el;
+  };
+  const PING: DataTableColumn<Machine>[] = [
+    ...COLUMNS.slice(0, 3),
+    { key: 'status', header: 'Status', cell: (m) => <button type="button">Ping {m.name}</button> },
+  ];
+
+  it('opens once from a click on the text of another cell', () => {
+    const onRowClick = vi.fn();
+    render(<DataTable columns={COLUMNS} rows={DATA} onRowClick={onRowClick} />);
+    const tr = row('Alpha');
+    expect(tr.className).toContain('cursor-pointer');
+    expect(tr.getAttribute('role')).toBeNull();
+    expect(tr.hasAttribute('tabindex')).toBe(false);
+    fireEvent.click(text(cell('Alpha', 1)));
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+    expect(onRowClick).toHaveBeenCalledWith(DATA[1]);
+  });
+
+  it('opens once from a click on the button of the first cell', () => {
+    const onRowClick = vi.fn();
+    render(<DataTable columns={COLUMNS} rows={DATA} onRowClick={onRowClick} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Alpha' }));
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+    expect(onRowClick).toHaveBeenCalledWith(DATA[1]);
+  });
+
+  it('does not open from a click on a control of the row or of its menu', () => {
+    const onRowClick = vi.fn();
+    render(
+      <DataTable
+        columns={PING}
+        rows={DATA}
+        onRowClick={onRowClick}
+        rowActions={(m) => <button type="button">Actions for {m.name}</button>}
+        rowMenu={() => <DropdownMenuItem>Refresh now</DropdownMenuItem>}
+        rowMenuLabel={(m) => `More for ${m.name}`}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Ping Alpha' }));
+    const actions = screen.getByRole('button', { name: 'Actions for Alpha' });
+    fireEvent.click(actions);
+    fireEvent.click(actions.closest('td') as HTMLElement);
+    fireEvent.click(screen.getByRole('button', { name: 'More for Alpha' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Refresh now' }));
+    expect(onRowClick).not.toHaveBeenCalled();
+  });
+
+  it('does not open while text of the row is selected, and opens once it is not', () => {
+    const onRowClick = vi.fn();
+    render(<DataTable columns={COLUMNS} rows={DATA} onRowClick={onRowClick} />);
+    const members = cell('Alpha', 1);
+    window.getSelection()?.selectAllChildren(members);
+    expect(window.getSelection()?.isCollapsed).toBe(false);
+    fireEvent.click(text(members));
+    expect(onRowClick).not.toHaveBeenCalled();
+    window.getSelection()?.removeAllRanges();
+    fireEvent.click(text(members));
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens while the selected text lies in another row', () => {
+    const onRowClick = vi.fn();
+    render(<DataTable columns={COLUMNS} rows={DATA} onRowClick={onRowClick} />);
+    window.getSelection()?.selectAllChildren(cell('beta', 1));
+    fireEvent.click(text(cell('Alpha', 1)));
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+    expect(onRowClick).toHaveBeenCalledWith(DATA[1]);
+  });
+
+  it('gives the activator no layer over the row and a plain row no pointer', () => {
+    const onRowClick = vi.fn();
+    const { rerender } = render(<DataTable columns={COLUMNS} rows={DATA} />);
+    const plain = document.querySelector('[data-slot="data-table-row"]');
+    expect(plain?.className).not.toContain('cursor-pointer');
+    rerender(<DataTable columns={COLUMNS} rows={DATA} onRowClick={onRowClick} />);
+    const activator = screen.getByRole('button', { name: 'Alpha' });
+    expect(activator.className).not.toContain('after:');
+    expect(activator.closest('td')).toBe(row('Alpha').querySelector('td'));
   });
 });

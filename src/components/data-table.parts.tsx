@@ -85,7 +85,27 @@ export const DataTableHeadCell = ({
   </TableHead>
 );
 
-const STRETCHED = 'after:absolute after:inset-0 focus-ring';
+const INNER_CONTROL =
+  'a,button,input,select,textarea,label,[role=switch],[tabindex],[data-slot="data-table-actions"]';
+
+/**
+ * Opens a row from a click anywhere on it. A control inside the row keeps its own click, a menu
+ * in a portal sends its React events to the row (its target lies outside the row), and a click
+ * that ends a text selection of the row does not open. The click made here comes back with the
+ * activator as its target, a control inside the row, so it stops there.
+ */
+export const openRowOnClick = (event: React.MouseEvent<HTMLTableRowElement>): void => {
+  if (event.defaultPrevented) return;
+  const row = event.currentTarget;
+  const target = event.target;
+  if (!(target instanceof Element) || !row.contains(target)) return;
+  const control = target.closest(INNER_CONTROL);
+  if (control && row.contains(control)) return;
+  const selection = window.getSelection();
+  const anchor = selection?.anchorNode;
+  if (selection && !selection.isCollapsed && anchor && row.contains(anchor)) return;
+  row.querySelector<HTMLElement>('[data-slot="data-table-activator"]')?.click();
+};
 
 export interface RowActivatorProps {
   href?: string;
@@ -93,13 +113,17 @@ export interface RowActivatorProps {
   children?: React.ReactNode;
 }
 
-/** Stretched link/button: one real control per row, actions stay clickable above it (z-10). */
+/**
+ * Button or link in the first cell: the one control for the keyboard and a screen reader. It does
+ * not stretch over the row, so the text of the other cells can be selected; a click anywhere on
+ * the row opens it through `openRowOnClick`.
+ */
 export const RowActivator = ({ href, onClick, children }: RowActivatorProps): React.JSX.Element =>
   href === undefined ? (
     <button
       type="button"
       onClick={onClick}
-      className={cn(STRETCHED, 'min-w-0 text-left')}
+      className="focus-ring min-w-0 text-left"
       data-slot="data-table-activator"
     >
       {children}
@@ -108,7 +132,7 @@ export const RowActivator = ({ href, onClick, children }: RowActivatorProps): Re
     <a
       href={href}
       onClick={onClick}
-      className={cn(STRETCHED, 'block min-w-0')}
+      className="focus-ring block min-w-0"
       data-slot="data-table-activator"
     >
       {children}

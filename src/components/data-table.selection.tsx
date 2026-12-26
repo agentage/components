@@ -67,7 +67,7 @@ export interface SelectBoxProps {
   onToggle: (range: boolean) => void;
 }
 
-/** 13 px checkbox of the select column; lifted above the stretched row activator. */
+/** 13 px checkbox of the select column; a click on it never opens the row. */
 export const SelectBox = ({ checked, indeterminate, label, onToggle }: SelectBoxProps) => {
   const shift = React.useRef(false);
   return (
