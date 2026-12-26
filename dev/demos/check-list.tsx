@@ -79,3 +79,17 @@ export const States = () => (
     </CheckList>
   </Block>
 );
+
+export const Composition = () => (
+  <Block
+    caption="step numbers a list of steps: the number shows until status is ok, and running marks the current step."
+    className="max-w-xl"
+  >
+    <CheckList role="group" aria-label="Setup steps">
+      <CheckItem step={1} status="ok" label="Pick your client" />
+      <CheckItem step={2} status="running" label="Make a token" />
+      <CheckItem step={3} label="Add the config to your client" />
+      <CheckItem step={4} label="Your client makes its first call" />
+    </CheckList>
+  </Block>
+);

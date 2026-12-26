@@ -28,6 +28,16 @@ export const useDialogShell = (
   return { mounted, layer };
 };
 
+/** Moves focus to `target` on open. Call it after `useDialogShell`, so it wins over the trap. */
+export const useInitialFocus = (
+  target: React.RefObject<HTMLElement | null> | undefined,
+  active: boolean
+): void => {
+  React.useEffect(() => {
+    if (active) target?.current?.focus();
+  }, [target, active]);
+};
+
 /** Renders into document.body. */
 export const DialogPortal = ({ children }: { children: React.ReactNode }) =>
   createPortal(children, document.body);

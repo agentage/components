@@ -47,6 +47,7 @@ export const LISTS: CategoryEntry = {
         'TableRow',
         'TableHead',
         'TableCell',
+        'TableGroupRow',
         'TableCaption',
         'Pagination',
       ],

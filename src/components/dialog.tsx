@@ -32,6 +32,10 @@ export interface DialogProps extends Omit<
   pending?: boolean;
   /** Width: sm 440 px, md 560 px (default), lg 800 px; xl is the 1020 x 800 px app settings box. */
   size?: DialogSize;
+  /** `false` turns off Escape, the backdrop and the close button. Default `true`. */
+  dismissible?: boolean;
+  /** Element that takes the focus on open, in place of the default. */
+  initialFocus?: React.RefObject<HTMLElement | null>;
   children?: ReactNode;
 }
 

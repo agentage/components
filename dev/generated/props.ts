@@ -432,8 +432,16 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       name: 'status',
       type: 'CheckStatus | undefined',
       required: false,
-      defaultValue: "'ok'",
+      defaultValue: null,
       description: '',
+    },
+    {
+      name: 'step',
+      type: 'number | undefined',
+      required: false,
+      defaultValue: null,
+      description:
+        'Number of a step in a list of steps: it shows until `status` is `ok` (default `pending`).',
     },
     {
       name: 'value',
@@ -1183,6 +1191,20 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: '',
     },
     {
+      name: 'dismissible',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: null,
+      description: '`false` turns off Escape, the backdrop and the close button. Default `true`.',
+    },
+    {
+      name: 'initialFocus',
+      type: 'RefObject<HTMLElement | null> | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'Element that takes the focus on open, in place of the default.',
+    },
+    {
       name: 'onConfirm',
       type: '(() => void | Promise<unknown>) | undefined',
       required: false,
@@ -1231,6 +1253,13 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: '',
     },
     {
+      name: 'dismissible',
+      type: 'boolean | undefined',
+      required: false,
+      defaultValue: 'true',
+      description: '`false` turns off Escape, the backdrop and the close button. Default `true`.',
+    },
+    {
       name: 'draggable',
       type: 'boolean | undefined',
       required: false,
@@ -1244,6 +1273,13 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       defaultValue: null,
       description:
         'The body has no padding and does not scroll, for a full-bleed layout that scrolls its own panes.',
+    },
+    {
+      name: 'initialFocus',
+      type: 'RefObject<HTMLElement | null> | undefined',
+      required: false,
+      defaultValue: null,
+      description: 'Element that takes the focus on open, in place of the default.',
     },
     {
       name: 'resizable',
@@ -3940,6 +3976,30 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       description: 'For text on more than one line: it wraps and keeps space from the row rules.',
     },
   ],
+  TableGroupRow: [
+    {
+      name: 'colSpan',
+      type: 'number',
+      required: true,
+      defaultValue: null,
+      description: 'Number of columns of the table.',
+    },
+    { name: 'label', type: 'ReactNode', required: true, defaultValue: null, description: '' },
+    {
+      name: 'count',
+      type: 'ReactNode',
+      required: false,
+      defaultValue: null,
+      description: 'Quiet number after the label.',
+    },
+    {
+      name: 'summary',
+      type: 'ReactNode',
+      required: false,
+      defaultValue: null,
+      description: 'Muted note at the right end.',
+    },
+  ],
   TableHead: [
     {
       name: 'columnKey',
@@ -4930,6 +4990,8 @@ export const EXPORT_SUBPATH: Record<string, string> = {
   TableCaption: './table',
   TableCell: './table',
   TableFooter: './table',
+  TableGroupRow: '.',
+  TableGroupRowProps: '.',
   TableHead: './table',
   TableHeadProps: './table',
   TableHeader: './table',

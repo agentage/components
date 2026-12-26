@@ -182,11 +182,12 @@ export {
   TableCaption,
   TableCell,
   TableFooter,
+  TableGroupRow,
   TableHead,
   TableHeader,
   TableRow,
 } from './table';
-export type { TableHeadProps, TableProps } from './table';
+export type { TableGroupRowProps, TableHeadProps, TableProps } from './table';
 export { Truncate } from './truncate';
 export type { TruncateProps } from './truncate';
 export { activeFilterCount, applyListControls, EMPTY_LIST_CONTROLS } from '../lib/list-controls';

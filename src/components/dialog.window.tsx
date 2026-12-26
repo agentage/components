@@ -9,6 +9,7 @@ import {
   DialogPortal,
   DialogTitleBar,
   useDialogShell,
+  useInitialFocus,
 } from './dialog-shell';
 import { DialogHandles } from './dialog.handles';
 import { useDialogRect } from './dialog.rect';
@@ -30,6 +31,10 @@ export interface DialogWindowProps extends Omit<
   draggable?: boolean;
   /** Resize it by the edges and corners; Alt+Shift+arrows from the keyboard. */
   resizable?: boolean;
+  /** `false` turns off Escape, the backdrop and the close button. Default `true`. */
+  dismissible?: boolean;
+  /** Element that takes the focus on open, in place of the default. */
+  initialFocus?: React.RefObject<HTMLElement | null>;
   children?: ReactNode;
 }
 
@@ -43,6 +48,8 @@ export const DialogWindow = ({
   draggable,
   resizable,
   flush,
+  dismissible = true,
+  initialFocus,
   children,
   className,
   style,
@@ -53,7 +60,8 @@ export const DialogWindow = ({
   const instanceId = useId();
   const titleId = `${instanceId}-title`;
   const descId = `${instanceId}-desc`;
-  const { mounted, layer } = useDialogShell(panelRef, open, onClose);
+  const { mounted, layer } = useDialogShell(panelRef, open, dismissible ? onClose : undefined);
+  useInitialFocus(initialFocus, open && mounted);
   const { rect, begin } = useDialogRect(panelRef, open && mounted, { draggable, resizable });
   const free = rect && {
     position: 'fixed' as const,
@@ -73,7 +81,7 @@ export const DialogWindow = ({
           className="fixed inset-0 z-[var(--z-overlay,50)] flex items-center justify-center p-4"
           data-slot="dialog"
         >
-          <DialogBackdrop layer={layer} onClick={onClose} />
+          <DialogBackdrop layer={layer} onClick={dismissible ? onClose : undefined} />
           <div
             ref={panelRef}
             role="dialog"
@@ -97,7 +105,13 @@ export const DialogWindow = ({
                 descriptionId={descId}
                 description={description}
                 close={
-                  <DialogClose label="Close dialog" className="cursor-pointer" onClick={onClose} />
+                  dismissible && (
+                    <DialogClose
+                      label="Close dialog"
+                      className="cursor-pointer"
+                      onClick={onClose}
+                    />
+                  )
                 }
               />
             </div>
