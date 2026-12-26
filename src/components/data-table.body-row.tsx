@@ -5,7 +5,7 @@ import type * as React from 'react';
 import type { SortableValue } from '../lib/table-sort';
 import { cn } from '../lib/utils';
 import { type DataTableDensity, isDense } from './data-table.group';
-import { RowActivator } from './data-table.parts';
+import { openRowOnClick, RowActivator } from './data-table.parts';
 import { Disclosure } from './disclosure';
 import { SelectBox, type SelectionState } from './data-table.selection';
 import { RowMenu } from './data-table.menu';
@@ -38,10 +38,6 @@ const fieldValue = <T,>(row: T, key: string): SortableValue =>
 
 const renderValue = (value: SortableValue): React.ReactNode =>
   value === null || value === undefined ? null : String(value);
-
-// Controls in other cells sit above the stretched row activator.
-const LIFT =
-  '[&_:is(a,button,input,select,textarea,[role=switch],[tabindex])]:relative [&_:is(a,button,input,select,textarea,[role=switch],[tabindex])]:z-10';
 
 interface RowProps<T> extends BodyOptions<T> {
   row: T;
@@ -85,7 +81,12 @@ export const BodyRow = <T,>({ row, rowId, shut, ...o }: RowProps<T>): React.JSX.
 
   return (
     <TableRow
-      className={dataTableRowVariants({ dense, interactive, shut, current: single && picked })}
+      className={cn(
+        dataTableRowVariants({ dense, interactive, shut, current: single && picked }),
+        interactive && 'cursor-pointer'
+      )}
+      onClick={interactive ? openRowOnClick : undefined}
+      onAuxClick={interactive ? openRowOnClick : undefined}
       data-slot="data-table-row"
       data-state={
         o.isRowSelected?.(row) || (sel?.mode === 'multi' && picked) ? 'selected' : undefined
@@ -110,7 +111,7 @@ export const BodyRow = <T,>({ row, rowId, shut, ...o }: RowProps<T>): React.JSX.
         return (
           <TableCell
             key={column.key}
-            className={cn(cellClass(column), !activator && interactive && LIFT)}
+            className={cellClass(column)}
             data-col={column.key}
             data-slot="data-table-cell"
           >
