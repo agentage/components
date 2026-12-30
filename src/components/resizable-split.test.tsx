@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   ResizableSplit,
   resizableSplitCollapsedVar,
@@ -37,11 +37,6 @@ const mockRect = (): void => {
 
 const handle = (): HTMLElement => screen.getByRole('separator');
 const root = (): HTMLElement => document.documentElement;
-
-// jsdom throws on capture for a synthetic pointer id; a browser always has an active one.
-beforeEach(() => {
-  vi.spyOn(Element.prototype, 'setPointerCapture').mockImplementation(() => undefined);
-});
 
 afterEach(() => {
   window.localStorage.clear();
@@ -121,7 +116,7 @@ describe('ResizableSplit', () => {
       y: 0,
       toJSON: () => ({}),
     });
-    fireEvent.pointerDown(handle(), { clientX: 250 });
+    fireEvent.pointerDown(handle(), { pointerId: 1, clientX: 250 });
     fireEvent.pointerMove(handle(), { clientX: 310 });
     expect(handle().getAttribute('aria-valuenow')).toBe('300');
     fireEvent.pointerMove(handle(), { clientX: 900 });
@@ -159,7 +154,7 @@ describe('ResizableSplit', () => {
   it('keeps the grab offset while dragging', () => {
     renderSplit();
     mockRect();
-    fireEvent.pointerDown(handle(), { clientX: 255 });
+    fireEvent.pointerDown(handle(), { pointerId: 1, clientX: 255 });
     fireEvent.pointerMove(handle(), { clientX: 255 });
     expect(handle().getAttribute('aria-valuenow')).toBe('240');
     fireEvent.pointerMove(handle(), { clientX: 315 });
@@ -181,7 +176,7 @@ describe('ResizableSplit', () => {
     fireEvent.keyDown(handle(), { key: 'ArrowRight' });
     expect(handle().getAttribute('aria-valuenow')).toBe('224');
     mockRect();
-    fireEvent.pointerDown(handle(), { clientX: 786 });
+    fireEvent.pointerDown(handle(), { pointerId: 1, clientX: 786 });
     fireEvent.pointerMove(handle(), { clientX: 726 });
     expect(handle().getAttribute('aria-valuenow')).toBe('284');
   });
@@ -258,7 +253,7 @@ describe('ResizableSplit vertical', () => {
   it('drags by clientY from the bottom edge', () => {
     renderVertical();
     mockRect();
-    fireEvent.pointerDown(handle(), { clientY: 160 });
+    fireEvent.pointerDown(handle(), { pointerId: 1, clientY: 160 });
     fireEvent.pointerMove(handle(), { clientY: 100 });
     expect(handle().getAttribute('aria-valuenow')).toBe('300');
   });
