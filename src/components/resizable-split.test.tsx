@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   ResizableSplit,
   resizableSplitCollapsedVar,
@@ -37,6 +37,11 @@ const mockRect = (): void => {
 
 const handle = (): HTMLElement => screen.getByRole('separator');
 const root = (): HTMLElement => document.documentElement;
+
+// jsdom throws on capture for a synthetic pointer id; a browser always has an active one.
+beforeEach(() => {
+  vi.spyOn(Element.prototype, 'setPointerCapture').mockImplementation(() => undefined);
+});
 
 afterEach(() => {
   window.localStorage.clear();
