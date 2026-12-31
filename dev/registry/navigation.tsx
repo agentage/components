@@ -119,7 +119,7 @@ export const NAVIGATION: CategoryEntry = {
       slug: 'page',
       name: 'Page',
       description:
-        'The main area of an app: a scroll box with the standard padding, an optional max width and a heading slot.',
+        'The main area of an app: the standard padding, a scroll box or a fill layout, an optional max width and a heading slot.',
       exports: ['Page'],
       parts: [],
       demos: sections(Page),
