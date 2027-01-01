@@ -2,6 +2,7 @@
 
 import { Count } from './count';
 import { DisclosureChevron } from './disclosure';
+import { INSET_ICON_BUTTON } from './control.variants';
 import { GroupHeader } from './group-header';
 import { IconButton } from './icon-button';
 import type { BoardGroup } from './data-view.board';
@@ -77,6 +78,7 @@ export const BoardColumnHead = ({
         onAdd && (
           <IconButton
             size="sm"
+            className={INSET_ICON_BUTTON}
             icon={<Plus />}
             label={`Add to ${label}`}
             onClick={() => onAdd(column.key)}

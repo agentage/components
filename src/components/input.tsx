@@ -8,14 +8,19 @@ const state = {
   disabled: { true: 'opacity-50 cursor-not-allowed', false: '' },
 };
 
+const MONO_TEXT = [
+  { mono: true, size: 'md' as const, class: 'text-ui' },
+  { mono: true, size: 'sm' as const, class: 'text-xs' },
+];
+
 export const inputVariants = cva([fieldVariants({ size: null }), 'focus:bg-background'], {
   variants: {
-    /** md 30 px (default), sm 28 px at 12 px. */
+    /** md 32 px at 14 px (default), sm 28 px at 13 px; mono text is one step smaller. */
     size: { sm: fieldVariants({ size: 'sm' }), md: fieldVariants({ size: 'md' }) },
     mono: { true: 'font-mono', false: '' },
     ...state,
   },
-  compoundVariants: [{ mono: true, size: 'md', class: 'text-xs' }],
+  compoundVariants: MONO_TEXT,
   defaultVariants: { size: 'md', mono: false, error: false, disabled: false },
 });
 
@@ -24,13 +29,14 @@ export const textareaVariants = cva(
   {
     variants: {
       size: {
-        sm: 'px-2 py-1 text-xs leading-normal',
-        md: 'px-2.5 py-1.5 text-ui leading-normal',
+        sm: 'px-2 py-1 text-ui leading-normal',
+        md: 'px-2.5 py-1.5 text-sm leading-normal',
       },
-      mono: { true: 'font-mono text-xs leading-relaxed', false: '' },
+      mono: { true: 'font-mono leading-relaxed', false: '' },
       autoGrow: { true: '[field-sizing:content]', false: '' },
       ...state,
     },
+    compoundVariants: MONO_TEXT,
     defaultVariants: { size: 'md', mono: false, autoGrow: false, error: false, disabled: false },
   }
 );
@@ -39,7 +45,7 @@ type FieldSize = NonNullable<VariantProps<typeof inputVariants>['size']>;
 
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   error?: boolean;
-  /** 'sm' | 'md' sets the height (md 30 px, default); a number is the native visible character width. */
+  /** 'sm' | 'md' sets the height (md 32 px, default); a number is the native visible character width. */
   size?: FieldSize | number;
   /** Monospace text for ids, paths and keys. */
   mono?: boolean;

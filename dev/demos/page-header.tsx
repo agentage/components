@@ -29,7 +29,7 @@ const Bar = ({ children }: { children: React.ReactNode }) => (
 );
 
 export const Example = () => (
-  <Block caption="The default bar is 48 px tall: an icon box, a title, a muted subtitle and 28 px actions.">
+  <Block caption="The default bar is 48 px tall: an icon box, a title, a muted subtitle and 32 px actions.">
     <Bar>
       <PageHeader
         icon={<ServerIcon />}

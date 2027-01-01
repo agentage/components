@@ -116,10 +116,10 @@ describe('ToggleGroup class strings', () => {
     expect(root.style.gridTemplateColumns).toBe('repeat(7, minmax(0px, 1fr))');
   });
 
-  it('renders 28 px buttons: solid when selected, bordered when not', () => {
+  it('renders 32 px buttons: solid when selected, bordered when not', () => {
     render(<ToggleGroup value="a" onValueChange={() => {}} options={two} />);
     const buttons = screen.getAllByRole('radio');
-    expect(buttons[0].className).toContain('h-7');
+    expect(buttons[0].className).toContain('h-8');
     expect(buttons[0].className).toContain('bg-primary text-primary-foreground');
     expect(buttons[1].className).toContain('border border-border');
   });

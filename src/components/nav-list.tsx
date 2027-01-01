@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '../lib/utils';
+import { INSET_ICON_BUTTON, INSET_SLOT } from './control.variants';
 import { DisclosureChevron } from './disclosure';
 import { IconButton } from './icon-button';
 import { navListKeyDown } from './nav-list.keys';
@@ -54,7 +55,7 @@ export interface NavItemProps extends React.AnchorHTMLAttributes<HTMLAnchorEleme
   icon?: React.ReactNode;
   /** Right-aligned meta text, count, state dot or pill. */
   trailing?: React.ReactNode;
-  /** A control shown only on hover or focus, for example a small IconButton or a menu. */
+  /** A control shown only on hover or focus, for example an IconButton (24 px here) or a menu. */
   action?: React.ReactNode;
   /** Nesting depth, 0 for top-level rows; 14 px a level. */
   depth?: number;
@@ -74,7 +75,10 @@ const ExpandButton = ({ expanded, name, onToggle }: ExpandButtonProps) => (
     label={`${expanded ? 'Hide' : 'Show'} ${name} items`}
     aria-expanded={expanded}
     icon={<DisclosureChevron open={expanded} className="size-3.5 text-current" />}
-    className="relative z-10 aria-expanded:bg-transparent hover:aria-expanded:bg-accent"
+    className={cn(
+      INSET_ICON_BUTTON,
+      'relative z-10 aria-expanded:bg-transparent hover:aria-expanded:bg-accent'
+    )}
     onClick={onToggle}
   />
 );
@@ -98,7 +102,9 @@ const ActionSlot = ({ trailing, action }: Pick<NavItemProps, 'trailing' | 'actio
         {trailing}
       </span>
     )}
-    <span className={cn(navItemActionVariants(), 'col-start-1 row-start-1')}>{action}</span>
+    <span className={cn(navItemActionVariants(), INSET_SLOT, 'col-start-1 row-start-1')}>
+      {action}
+    </span>
   </span>
 );
 const SWAP_OUT =

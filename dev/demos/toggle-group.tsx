@@ -30,7 +30,7 @@ export const Variants = () => {
   const [range, setRange] = useState('7d');
   return (
     <div className="space-y-5">
-      <Block caption="The segmented variant is one joined 28 px control; the selected option gets an accent ring.">
+      <Block caption="The segmented variant is one joined 32 px control; the selected option gets an accent ring.">
         <ToggleGroup
           variant="segmented"
           aria-label="Range"

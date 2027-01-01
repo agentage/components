@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { PageHeader } from './page-header';
 
 const expectBase = (el: HTMLElement): void => {
-  for (const c of ['h-7', 'rounded-md', 'text-ui', 'focus-ring', 'disabled:opacity-50']) {
+  for (const c of ['h-8', 'rounded-md', 'text-sm', 'focus-ring', 'disabled:opacity-50']) {
     expect(el.className).toContain(c);
   }
 };

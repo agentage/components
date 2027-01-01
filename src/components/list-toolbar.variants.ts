@@ -9,20 +9,20 @@ export const listToolbarVariants = cva(
 
 export const toolbarSearchVariants = cva([
   fieldVariants(),
-  'h-7 w-auto min-w-[72px] max-w-[340px] flex-[1_1_160px] bg-card text-foreground',
+  'w-auto min-w-[72px] max-w-[340px] flex-[1_1_160px] bg-card text-foreground',
   '[&::-webkit-search-cancel-button]:hidden',
 ]);
 
-/** 28 px bordered text button, for example Filter. */
+/** 32 px bordered text button, for example Filter. */
 export const toolbarButtonVariants = cva([
   controlVariants(),
   'border border-border font-medium text-foreground transition-colors duration-fast hover:bg-accent aria-expanded:bg-accent focus-ring',
 ]);
 
-/** 28 px square icon button, for example Display options. */
+/** 32 px square icon button, for example Display options. */
 export const toolbarIconButtonVariants = cva([
   controlVariants(),
-  'w-7 px-0 text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground focus-ring',
+  'w-8 px-0 text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground focus-ring',
 ]);
 
 /** Chips row: scrolls without a scrollbar, fades its right edge while it overflows; folds with the search (the Filter badge keeps the count). */

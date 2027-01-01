@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 
 export const descriptionListVariants = cva('m-0 grid gap-x-3 gap-y-2.5 text-ui', {
   variants: {
-    /** `editable`: rows of Property editors, centred on their 24 px value buttons. */
+    /** `editable`: rows of Property editors, centred on their 28 px value buttons. */
     variant: {
       default: '',
       editable: 'items-center gap-y-1.5',

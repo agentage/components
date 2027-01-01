@@ -13,7 +13,7 @@ const Frame = ({ children }: { children: React.ReactNode }) => (
 export const Example = () => {
   const [q, setQ] = useState('');
   return (
-    <Block caption="A leading icon, the input and a trailing slot in one 30 px bordered row; the ring wraps the whole field. Escape clears it.">
+    <Block caption="A leading icon, the input and a trailing slot in one 32 px bordered row; the ring wraps the whole field. Escape clears it.">
       <Frame>
         <SearchField
           placeholder="Filter files"
@@ -35,7 +35,7 @@ export const Example = () => {
 };
 
 export const Sizes = () => (
-  <Block caption="md 30 px (default) for panes; sm 28 px for headers and toolbars, the same height as a button.">
+  <Block caption="md is 32 px (default) and sm is 28 px, the same height as a button of that size.">
     <Frame>
       <SearchField size="md" placeholder="Medium search" />
       <SearchField size="sm" placeholder="Small search" />

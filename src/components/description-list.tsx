@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { type VariantProps } from 'class-variance-authority';
 import { cn } from '../lib/utils';
+import { INSET_ICON_BUTTON } from './control.variants';
 import { CopyButton } from './copy-button';
 
 import { DESCRIPTION_LIST_INLINE, descriptionListVariants } from './description-list.variants';
@@ -147,7 +148,10 @@ export const DescriptionDetail = React.forwardRef<HTMLElement, DescriptionDetail
             iconOnly
             variant="ghost"
             label="Copy"
-            className="-my-0.5 shrink-0 opacity-0 transition-opacity group-hover/dd:opacity-100 focus-visible:opacity-100 data-[copied]:opacity-100"
+            className={cn(
+              INSET_ICON_BUTTON,
+              '-my-0.5 shrink-0 opacity-0 transition-opacity group-hover/dd:opacity-100 focus-visible:opacity-100 data-[copied]:opacity-100'
+            )}
           />
         )}
       </dd>

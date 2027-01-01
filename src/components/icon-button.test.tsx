@@ -46,17 +46,17 @@ describe('IconButton', () => {
 
 describe('IconButton sizes and states', () => {
   it.each([
-    ['sm', 'size-6'],
-    ['md', 'size-7'],
+    ['sm', 'size-7'],
+    ['md', 'size-8'],
   ] as const)('renders size %s as %s', (size, cls) => {
     render(<IconButton icon={<Icon />} label="Refresh" size={size} onClick={vi.fn()} />);
     expect(screen.getByRole('button').className).toContain(cls);
   });
 
-  it('defaults to 28 px with the row radius and a pointer cursor', () => {
+  it('defaults to 32 px with the row radius and a pointer cursor', () => {
     render(<IconButton icon={<Icon />} label="Refresh" className="mt-4" onClick={vi.fn()} />);
     const cls = screen.getByRole('button').className;
-    expect(cls).toContain('size-7');
+    expect(cls).toContain('size-8');
     expect(cls).toContain('rounded-row');
     expect(cls).toContain('cursor-pointer');
     expect(cls.endsWith('mt-4')).toBe(true);

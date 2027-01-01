@@ -22,7 +22,7 @@ export const Variants = () => (
 );
 
 export const Sizes = () => (
-  <Block caption="Default is sm 24 px; pass size md for 28 px, or iconOnly for a 24 px square.">
+  <Block caption="Default is sm 28 px; pass size md for 32 px, or iconOnly for a 28 px square.">
     <Row>
       <CopyButton text="example" />
       <CopyButton text="example" size="md" />

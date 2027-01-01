@@ -3,7 +3,7 @@ import { cn } from '../lib/utils';
 
 export type KbdProps = React.HTMLAttributes<HTMLElement>;
 
-/** The one key cap: 20 px high, 11 px mono. It fits a 28 px and a 24 px button unchanged. */
+/** The one key cap: 20 px high, 11 px mono. It fits a 32 px and a 28 px button unchanged. */
 export const Kbd = React.forwardRef<HTMLElement, KbdProps>(({ className, ...props }, ref) => (
   <kbd
     ref={ref}

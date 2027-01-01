@@ -4,7 +4,7 @@ import { Button, Input, Textarea } from '../../src';
 import { Block } from '../components/demo';
 
 export const Example = () => (
-  <Block caption="A text field at the default md size, 30 px tall.">
+  <Block caption="A text field at the default md size, 32 px tall.">
     <Input aria-label="Name" placeholder="Enter a name" className="max-w-xs" />
   </Block>
 );
@@ -47,10 +47,10 @@ export const Variants = () => {
 
 export const Sizes = () => (
   <div className="max-w-md space-y-5">
-    <Block caption="Size md is 30 px tall and the default.">
+    <Block caption="Size md is 32 px tall and the default.">
       <Input size="md" aria-label="Medium input" placeholder="Medium" />
     </Block>
-    <Block caption="Size sm is 28 px tall at 12 px, for dense toolbars and rows.">
+    <Block caption="Size sm is 28 px tall at 13 px, for dense toolbars and rows.">
       <Input size="sm" aria-label="Small input" placeholder="Small" />
     </Block>
     <Block caption="Textareas follow the same two sizes.">

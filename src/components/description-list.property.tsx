@@ -20,15 +20,15 @@ export interface PropertyProps {
 /** One row of `<DescriptionList variant="editable">`: the label and its editor or read-only value. */
 export const Property = ({ label, children, className }: PropertyProps): React.JSX.Element => (
   <PropertyContext.Provider value={{ label }}>
-    <DescriptionTerm className="leading-6">{label}</DescriptionTerm>
-    <DescriptionDetail className={cn('flex min-h-6 min-w-0 items-center', className)}>
+    <DescriptionTerm className="leading-7">{label}</DescriptionTerm>
+    <DescriptionDetail className={cn('flex min-h-7 min-w-0 items-center', className)}>
       {children}
     </DescriptionDetail>
   </PropertyContext.Provider>
 );
 
 export const propertyValueClass = cn(
-  '-mx-1.5 inline-flex h-6 min-w-0 max-w-[calc(100%+12px)] items-center gap-1.5 rounded-md px-1.5 text-left text-ui text-foreground transition-colors',
+  '-mx-1.5 inline-flex h-7 min-w-0 max-w-[calc(100%+12px)] items-center gap-1.5 rounded-md px-1.5 text-left text-ui text-foreground transition-colors',
   'hover:bg-accent aria-expanded:bg-accent focus-ring',
   'disabled:pointer-events-none [&_svg]:shrink-0',
   'hover:on-accent aria-expanded:on-accent'
@@ -39,7 +39,7 @@ export interface PropertyValueProps extends React.ButtonHTMLAttributes<HTMLButto
   valueText: string;
 }
 
-/** 24 px value button (padding 0 6, radius 6) with a negative inset, so text lines up. */
+/** 28 px value button (padding 0 6, radius 6) with a negative inset, so text lines up. */
 export const PropertyValue = React.forwardRef<HTMLButtonElement, PropertyValueProps>(
   ({ valueText, className, children, ...props }, ref) => {
     const label = usePropertyLabel();

@@ -3,27 +3,27 @@ import { describe, expect, it } from 'vitest';
 import { Input, Textarea } from './input';
 
 describe('Input', () => {
-  it('defaults to the dense 30 px md size', () => {
+  it('defaults to the 32 px md size', () => {
     render(<Input placeholder="Name" />);
     const cls = screen.getByPlaceholderText('Name').className;
-    expect(cls).toContain('h-[30px]');
-    expect(cls).toContain('text-ui');
+    expect(cls).toContain('h-8');
+    expect(cls).toContain('text-sm');
     expect(cls).toContain('border-border');
   });
 
-  it('renders size sm at 28 px with 12 px text', () => {
+  it('renders size sm at 28 px with 13 px text', () => {
     render(<Input placeholder="S" size="sm" />);
     const cls = screen.getByPlaceholderText('S').className;
     expect(cls).toContain('h-7');
-    expect(cls).toContain('text-xs');
-    expect(cls).not.toContain('h-[30px]');
+    expect(cls).toContain('text-ui');
+    expect(cls).not.toContain('h-8');
   });
 
   it('keeps a numeric size as the native size attribute at md height', () => {
     render(<Input placeholder="N" size={12} />);
     const el = screen.getByPlaceholderText('N');
     expect(el.getAttribute('size')).toBe('12');
-    expect(el.className).toContain('h-[30px]');
+    expect(el.className).toContain('h-8');
   });
 
   it('does not set the native size attribute for a string size', () => {
@@ -46,7 +46,7 @@ describe('Textarea', () => {
   it('defaults to md and does not grow', () => {
     render(<Textarea placeholder="Bio" />);
     const el = screen.getByPlaceholderText('Bio');
-    expect(el.className).toContain('text-ui');
+    expect(el.className).toContain('text-sm');
     expect(el.className).not.toContain('field-sizing');
     expect(el.getAttribute('rows')).toBeNull();
   });

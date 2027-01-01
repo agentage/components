@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '../lib/utils';
+import { INSET_ICON_BUTTON } from './control.variants';
 import { CopyButton } from './copy-button';
 import { Disclosure } from './disclosure';
 import { GroupHeader } from './group-header';
@@ -62,7 +63,7 @@ export const ContentBlock = React.forwardRef<HTMLElement, ContentBlockProps>(
           </a>
         )}
         {copyText !== undefined && (
-          <CopyButton text={copyText} iconOnly variant="ghost" size="sm" label="Copy block" />
+          <CopyButton text={copyText} iconOnly label="Copy block" className={INSET_ICON_BUTTON} />
         )}
       </>
     );

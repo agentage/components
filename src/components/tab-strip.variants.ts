@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
-/** The strip row: start slot, the scrolling tabs, end slot; 4 px apart, 28 px high. */
-export const tabStripVariants = cva('flex h-7 min-w-0 items-center gap-1');
+/** The strip row: start slot, the scrolling tabs, end slot; 4 px apart, 28 px high or the height of a taller slot. */
+export const tabStripVariants = cva('flex min-h-7 min-w-0 items-center gap-1');
 
 /** The tablist: scrolls sideways without a scrollbar. */
 export const tabStripListVariants = cva(

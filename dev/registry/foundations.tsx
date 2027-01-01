@@ -22,7 +22,7 @@ export const FOUNDATIONS: CategoryEntry = {
       name: 'Button',
       core: true,
       description:
-        'The action control: seven variants, md 28 px and sm 24 px, an asChild slot for links.',
+        'The action control: seven variants, md 32 px and sm 28 px, an asChild slot for links.',
       exports: ['Button'],
       parts: [],
       demos: sections(Button),
@@ -32,7 +32,7 @@ export const FOUNDATIONS: CategoryEntry = {
       name: 'IconButton',
       core: true,
       description:
-        'A square icon-only button, 28 or 24 px: a required label names it and shows as its tooltip.',
+        'A square icon-only button, 32 or 28 px: a required label names it and shows as its tooltip.',
       exports: ['IconButton'],
       parts: [],
       demos: sections(IconButton),

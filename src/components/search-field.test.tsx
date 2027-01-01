@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { IconButton } from './icon-button';
 import { SearchField } from './search-field';
 
 describe('SearchField', () => {
@@ -47,13 +48,24 @@ describe('SearchField', () => {
 
   it.each([
     ['sm', 'h-7'],
-    ['md', 'h-[30px]'],
+    ['md', 'h-8'],
   ] as const)('sizes %s as %s with the ring on the whole field', (size, cls) => {
     const { container } = render(<SearchField aria-label="Find" size={size} icon={null} />);
     const field = container.querySelector('[data-slot="search-field"]');
     expect(field?.className).toContain(cls);
     expect(field?.className).toContain('focus-within-ring');
     expect(container.querySelector('label > svg')).toBeNull();
+  });
+
+  it('keeps an IconButton in the trailing slot at 24 px', () => {
+    render(
+      <SearchField
+        aria-label="Filter"
+        end={<IconButton size="sm" icon={null} label="Sort" onClick={vi.fn()} />}
+      />
+    );
+    const slot = screen.getByRole('button', { name: 'Sort' }).closest('.ml-auto');
+    expect(slot?.className).toContain('[&_[data-slot=icon-button]]:size-6');
   });
 
   it('works controlled', () => {

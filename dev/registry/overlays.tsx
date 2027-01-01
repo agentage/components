@@ -18,7 +18,7 @@ export const OVERLAYS: CategoryEntry = {
       name: 'Dialog',
       core: true,
       description:
-        'A centred modal: 44 px title bar with an 18 px inset, 14 px title and a 28 px close button, an 18 px body at 14 px, a footer bar; four sizes; DialogWindow adds drag, resize and a flush body. With onConfirm, a confirm dialog with Cancel focused.',
+        'A centred modal: 44 px title bar with an 18 px inset, 14 px title and a 32 px close button, an 18 px body at 14 px, a footer bar; four sizes; DialogWindow adds drag, resize and a flush body. With onConfirm, a confirm dialog with Cancel focused.',
       exports: ['Dialog', 'DialogWindow', 'DialogFooter'],
       parts: ['Button', 'Input', 'Label'],
       demos: sections(Dialog),

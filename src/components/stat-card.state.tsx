@@ -1,8 +1,10 @@
 'use client';
 
 import * as React from 'react';
+import { cn } from '../lib/utils';
 import { Button } from './button';
 import type { CardError, CardFallback } from './card-state';
+import { INSET_TEXT_BUTTON } from './control.variants';
 import { Skeleton } from './skeleton';
 import { StatusGlyph } from './status-glyph';
 
@@ -52,7 +54,7 @@ export const StatStateBody = ({
         <Button
           size="sm"
           variant="outline"
-          className="relative z-10 ml-auto shrink-0"
+          className={cn(INSET_TEXT_BUTTON, 'relative z-10 ml-auto shrink-0')}
           onClick={onRetry}
         >
           Retry

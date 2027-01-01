@@ -22,7 +22,7 @@ export interface DateRangePickerProps {
   onValueChange?: (range: DateRange) => void;
   placeholder?: string;
   disabled?: boolean;
-  /** Toolbar control height: md 28 px (default), sm 24 px. */
+  /** Toolbar control height: md 32 px (default), sm 28 px. */
   size?: 'sm' | 'md';
   className?: string;
   'aria-label'?: string;

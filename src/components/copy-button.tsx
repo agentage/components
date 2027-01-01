@@ -67,7 +67,7 @@ export interface CopyButtonProps
   /** Shown briefly when both the async and legacy copy paths fail. */
   errorLabel?: string;
   duration?: number;
-  /** The 24 px IconButton look (muted, hover fill) with a 14 px glyph; `size` and `variant` are ignored. */
+  /** The 28 px IconButton look (muted, hover fill) with a 16 px glyph; `size` and `variant` are ignored. */
   iconOnly?: boolean;
 }
 
@@ -113,7 +113,7 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
     };
 
     const currentLabel = copied ? successLabel : failed ? errorLabel : label;
-    const glyph = iconOnly ? 'size-3.5' : undefined;
+    const glyph = iconOnly ? 'size-4' : undefined;
 
     return (
       <button

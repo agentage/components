@@ -312,7 +312,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: '"icon" | "sm" | "md" | "icon-sm" | null | undefined',
       required: false,
       defaultValue: "'md'",
-      description: 'md 28 px (default), sm 24 px; `icon` 28 and `icon-sm` 24 px squares.',
+      description: 'md 32 px (default), sm 28 px; `icon` 32 and `icon-sm` 28 px squares.',
     },
     {
       name: 'variant',
@@ -822,7 +822,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: 'false',
       description:
-        'The 24 px IconButton look (muted, hover fill) with a 14 px glyph; `size` and `variant` are ignored.',
+        'The 28 px IconButton look (muted, hover fill) with a 16 px glyph; `size` and `variant` are ignored.',
     },
     {
       name: 'label',
@@ -1046,7 +1046,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description:
-        'A from and to range with presets and relative input; the trigger is a 28 px toolbar control.',
+        'A from and to range with presets and relative input; the trigger is a 32 px toolbar control.',
     },
     {
       name: 'onValueChange',
@@ -1068,7 +1068,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description:
-        'Trigger height: md 30 px (default), sm 26 px. Toolbar control height: md 28 px (default), sm 24 px.',
+        'Trigger height: md 32 px (default), sm 28 px. Toolbar control height: md 32 px (default), sm 28 px.',
     },
     {
       name: 'value',
@@ -1147,7 +1147,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: '"default" | "inline" | "editable" | null | undefined',
       required: false,
       defaultValue: null,
-      description: '`editable`: rows of Property editors, centred on their 24 px value buttons.',
+      description: '`editable`: rows of Property editors, centred on their 28 px value buttons.',
     },
   ],
   DescriptionTerm: [
@@ -1884,7 +1884,8 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: '"sm" | "md" | null | undefined',
       required: false,
       defaultValue: null,
-      description: 'sm 24 px with a 14 px icon, md 28 px with a 16 px icon (default).',
+      description:
+        'sm 28 px, md 32 px (default), both with a 16 px icon; 24 px inside a field or a nav row.',
     },
     {
       name: 'tooltip',
@@ -1968,7 +1969,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description:
-        "'sm' | 'md' sets the height (md 30 px, default); a number is the native visible character width.",
+        "'sm' | 'md' sets the height (md 32 px, default); a number is the native visible character width.",
     },
   ],
   Label: [
@@ -2324,7 +2325,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: '"sm" | "md" | undefined',
       required: false,
       defaultValue: "'md'",
-      description: 'Trigger height: `md` 30 px (default), `sm` 28 px.',
+      description: 'Trigger height: `md` 32 px (default), `sm` 28 px.',
     },
     {
       name: 'value',
@@ -2364,7 +2365,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       required: false,
       defaultValue: null,
       description:
-        'A control shown only on hover or focus, for example a small IconButton or a menu.',
+        'A control shown only on hover or focus, for example an IconButton (24 px here) or a menu.',
     },
     {
       name: 'current',
@@ -3222,7 +3223,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: 'ReactNode',
       required: false,
       defaultValue: null,
-      description: 'Trailing slot: a Kbd hint or a small IconButton.',
+      description: 'Trailing slot: a Kbd hint or an IconButton, which is 24 px here.',
     },
     {
       name: 'icon',
@@ -3243,7 +3244,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: '"sm" | "md" | undefined',
       required: false,
       defaultValue: null,
-      description: 'md 30 px (default), sm 28 px.',
+      description: 'md 32 px at 14 px (default), sm 28 px at 13 px.',
     },
     {
       name: 'value',
@@ -3301,7 +3302,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: '"sm" | "md" | undefined',
       required: false,
       defaultValue: null,
-      description: 'Field height: md 30 px (default), sm 28 px.',
+      description: 'Field height: md 32 px (default), sm 28 px.',
     },
     {
       name: 'value',
@@ -3419,7 +3420,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: '"sm" | "md" | undefined',
       required: false,
       defaultValue: "'md'",
-      description: 'Trigger height: `md` 30 px (default), `sm` 28 px.',
+      description: 'Trigger height: `md` 32 px (default), `sm` 28 px.',
     },
     {
       name: 'value',
@@ -4271,7 +4272,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
       type: '"default" | "segmented" | undefined',
       required: false,
       defaultValue: "'default'",
-      description: 'default: a grid of separate buttons; segmented: one joined 28 px control.',
+      description: 'default: a grid of separate buttons; segmented: one joined 32 px control.',
     },
     {
       name: 'vertical',

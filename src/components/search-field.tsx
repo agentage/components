@@ -4,17 +4,18 @@ import * as React from 'react';
 import { cva } from 'class-variance-authority';
 import { useControlled } from '../lib/use-controlled';
 import { cn } from '../lib/utils';
+import { INSET_SLOT } from './control.variants';
 
 export const searchFieldVariants = cva(
   [
     'flex min-w-0 cursor-text items-center gap-2.5 rounded-row border border-border bg-background pr-1 pl-[9px]',
-    'text-row text-muted-foreground transition-colors duration-fast focus-within-ring',
+    'text-muted-foreground transition-colors duration-fast focus-within-ring',
     '[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:stroke-[1.75]',
   ],
   {
     variants: {
-      /** md 30 px (default), sm 28 px. */
-      size: { sm: 'h-7', md: 'h-[30px]' },
+      /** md 32 px at 14 px (default), sm 28 px at 13 px. */
+      size: { sm: 'h-7 text-ui', md: 'h-8 text-sm' },
     },
     defaultVariants: { size: 'md' },
   }
@@ -41,11 +42,11 @@ export interface SearchFieldProps extends Omit<
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  /** md 30 px (default), sm 28 px. */
+  /** md 32 px at 14 px (default), sm 28 px at 13 px. */
   size?: 'sm' | 'md';
   /** Leading 16 px icon; the search glyph by default, null for none. */
   icon?: React.ReactNode;
-  /** Trailing slot: a Kbd hint or a small IconButton. */
+  /** Trailing slot: a Kbd hint or an IconButton, which is 24 px here. */
   end?: React.ReactNode;
 }
 
@@ -89,7 +90,9 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
           data-slot="search-field-input"
           {...props}
         />
-        {end != null && <span className="ml-auto flex shrink-0 items-center gap-1">{end}</span>}
+        {end != null && (
+          <span className={cn('ml-auto flex shrink-0 items-center gap-1', INSET_SLOT)}>{end}</span>
+        )}
       </label>
     );
   }

@@ -14,6 +14,7 @@ describe('SecretInput', () => {
     expect(input.autocomplete).toBe('off');
     const reveal = screen.getByRole('button', { name: 'Show value' }) as HTMLButtonElement;
     expect(reveal.disabled).toBe(true);
+    expect(reveal.className).toContain('size-6');
     fireEvent.change(input, { target: { value: 'pasted-token' } });
     expect(onValueChange).toHaveBeenCalledWith('pasted-token');
     fireEvent.click(screen.getByRole('button', { name: 'Show value' }));
@@ -26,6 +27,7 @@ describe('SecretInput', () => {
     expect(screen.queryByLabelText('API key')).toBeNull();
     expect(container.innerHTML).not.toContain(STORED.slice(0, 12));
     expect(container.querySelector('input')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Replace' }).className).toContain('h-6');
   });
 
   it('replaces with an empty masked field, cancels back, and closes when a new value is stored', () => {

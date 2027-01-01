@@ -36,7 +36,7 @@ export interface ToggleGroupProps<T extends string> extends Omit<
   error?: boolean;
   /** Disables every option. */
   disabled?: boolean;
-  /** default: a grid of separate buttons; segmented: one joined 28 px control. */
+  /** default: a grid of separate buttons; segmented: one joined 32 px control. */
   variant?: 'default' | 'segmented';
   ref?: React.Ref<HTMLDivElement>;
 }

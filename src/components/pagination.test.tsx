@@ -30,10 +30,10 @@ describe('Pagination', () => {
 });
 
 describe('paginationButtonVariants', () => {
-  it('renders idle buttons as ghost 28 px squares and the active one solid', () => {
+  it('renders idle buttons as ghost 32 px squares and the active one solid', () => {
     render(<Pagination page={2} pageCount={5} onPageChange={vi.fn()} />);
     const idle = screen.getByRole('button', { name: '3' }).className;
-    expect(idle).toContain('size-7');
+    expect(idle).toContain('size-8');
     expect(idle).toContain('rounded-lg');
     expect(idle).toContain('focus-ring');
     expect(idle).toContain('hover:bg-accent');

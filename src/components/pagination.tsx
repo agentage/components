@@ -6,7 +6,7 @@ import { cn } from '../lib/utils';
 
 export const paginationButtonVariants = cva(
   [
-    'inline-flex size-7 items-center justify-center rounded-lg text-ui tabular-nums transition-colors',
+    'inline-flex size-8 items-center justify-center rounded-lg text-sm tabular-nums transition-colors',
     'hover:bg-accent hover:text-accent-foreground',
     'focus-ring',
     'disabled:pointer-events-none disabled:opacity-50',

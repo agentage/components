@@ -21,7 +21,7 @@ export interface MultiSelectProps {
   onValueChange?: (value: string[]) => void;
   /** The trigger text and the first item when nothing is picked, for example "All hosts". */
   placeholder: string;
-  /** Trigger height: `md` 30 px (default), `sm` 28 px. */
+  /** Trigger height: `md` 32 px (default), `sm` 28 px. */
   size?: 'sm' | 'md';
   disabled?: boolean;
   labels?: MultiSelectLabels;

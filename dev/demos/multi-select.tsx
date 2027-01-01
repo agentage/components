@@ -33,7 +33,7 @@ export const Example = () => {
 };
 
 export const Sizes = () => (
-  <Block caption="sm is 28 px for a filter bar, md 30 px for a form. Two picks show their names, more a count; the list is as wide as its longest item.">
+  <Block caption="sm is 28 px for a filter bar, md 32 px for a form. Two picks show their names, more a count; the list is as wide as its longest item.">
     <div className="flex flex-wrap items-center gap-2">
       <MultiSelect
         size="sm"

@@ -38,7 +38,7 @@ export const Example = () => {
       <Block
         caption={
           <>
-            A 51 px bar with 28 px buttons. With hotkeys on, each button shows its key; here the
+            A 51 px bar with 32 px buttons. With hotkeys on, each button shows its key; here the
             keys work while focus is in the bar. Last action:{' '}
             <span className="text-foreground">{last}</span>.
           </>

@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '../lib/utils';
+import { INSET_SLOT } from './control.variants';
 import { DisclosureChevron } from './disclosure';
 import { navHeadingVariants } from './nav-list.variants';
 
@@ -39,7 +40,12 @@ export const NavHeading = React.forwardRef<HTMLDivElement, NavHeadingProps>(
         </button>
       )}
       {action != null && (
-        <span className="invisible ml-auto flex group-hover/head:visible group-focus-within/head:visible has-[[aria-expanded=true]]:visible">
+        <span
+          className={cn(
+            'invisible ml-auto flex group-hover/head:visible group-focus-within/head:visible has-[[aria-expanded=true]]:visible',
+            INSET_SLOT
+          )}
+        >
           {action}
         </span>
       )}

@@ -5,7 +5,7 @@ export type ToggleGroupColumns = 1 | 2 | 3 | 4 | 5 | 6;
 // Tailwind cannot generate class names at runtime, so the static ones are mapped explicitly.
 export const toggleGroupVariants = cva('', {
   variants: {
-    /** default: a grid of separate buttons; segmented: one joined 28 px control. */
+    /** default: a grid of separate buttons; segmented: one joined 32 px control. */
     variant: {
       default: 'grid gap-1.5',
       segmented: 'inline-flex items-center gap-0.5 rounded-lg border border-border p-px',
@@ -24,16 +24,16 @@ export const toggleGroupVariants = cva('', {
 
 export const toggleButtonVariants = cva(
   [
-    'flex items-center justify-center gap-1.5 rounded-md text-ui transition-colors duration-fast disabled:cursor-not-allowed disabled:opacity-50',
+    'flex items-center justify-center gap-1.5 rounded-md text-sm transition-colors duration-fast disabled:cursor-not-allowed disabled:opacity-50',
     'focus-ring',
     '[&_svg]:size-4 [&_svg]:shrink-0',
   ],
   {
     variants: {
       variant: {
-        default: 'h-7 px-2.5',
+        default: 'h-8 px-3',
         segmented:
-          'h-6 min-w-6.5 border border-transparent px-2 text-muted-foreground hover:bg-accent hover:text-foreground',
+          'h-7 min-w-7.5 border border-transparent px-2.5 text-muted-foreground hover:bg-accent hover:text-foreground',
       },
       selected: { true: '', false: '' },
       vertical: { true: 'h-auto flex-col gap-1 py-1.5', false: '' },

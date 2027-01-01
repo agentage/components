@@ -82,13 +82,13 @@ export interface DialogCloseProps extends React.ButtonHTMLAttributes<HTMLButtonE
   label?: string;
 }
 
-/** 28 px ghost close button with a 16 px cross. */
+/** 32 px ghost close button with a 16 px cross. */
 export const DialogClose = ({ label = 'Close', className, ...props }: DialogCloseProps) => (
   <button
     type="button"
     aria-label={label}
     className={cn(
-      'grid size-7 shrink-0 place-items-center rounded-row text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-ring',
+      'grid size-8 shrink-0 place-items-center rounded-row text-muted-foreground transition-colors duration-fast hover:bg-accent hover:text-foreground focus-ring',
       className
     )}
     data-slot="dialog-close"
@@ -117,7 +117,7 @@ export const DialogTitleBar = ({
   extra,
   close,
 }: DialogTitleBarProps) => (
-  <div className="flex min-h-11 items-center justify-between gap-3 border-b border-border py-1.5 pr-2 pl-[18px]">
+  <div className="flex min-h-11 items-center justify-between gap-3 border-b border-border pt-1.5 pb-[5px] pr-2 pl-[18px]">
     <div className="min-w-0 flex-1">
       {title != null && (
         <h2 id={titleId} className="m-0 text-sm font-semibold text-foreground">

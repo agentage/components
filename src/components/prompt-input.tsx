@@ -30,7 +30,7 @@ export interface PromptInputProps extends Omit<
 }
 
 const SEND =
-  'grid size-7 flex-none place-items-center rounded-lg transition-colors duration-fast focus-ring';
+  'grid size-8 flex-none place-items-center rounded-lg transition-colors duration-fast focus-ring';
 
 /** The chat composer: a text field that grows to 8 rows, an attach slot, a footer and Send. */
 export const PromptInput = React.forwardRef<HTMLFormElement, PromptInputProps>(

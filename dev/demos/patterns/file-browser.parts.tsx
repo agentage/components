@@ -65,7 +65,7 @@ interface ActionsProps {
   path: string;
 }
 
-/** The pinned page actions as 28 px icon buttons, the rest in the more menu. */
+/** The pinned page actions as 32 px icon buttons, the rest in the more menu. */
 export const NoteActions = ({ details, onDetails, starred, onStar, path }: ActionsProps) => (
   <div className="flex shrink-0 items-center gap-1">
     <IconButton

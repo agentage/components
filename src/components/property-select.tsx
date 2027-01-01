@@ -90,7 +90,7 @@ export const PropertyMultiSelect = React.forwardRef<HTMLButtonElement, PropertyM
           <PropertyValue
             ref={ref}
             valueText={text}
-            className={cn('h-auto min-h-6 flex-wrap py-0.5', className)}
+            className={cn('h-auto min-h-7 flex-wrap py-0.5', className)}
           >
             {picked.length === 0 && <span className="text-muted-foreground">{placeholder}</span>}
             {picked.map((o) => (

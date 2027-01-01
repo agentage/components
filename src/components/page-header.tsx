@@ -4,7 +4,7 @@ import { cn } from '../lib/utils';
 
 export const pageHeaderActionVariants = cva(
   [
-    'inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-ui font-medium transition-colors',
+    'inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors',
     'focus-ring',
     'disabled:pointer-events-none disabled:opacity-50',
   ],
@@ -70,7 +70,7 @@ const Actions = ({ actions, children }: Pick<PageHeaderProps, 'actions' | 'child
         title={action.title}
         className={cn(pageHeaderActionVariants({ variant: action.variant }))}
       >
-        <span aria-hidden="true" className="[&_svg]:size-3.5">
+        <span aria-hidden="true" className="[&_svg]:size-4">
           {action.icon}
         </span>
         {action.title}
@@ -108,7 +108,7 @@ export const PageHeader = React.forwardRef<HTMLElement, PageHeaderProps>(
       >
         {detail ? (
           <>
-            <div className="flex h-[30px] min-w-0 items-center gap-2.5">
+            <div className="flex h-[34px] min-w-0 items-center gap-2.5">
               {icon && <IconBox icon={icon} large />}
               <h1 className="min-w-0 truncate text-xl font-bold leading-[26px] text-foreground">
                 {title}
