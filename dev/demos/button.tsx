@@ -46,7 +46,7 @@ export const Variants = () => (
 
 export const Sizes = () => (
   <div className="space-y-5">
-    <Block caption="Controls are md 28 px by default and sm 24 px for dense toolbars.">
+    <Block caption="Controls are md 32 px by default and sm 28 px for dense toolbars.">
       <Row>
         <Button>Medium</Button>
         <Button size="sm">Small</Button>
@@ -60,7 +60,7 @@ export const Sizes = () => (
         </Button>
       </Row>
     </Block>
-    <Block caption="Icon-only buttons are 28 px (icon) and 24 px (icon-sm); always give them an aria-label.">
+    <Block caption="Icon-only buttons are 32 px (icon) and 28 px (icon-sm); always give them an aria-label.">
       <Row>
         <Button size="icon" variant="outline" aria-label="Edit">
           <EditIcon />

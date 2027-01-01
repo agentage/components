@@ -78,10 +78,10 @@ describe('DatePicker', () => {
 });
 
 describe('DatePicker class strings', () => {
-  it('renders the placeholder trigger as a 30 px field with a focus ring', () => {
+  it('renders the placeholder trigger as a 32 px field with a focus ring', () => {
     render(<DatePicker />);
     const cls = screen.getByRole('button').className;
-    for (const c of ['h-[30px]', 'cursor-pointer', 'focus-ring', 'text-muted-foreground']) {
+    for (const c of ['h-8', 'cursor-pointer', 'focus-ring', 'text-muted-foreground']) {
       expect(cls).toContain(c);
     }
   });

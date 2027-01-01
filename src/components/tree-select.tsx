@@ -138,7 +138,7 @@ export const TreeSelect = React.forwardRef<HTMLElement, TreeSelectProps>(
           />
         </NavTree>
         <div
-          className="mt-1 flex min-h-9 items-center gap-2 border-t border-border px-2.5 pt-1"
+          className="mt-1 flex min-h-10 items-center gap-2 border-t border-border px-2.5 pt-1"
           data-slot="tree-select-footer"
         >
           <Truncate

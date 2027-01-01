@@ -20,7 +20,7 @@ fix a missing or wrong component here with a pull request, not with a local copy
 2. Replace `@agentage/design-system` with `@agentage/components` in imports, in the CSS import
    (`@agentage/components/theme.css`) and in the Tailwind `@source` glob
    (`node_modules/@agentage/components/dist/**/*.js`). Subpaths keep their names.
-3. Expect the denser look: 28 px buttons, 30 px fields, 36 px rows, flat 12/14 px cards.
+3. Expect the denser look: 32 px buttons and fields (28 px at `sm`), 36 px rows, flat 12/14 px cards.
 4. The new package is smaller than 0.20.2: there are no deprecated names and no aliases. Replace
    removed components as below.
 

@@ -60,7 +60,7 @@ const Editors = () => {
   const [labels, setLabels] = useState(['feature']);
   const [due, setDue] = useState<Date | null>(new Date('2026-11-25T12:00:00Z'));
   return (
-    <Block caption="Editable rows show each value as a 24 px button that opens its editor.">
+    <Block caption="Editable rows show each value as a 28 px button that opens its editor.">
       <Panel>
         <DescriptionList variant="editable">
           <Property label="Title">

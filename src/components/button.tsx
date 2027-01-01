@@ -12,7 +12,7 @@ export interface ButtonProps
   extends
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     Omit<VariantProps<typeof buttonVariants>, 'size'> {
-  /** md 28 px (default), sm 24 px; `icon` 28 and `icon-sm` 24 px squares. */
+  /** md 32 px (default), sm 28 px; `icon` 32 and `icon-sm` 28 px squares. */
   size?: 'sm' | 'md' | 'icon' | 'icon-sm' | null;
   asChild?: boolean;
   /**

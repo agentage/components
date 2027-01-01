@@ -148,20 +148,20 @@ describe('Select plain list', () => {
 describe('Select trigger classes', () => {
   const opts = [{ value: 'a', label: 'A' }];
 
-  it('renders the placeholder trigger as a 30 px field with a focus ring', () => {
+  it('renders the placeholder trigger as a 32 px field with a focus ring', () => {
     render(<Select options={opts} />);
     const cls = screen.getByRole('combobox').className;
-    for (const c of ['h-[30px] px-2.5 text-ui', 'rounded-row', 'focus-ring']) {
+    for (const c of ['h-8 px-2.5 text-sm', 'rounded-row', 'focus-ring']) {
       expect(cls).toContain(c);
     }
   });
 
-  it('renders size sm at 28 px with 12 px text', () => {
+  it('renders size sm at 28 px with 13 px text', () => {
     render(<Select options={opts} size="sm" />);
     const cls = screen.getByRole('combobox').className;
     expect(cls).toContain('h-7');
-    expect(cls).toContain('text-xs');
-    expect(cls).not.toContain('h-[30px]');
+    expect(cls).toContain('text-ui');
+    expect(cls).not.toContain('h-8');
   });
 
   it('disables the trigger and keeps the root class string', () => {
@@ -186,7 +186,7 @@ describe('Select trigger classes', () => {
   });
 
   it('matches the date picker sizes', () => {
-    expect(selectTriggerVariants()).toContain('h-[30px]');
+    expect(selectTriggerVariants()).toContain('h-8');
     expect(selectTriggerVariants({ size: 'sm' })).toContain('h-7');
     expect(datePickerTriggerVariants({ size: 'sm' })).toContain('h-7');
   });

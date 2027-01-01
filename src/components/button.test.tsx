@@ -28,12 +28,12 @@ describe('Button', () => {
   });
 });
 
-// One control metric: md 28 px, px 10, gap 6, 13 px; `md` must be an exact alias of default.
+// One control metric: md 32 px, px 12, gap 6, 14 px; `md` must be an exact alias of default.
 describe('Button size scale', () => {
-  it('renders the 28 px control metric by default', () => {
+  it('renders the 32 px control metric by default', () => {
     render(<Button>Save</Button>);
     const cls = screen.getByRole('button').className;
-    for (const c of ['h-7', 'px-2.5', 'gap-1.5', 'rounded-row', 'text-ui', 'font-semibold']) {
+    for (const c of ['h-8', 'px-3', 'gap-1.5', 'rounded-row', 'text-sm', 'font-semibold']) {
       expect(cls.split(' ')).toContain(c);
     }
   });
@@ -46,10 +46,10 @@ describe('Button size scale', () => {
     expect(screen.getByRole('button').className).toBe(md);
   });
 
-  it('renders sm at 24 px with px 8, gap 4 and 12 px text', () => {
+  it('renders sm at 28 px with px 10, gap 6 and 13 px text', () => {
     render(<Button size="sm">Save</Button>);
     const cls = screen.getByRole('button').className.split(' ');
-    for (const c of ['h-6', 'px-2', 'gap-1', 'text-xs']) expect(cls).toContain(c);
+    for (const c of ['h-7', 'px-2.5', 'gap-1.5', 'text-ui']) expect(cls).toContain(c);
   });
 
   it('merges className last', () => {

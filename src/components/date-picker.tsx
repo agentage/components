@@ -17,7 +17,7 @@ export const datePickerTriggerVariants = cva(
   ],
   {
     variants: {
-      /** md 30 px (default), sm 26 px. */
+      /** md 32 px (default), sm 28 px. */
       size: { sm: fieldVariants({ size: 'sm' }), md: fieldVariants({ size: 'md' }) },
       disabled: { true: 'opacity-50 cursor-not-allowed', false: '' },
       placeholder: { true: 'text-muted-foreground', false: '' },
@@ -37,12 +37,12 @@ export interface DatePickerProps extends Omit<
   placeholder?: string;
   disabled?: boolean;
   error?: boolean;
-  /** Trigger height: md 30 px (default), sm 26 px. */
+  /** Trigger height: md 32 px (default), sm 28 px. */
   size?: 'sm' | 'md';
 }
 
 export interface DatePickerRangeProps extends DateRangePickerProps {
-  /** A from and to range with presets and relative input; the trigger is a 28 px toolbar control. */
+  /** A from and to range with presets and relative input; the trigger is a 32 px toolbar control. */
   mode: 'range';
 }
 

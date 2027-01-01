@@ -72,7 +72,7 @@ describe('Dialog confirm buttons', () => {
   it('renders the confirm as a default Button', () => {
     render(<Dialog open onOpenChange={vi.fn()} title="T" onConfirm={vi.fn()} />);
     expect(confirmClass()).toContain('bg-primary');
-    expect(confirmClass()).toContain('h-7');
+    expect(confirmClass()).toContain('h-8');
   });
 
   it('renders the destructive confirm as a destructive Button', () => {

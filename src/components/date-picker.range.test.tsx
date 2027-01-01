@@ -6,10 +6,10 @@ import { DatePicker, resolveDateRange, type DateRange } from './date-picker';
 const trigger = () => screen.getByRole('button', { name: /^Date range/ });
 
 describe('DatePicker range mode', () => {
-  it('applies a preset and shows its label on the 28 px trigger', () => {
+  it('applies a preset and shows its label on the 32 px trigger', () => {
     const onValueChange = vi.fn();
     render(<DatePicker mode="range" onValueChange={onValueChange} />);
-    expect(trigger().className).toContain('h-7');
+    expect(trigger().className).toContain('h-8');
     fireEvent.click(trigger());
     fireEvent.click(screen.getByRole('button', { name: 'Last 24 hours' }));
     const range = onValueChange.mock.calls[0][0] as { from: Date; to: Date; label: string };

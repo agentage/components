@@ -124,7 +124,7 @@ export const DirtyBar = React.forwardRef<HTMLDivElement, DirtyBarProps>(
         inert={!shown}
         className={cn(
           'absolute bottom-3.5 left-1/2 z-[var(--z-sticky,40)] flex min-h-11 w-[min(560px,calc(100%-24px))] -translate-x-1/2 flex-wrap items-center gap-2.5',
-          'rounded-lg border border-l-3 border-border border-l-primary bg-accent py-1.5 pl-3.5 pr-2 text-ui text-foreground shadow-[var(--shadow-popover)]',
+          'rounded-lg border border-l-3 border-border border-l-primary bg-accent py-[5px] pl-3.5 pr-2 text-ui text-foreground shadow-[var(--shadow-popover)]',
           'motion-reduce:transition-none',
           shown ? SHOWN : HIDDEN,
           className

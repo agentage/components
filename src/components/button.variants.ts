@@ -15,12 +15,12 @@ export const buttonVariants = cva(
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary-emphasis underline-offset-4 hover:underline',
       },
-      // One control metric: md 28 px, px 10, gap 6, 13 px; sm 24 px, px 8, gap 4, 12 px.
+      // One control metric: md 32 px, px 12, gap 6, 14 px; sm 28 px, px 10, gap 6, 13 px.
       size: {
-        sm: 'h-6 gap-1 px-2 text-xs [&_svg:not([class*=size-])]:size-3.5',
-        md: 'h-7 px-2.5 text-ui',
-        icon: 'size-7',
-        'icon-sm': 'size-6',
+        sm: 'h-7 px-2.5 text-ui',
+        md: 'h-8 px-3 text-sm',
+        icon: 'size-8',
+        'icon-sm': 'size-7',
       },
     },
     defaultVariants: {

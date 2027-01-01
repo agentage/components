@@ -25,7 +25,7 @@ export const FORMS: CategoryEntry = {
       slug: 'input',
       name: 'Input and Textarea',
       core: true,
-      description: 'Text fields: md 30 px, sm 28 px at 12 px, mono and auto-grow options.',
+      description: 'Text fields: md 32 px at 14 px, sm 28 px at 13 px, mono and auto-grow options.',
       exports: ['Input', 'Textarea'],
       parts: ['fieldVariants'],
       demos: sections(Input),
@@ -44,7 +44,7 @@ export const FORMS: CategoryEntry = {
       name: 'SearchField',
       core: true,
       description:
-        'A search or filter field: leading icon, trailing slot (Kbd or IconButton), 30 or 28 px, one ring on the whole field.',
+        'A search or filter field: leading icon, trailing slot (Kbd or IconButton), 32 or 28 px, one ring on the whole field.',
       exports: ['SearchField'],
       parts: ['IconButton', 'Kbd'],
       demos: sections(SearchField),

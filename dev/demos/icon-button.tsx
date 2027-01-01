@@ -15,7 +15,7 @@ export const Example = () => (
 );
 
 export const Sizes = () => (
-  <Block caption="md is 28 px with a 16 px icon (headers); sm is 24 px with a 14 px icon (inside rows and fields).">
+  <Block caption="md is 32 px (headers) and sm is 28 px, both with a 16 px icon. Inside a field or a nav row the button is 24 px.">
     <Row className="gap-3">
       <IconButton size="md" icon={<ShellIcon name="plus" />} label="New tab" onClick={() => {}} />
       <IconButton size="sm" icon={<ShellIcon name="close" />} label="Close" onClick={() => {}} />

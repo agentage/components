@@ -69,7 +69,9 @@ describe('NavItem', () => {
     );
     const link = screen.getByRole('link', { name: 'Memory' });
     expect(link.getAttribute('aria-expanded')).toBe('false');
-    fireEvent.click(screen.getByRole('button', { name: 'Show Memory items' }));
+    const chevron = screen.getByRole('button', { name: 'Show Memory items' });
+    expect(chevron.className).toContain('size-6');
+    fireEvent.click(chevron);
     expect(onExpandedChange).toHaveBeenLastCalledWith(true);
     link.focus();
     await userEvent.keyboard('{ArrowLeft}');

@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { copyText } from '../lib/copy-text';
 import { cn } from '../lib/utils';
+import { INSET_ICON_BUTTON } from './control.variants';
 import { CopyButton } from './copy-button';
 import { formatScalar, valueText, type DataKind, type DataNode } from './data-tree.model';
 import { highlightText } from './highlight';
@@ -48,7 +49,7 @@ export const LazyCopy = ({ get, label, className }: LazyCopyProps) => {
       iconOnly
       variant="ghost"
       tabIndex={-1}
-      className={className}
+      className={cn(INSET_ICON_BUTTON, className)}
       onPointerEnter={prime}
       onFocus={prime}
       onClick={(e) => {

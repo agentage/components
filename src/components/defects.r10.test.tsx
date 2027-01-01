@@ -9,7 +9,7 @@ describe('copy buttons share the IconButton look', () => {
   it('an icon-only CopyButton is muted with a hover fill and the row radius', () => {
     render(<CopyButton text="x" label="Copy id" iconOnly />);
     const cls = screen.getByRole('button', { name: 'Copy id' }).className;
-    for (const c of ['size-6', 'rounded-row', 'text-muted-foreground', 'hover:bg-accent']) {
+    for (const c of ['size-7', 'rounded-row', 'text-muted-foreground', 'hover:bg-accent']) {
       expect(cls).toContain(c);
     }
   });

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { useControlled } from '../lib/use-controlled';
 import { cn } from '../lib/utils';
 import { Button } from './button';
-import { fieldVariants } from './control.variants';
+import { fieldVariants, INSET_ICON_BUTTON, INSET_TEXT_BUTTON } from './control.variants';
 import { IconButton } from './icon-button';
 import { Input, type InputProps } from './input';
 
@@ -28,7 +28,7 @@ export interface SecretInputProps extends Omit<
   InputProps,
   'type' | 'value' | 'defaultValue' | 'onChange' | 'size'
 > {
-  /** Field height: md 30 px (default), sm 28 px. */
+  /** Field height: md 32 px (default), sm 28 px. */
   size?: 'sm' | 'md';
   /**
    * The unsaved draft. A stored secret never comes back to the client, so it is never a value
@@ -102,6 +102,7 @@ export const SecretInput = React.forwardRef<HTMLInputElement, SecretInputProps>(
             aria-describedby={props['aria-describedby']}
             size="sm"
             variant="ghost"
+            className={INSET_TEXT_BUTTON}
             disabled={disabled}
             onClick={() => {
               setReplacing(true);
@@ -130,6 +131,7 @@ export const SecretInput = React.forwardRef<HTMLInputElement, SecretInputProps>(
         <span className="absolute inset-y-0 right-0.5 flex items-center gap-0.5">
           <IconButton
             size="sm"
+            className={INSET_ICON_BUTTON}
             icon={<Eye off={shown} />}
             label={shown ? 'Hide value' : 'Show value'}
             pressed={shown}
@@ -140,6 +142,7 @@ export const SecretInput = React.forwardRef<HTMLInputElement, SecretInputProps>(
             <Button
               size="sm"
               variant="ghost"
+              className={INSET_TEXT_BUTTON}
               onClick={() => {
                 setDraft('');
                 setShown(false);

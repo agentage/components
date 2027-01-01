@@ -18,8 +18,8 @@ export const iconButtonVariants = cva(
   {
     variants: {
       size: {
-        sm: 'size-6 [&_svg]:size-3.5',
-        md: 'size-7 [&_svg]:size-4',
+        sm: 'size-7 [&_svg]:size-4',
+        md: 'size-8 [&_svg]:size-4',
       },
     },
     defaultVariants: {
@@ -36,7 +36,7 @@ export interface IconButtonProps extends Omit<
   label: string;
   icon: React.ReactNode;
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  /** sm 24 px with a 14 px icon, md 28 px with a 16 px icon (default). */
+  /** sm 28 px, md 32 px (default), both with a 16 px icon; 24 px inside a field or a nav row. */
   size?: 'sm' | 'md' | null;
   /** Toggle state: sets aria-pressed, keeps the accent surface and turns the icon primary. */
   pressed?: boolean;

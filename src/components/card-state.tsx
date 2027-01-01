@@ -5,6 +5,7 @@ import { useAnnounce } from '../lib/use-announce';
 import { cn } from '../lib/utils';
 import { Badge } from './badge';
 import { Button } from './button';
+import { INSET_ICON_BUTTON } from './control.variants';
 import { CopyButton } from './copy-button';
 import { EmptyState } from './empty-state';
 import { IconButton } from './icon-button';
@@ -64,7 +65,12 @@ export const CardStateBody = ({ state, fallback = {} }: CardStateBodyProps) => {
       {detail.reference && (
         <span className="flex items-center gap-1 text-xs text-muted-foreground">
           Reference <code className="font-mono text-foreground">{detail.reference}</code>
-          <CopyButton text={detail.reference} label="Copy reference" iconOnly variant="ghost" />
+          <CopyButton
+            text={detail.reference}
+            label="Copy reference"
+            iconOnly
+            className={INSET_ICON_BUTTON}
+          />
         </span>
       )}
       {onRetry && (
@@ -176,7 +182,11 @@ export const CardMeta = ({ source, updatedAt, stale, onRefresh, refreshing }: Ca
         onClick={() => {
           if (!refreshing) onRefresh();
         }}
-        className={cn('ml-auto', refreshing && '[&_svg]:motion-safe:animate-spin')}
+        className={cn(
+          INSET_ICON_BUTTON,
+          'ml-auto',
+          refreshing && '[&_svg]:motion-safe:animate-spin'
+        )}
       />
     )}
   </div>
